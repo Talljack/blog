@@ -4,7 +4,7 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'Daytrace Support · 日迹支持与帮助',
   description:
-    'Help with Daytrace unified timeline, Screen Time, Shortcuts automation, AI Assistant, Companion Space iCloud sharing, and Daytrace Pro.',
+    'Help with Daytrace unified timeline, Screen Time, AI Assistant, Companion Space iCloud sharing, and Daytrace Pro.',
 }
 
 export default function Page() {
