@@ -1,0 +1,92 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+
+export const metadata: Metadata = {
+  title: 'Daytrace Terms of Use · 日迹使用条款',
+  description:
+    'Terms of Use for Daytrace (日迹) and Daytrace Pro subscriptions.',
+}
+
+export default function Page() {
+  return (
+    <article className='mx-auto max-w-3xl px-6 pb-16 text-gray-700 dark:text-gray-300'>
+      <p className='text-sm font-medium text-orange-600 dark:text-orange-400'>
+        Daytrace · 日迹
+      </p>
+      <h1 className='mt-3 text-3xl font-semibold text-gray-950 dark:text-gray-50'>
+        Terms of Use · 使用条款
+      </h1>
+      <p className='mt-4 leading-7'>
+        Use of Daytrace (日迹) is governed by Apple’s Standard End User License
+        Agreement (EULA) and the terms below.
+      </p>
+      <p className='mt-2 text-sm'>Last updated: November 29, 2026</p>
+
+      <div className='mt-10 space-y-8 text-sm leading-7'>
+        <section>
+          <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
+            Apple Standard EULA
+          </h2>
+          <p className='mt-3'>
+            Daytrace is licensed under Apple’s Standard Licensed Application End
+            User License Agreement:{' '}
+            <a
+              className='underline'
+              href='https://www.apple.com/legal/internet-services/itunes/dev/stdeula/'
+            >
+              https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+            </a>
+            .
+          </p>
+        </section>
+
+        <section>
+          <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
+            Auto-renewable subscriptions &amp; lifetime unlock
+          </h2>
+          <p className='mt-3'>
+            Daytrace Pro offers optional Monthly and Yearly auto-renewable
+            subscriptions as well as a one-time Lifetime purchase. Payment is
+            charged to your Apple Account at confirmation of purchase.
+            Auto-renewable subscriptions renew automatically unless canceled at
+            least 24 hours before the end of the current period. You can manage
+            or cancel your subscription anytime in your Apple Account settings.
+          </p>
+        </section>
+
+        <section>
+          <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
+            Mutual-consent sharing
+          </h2>
+          <p className='mt-3'>
+            Companion Space is designed strictly for transparent, mutual-consent
+            sharing between consenting adults. You may only share your own
+            timeline and view timelines explicitly authorized by another user.
+          </p>
+        </section>
+
+        <section>
+          <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
+            Contact
+          </h2>
+          <p className='mt-3'>
+            Questions? Email{' '}
+            <a className='underline' href='mailto:support@talljack.com'>
+              support@talljack.com
+            </a>
+            .
+          </p>
+        </section>
+      </div>
+
+      <div className='mt-12 flex flex-wrap gap-5 text-sm'>
+        <Link className='underline' href='/daytrace/privacy'>
+          Privacy Policy
+        </Link>
+        <Link className='underline' href='/daytrace/support'>
+          Support
+        </Link>
+      </div>
+    </article>
+  )
+}
