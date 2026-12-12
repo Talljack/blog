@@ -1,0 +1,515 @@
+'use client'
+
+import Image from 'next/image'
+import Link from 'next/link'
+import { useState } from 'react'
+
+const FEATURES = [
+  {
+    icon: '⏱️',
+    zhTitle: '内置标准 2FA 身份验证器',
+    enTitle: 'Built-In 2FA Authenticator',
+    zhDesc:
+      '标准 RFC 6238 TOTP 纯离线生成 6 位动态码，直接替代独立验证器，完美兼容 Stripe / GitHub / Cloudflare，支持自动填充与跨端同步防丢。',
+    enDesc:
+      'Standard RFC 6238 TOTP generator for Stripe, GitHub, Cloudflare & AWS. Scan QR codes offline, auto-fill 6-digit codes, and sync E2EE across Mac & iPhone.',
+  },
+  {
+    icon: '🔐',
+    zhTitle: '免插件自动填充 & Passkeys',
+    enTitle: 'Zero-Plugin AutoFill & Passkeys',
+    zhDesc:
+      '原生接入 Apple 系统自动填充与 Passkey 硬件级签名，不装任何浏览器插件，Safari / Chrome / App 刷 Touch ID / Face ID 秒登。',
+    enDesc:
+      'Native macOS & iOS AutoFill and P-256 Passkeys with zero browser extensions. Biometric Touch ID / Face ID gated across Safari, Chrome & apps.',
+  },
+  {
+    icon: '🤖',
+    zhTitle: 'AI Agent 零明文代理 (CLI / MCP)',
+    enTitle: 'Zero-Leak AI Agent CLI & MCP',
+    zhDesc:
+      '给 Claude Code / Codex / Cursor / T3 Code 通过 kb mcp / kb run 内存注入 API Key + Touch ID 审批 + 实时流式脱敏；个人密码与银行卡彻底对 AI 隐身。',
+    enDesc:
+      'Inject secrets into child process memory for Claude Code, Codex & Cursor via `kb run` / `kb mcp` with Touch ID approval, real-time redaction & personal vault isolation.',
+  },
+  {
+    icon: '💳',
+    zhTitle: 'Apple Wallet 质感银行卡',
+    enTitle: 'Apple Wallet-Style Bank Cards',
+    zhDesc:
+      '深海蓝金属质感银行卡卡片，默认只露末四位，卡号与 CVV 本地加密，复制自动打防历史标记并 30 秒自动清空剪贴板。',
+    enDesc:
+      'Metallic dark-navy card views with last-4 masking, encrypted card number & CVV, concealed clipboard flags, and automatic 30s pasteboard clearing.',
+  },
+  {
+    icon: '☁️',
+    zhTitle: 'Mac ↔ iPhone 端到端加密同步',
+    enTitle: 'Mac ↔ iPhone E2EE Sync',
+    zhDesc:
+      '使用你的 iCloud 钥匙串同步密钥 + AES-256-GCM 密文同步，无自建后端、零第三方 SDK，苹果与开发者均无法解密你的数据。',
+    enDesc:
+      'End-to-end encrypted via your iCloud Keychain sync key and AES-256-GCM. Zero developer servers, zero analytics SDKs, zero cloud plaintext.',
+  },
+  {
+    icon: '🔓',
+    zhTitle: '零锁定 · 开源独立解密与 CSV 迁移',
+    enTitle: 'Zero Lock-In & Portable CSV',
+    zhDesc:
+      '提供 30 行独立 Python 脚本可脱离 KeyBox 解开 .kbvault 备份；支持 Chrome / Apple 密码 / 1Password / Bitwarden 通用 CSV 导入与生物识别导出。',
+    enDesc:
+      'Standalone Python script decrypts `.kbvault` backups independently. Import & export standard CSVs for Chrome, Apple Passwords, 1Password & Bitwarden.',
+  },
+]
+
+const COMPARE_ROWS = [
+  [
+    '零自建服务器 · 断网可用 · 不收集任何数据',
+    'Zero backend servers · Offline-first · Zero data collected',
+    '✓',
+    '✗ (云端托管)',
+    '✓',
+  ],
+  [
+    '内置标准 2FA 验证器 + 系统自动填充 6 位码',
+    'Built-in 2FA TOTP Authenticator + native AutoFill',
+    '✓',
+    '✓ (付费)',
+    '部分 / 需手动抄',
+  ],
+  [
+    'AI Agent 零明文 MCP / CLI 内存注入与脱敏',
+    'Zero-plaintext AI Agent MCP / CLI + live redaction',
+    '✓',
+    '✗',
+    '✗',
+  ],
+  [
+    '平台 API Key 自动读网页域名 + 保存后清剪贴板',
+    'Auto-detect browser domain for API keys + clear clipboard',
+    '✓',
+    '✗',
+    '✗',
+  ],
+  [
+    '桌面 / 锁屏小组件 + iOS 18 控制中心 + 离线 OCR',
+    'Home/Lock widgets + iOS 18 Control Center + Offline OCR',
+    '✓',
+    '部分',
+    '✗',
+  ],
+  [
+    '独立脚本解开加密备份 + 通用 CSV 随时迁移',
+    'Independent backup decryptor + portable CSV import/export',
+    '✓',
+    '部分',
+    '受限',
+  ],
+  [
+    '支持一次性终身买断（无强制年年续费）',
+    'One-time Lifetime buyout available (no forced subscription)',
+    '✓ (¥68 / $9.99)',
+    '✗ (年付订阅)',
+    '免费',
+  ],
+] as const
+
+export default function KeyBoxLandingClient() {
+  const [lang, setLang] = useState<'zh' | 'en'>('zh')
+  const isZh = lang === 'zh'
+  const imgPrefix = isZh ? '/keybox/zh' : '/keybox/en'
+
+  return (
+    <div
+      className='min-h-screen text-slate-100 rounded-3xl my-6 overflow-hidden border border-white/10'
+      style={{
+        background:
+          'radial-gradient(920px 460px at 50% -6%, rgba(37,99,235,0.24), transparent 62%), linear-gradient(180deg, #070B16 0%, #0B1326 52%, #060912 100%)',
+      }}
+    >
+      {/* Top Bar */}
+      <div className='max-w-5xl mx-auto px-6 py-5 flex items-center justify-between border-b border-white/10'>
+        <div className='flex items-center gap-3 font-bold text-lg tracking-tight'>
+          <span
+            className='w-8 h-8 rounded-xl grid place-items-center text-white font-black text-sm shadow-lg shadow-blue-600/30'
+            style={{ background: 'linear-gradient(135deg, #2563EB, #4F46E5)' }}
+          >
+            K
+          </span>
+          <span>KeyBox</span>
+        </div>
+        <div className='flex items-center gap-3'>
+          <Link
+            href='/keybox/support'
+            className='hidden sm:inline-block text-xs font-medium text-slate-300 hover:text-white transition'
+          >
+            {isZh ? '使用指南' : 'User Guide'}
+          </Link>
+          <button
+            type='button'
+            onClick={() => setLang(isZh ? 'en' : 'zh')}
+            className='px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/15 border border-white/15 transition'
+          >
+            {isZh ? 'EN' : '中文'}
+          </button>
+          <a
+            href='#pricing'
+            className='px-4 py-1.5 rounded-full text-xs font-bold bg-white text-slate-950 hover:opacity-90 transition'
+          >
+            {isZh ? '查看方案' : 'Pricing'}
+          </a>
+        </div>
+      </div>
+
+      {/* Hero */}
+      <section className='max-w-5xl mx-auto px-6 pt-14 pb-12 text-center'>
+        <div className='inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold bg-blue-500/15 text-blue-300 border border-blue-400/25 mb-6'>
+          <span>🛡️</span>
+          <span>
+            {isZh
+              ? '零云端明文 · AES-256-GCM 本地加密 · macOS & iOS'
+              : 'Zero Cloud Plaintext · AES-256-GCM · macOS & iOS'}
+          </span>
+        </div>
+
+        <h1 className='text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight'>
+          {isZh ? (
+            <>
+              一库管好密码、2FA、银行卡
+              <br />
+              <span className='bg-gradient-to-r from-blue-400 to-indigo-300 bg-clip-text text-transparent'>
+                与 AI Agent 零明文密钥
+              </span>
+            </>
+          ) : (
+            <>
+              Passwords, 2FA, Cards &amp;
+              <br />
+              <span className='bg-gradient-to-r from-blue-400 to-indigo-300 bg-clip-text text-transparent'>
+                Zero-Leak AI Agent Secrets
+              </span>
+            </>
+          )}
+        </h1>
+
+        <p className='mt-5 max-w-2xl mx-auto text-sm sm:text-base text-slate-300 leading-relaxed'>
+          {isZh
+            ? '无需注册账号、无需浏览器插件。原生融入 macOS & iOS 自动填充与 Passkeys，内置标准 2FA 身份验证器（兼容 Stripe / GitHub），并通过 kb CLI / MCP 让 AI 在零明文下安全调用开发密钥。'
+            : 'No account required. No browser extensions. Native macOS & iOS AutoFill & Passkeys, a built-in RFC 6238 2FA Authenticator, and zero-plaintext CLI/MCP secret injection for AI coding agents.'}
+        </p>
+
+        <div className='mt-8 flex flex-wrap items-center justify-center gap-3'>
+          <Link
+            href='/keybox/support'
+            className='px-6 py-2.5 rounded-full text-sm font-bold text-white shadow-lg shadow-blue-600/30 hover:opacity-95 transition'
+            style={{ background: 'linear-gradient(135deg, #2563EB, #4F46E5)' }}
+          >
+            {isZh ? '阅读完整使用指南 →' : 'Read Quick Start Guide →'}
+          </Link>
+          <a
+            href='#verify-security'
+            className='px-6 py-2.5 rounded-full text-sm font-semibold bg-white/10 hover:bg-white/15 border border-white/15 text-slate-100 transition'
+          >
+            {isZh ? '4 步自证安全性' : 'Verify Zero-Cloud Security'}
+          </a>
+        </div>
+
+        {/* 3 Framed Screenshots */}
+        <div className='mt-12 grid grid-cols-1 sm:grid-cols-3 gap-6 items-start'>
+          {[
+            {
+              src: `${imgPrefix}/01_vault.png`,
+              alt: 'KeyBox Vault & Wallet Cards',
+            },
+            {
+              src: `${imgPrefix}/03_security.png`,
+              alt: 'KeyBox Security Shield Card',
+            },
+            { src: `${imgPrefix}/04_paywall.png`, alt: 'KeyBox Fair Pricing' },
+          ].map(shot => (
+            <div
+              key={shot.src}
+              className='rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-black/50 bg-slate-950/60'
+            >
+              <Image
+                src={shot.src}
+                alt={shot.alt}
+                width={1290}
+                height={2796}
+                className='w-full h-auto block'
+              />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 6 Core Features */}
+      <section className='max-w-5xl mx-auto px-6 py-12 border-t border-white/10'>
+        <h2 className='text-2xl font-bold text-center text-white mb-2'>
+          {isZh ? '为什么选择 KeyBox' : 'Built for Privacy & Daily Speed'}
+        </h2>
+        <p className='text-center text-xs sm:text-sm text-slate-400 mb-9'>
+          {isZh
+            ? '一次加密录入，四处零明文复用：浏览器、iPhone、终端与 AI Agent'
+            : 'Capture once, reuse everywhere with zero plaintext leaks'}
+        </p>
+
+        <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4'>
+          {FEATURES.map(f => (
+            <div
+              key={f.enTitle}
+              className='rounded-2xl p-5 bg-white/[0.04] border border-white/10 hover:border-blue-400/40 transition'
+            >
+              <div className='text-2xl mb-3'>{f.icon}</div>
+              <h3 className='text-sm font-bold text-white mb-1.5'>
+                {isZh ? f.zhTitle : f.enTitle}
+              </h3>
+              <p className='text-xs text-slate-300 leading-relaxed'>
+                {isZh ? f.zhDesc : f.enDesc}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 4-Step Self-Verification Security Banner */}
+      <section
+        id='verify-security'
+        className='max-w-5xl mx-auto px-6 py-12 border-t border-white/10'
+      >
+        <div className='rounded-2xl p-6 sm:p-8 bg-blue-950/35 border border-blue-400/20'>
+          <h2 className='text-xl font-bold text-white mb-2'>
+            {isZh
+              ? '不靠口头承诺，4 步亲自验证 KeyBox 的安全边界'
+              : 'Don’t Trust Claims — Verify KeyBox Yourself in 4 Steps'}
+          </h2>
+          <p className='text-xs sm:text-sm text-slate-300 mb-6'>
+            {isZh
+              ? '安全工具必须经得起抓包、断网与离线恢复的检验。'
+              : 'Real security is verifiable offline, on the wire, and without vendor lock-in.'}
+          </p>
+          <div className='grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-slate-200'>
+            <div className='rounded-xl p-4 bg-white/[0.04] border border-white/10'>
+              <div className='font-bold text-blue-300 mb-1'>
+                1. {isZh ? '断网 / 抓包 0 外连' : '0 External Servers'}
+              </div>
+              <p className='text-slate-300 leading-relaxed'>
+                {isZh
+                  ? '开启飞行模式或用 Little Snitch 监控：除系统 iCloud 同步外 0 条网络请求，App Store 隐私标签「不收集任何数据」。'
+                  : 'Use Airplane Mode or Little Snitch: zero developer servers, zero analytics SDKs, and App Store “Data Not Collected”.'}
+              </p>
+            </div>
+            <div className='rounded-xl p-4 bg-white/[0.04] border border-white/10'>
+              <div className='font-bold text-blue-300 mb-1'>
+                2.{' '}
+                {isZh
+                  ? '独立 Python 脚本解开备份'
+                  : 'Standalone Backup Decryptor'}
+              </div>
+              <p className='text-slate-300 leading-relaxed'>
+                {isZh
+                  ? '.kbvault 采用标准 PBKDF2-HMAC-SHA256 (60万轮) + AES-256-GCM，公开独立解密脚本，即使没有 KeyBox 也能随时解开。'
+                  : '`.kbvault` uses standard PBKDF2-HMAC-SHA256 (600k rounds) + AES-256-GCM with an open Python decryptor script.'}
+              </p>
+            </div>
+            <div className='rounded-xl p-4 bg-white/[0.04] border border-white/10'>
+              <div className='font-bold text-blue-300 mb-1'>
+                3.{' '}
+                {isZh
+                  ? 'AI Agent 彻底隔离个人凭据'
+                  : 'Personal Vault Isolated from AI'}
+              </div>
+              <p className='text-slate-300 leading-relaxed'>
+                {isZh
+                  ? '网站密码、Passkey、银行卡对 MCP 完全隐身；开发密钥仅内存注入 + Touch ID 审批 + 输出流实时脱敏。'
+                  : 'Logins, Passkeys & bank cards are completely invisible to MCP. Dev keys inject into child memory only after Touch ID.'}
+              </p>
+            </div>
+            <div className='rounded-xl p-4 bg-white/[0.04] border border-white/10'>
+              <div className='font-bold text-blue-300 mb-1'>
+                4.{' '}
+                {isZh ? '通用 CSV 随时无痛迁出' : 'Zero Lock-In Portable CSV'}
+              </div>
+              <p className='text-slate-300 leading-relaxed'>
+                {isZh
+                  ? '支持 Chrome、Apple 密码、1Password、Bitwarden 通用 CSV 导入，以及生物识别校验后的标准 CSV 一键导出。'
+                  : 'Import or export RFC 4180 CSVs compatible with Chrome, Apple Passwords, 1Password & Bitwarden anytime.'}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Comparison Table */}
+      <section className='max-w-5xl mx-auto px-6 py-12 border-t border-white/10'>
+        <h2 className='text-xl font-bold text-center text-white mb-7'>
+          {isZh ? '与其他方案对比' : 'How KeyBox Compares'}
+        </h2>
+        <div className='overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.03]'>
+          <table className='w-full text-left text-xs'>
+            <thead className='bg-white/[0.05] text-slate-300'>
+              <tr>
+                <th className='py-3 px-4 font-semibold'>
+                  {isZh ? '核心能力' : 'Capability'}
+                </th>
+                <th className='py-3 px-4 font-bold text-blue-300'>KeyBox</th>
+                <th className='py-3 px-4 font-semibold'>
+                  {isZh ? '传统云端密码库' : 'Cloud Managers'}
+                </th>
+                <th className='py-3 px-4 font-semibold'>
+                  {isZh ? '独立 2FA / 系统自带' : 'Standalone 2FA / Built-in'}
+                </th>
+              </tr>
+            </thead>
+            <tbody className='divide-y divide-white/10 text-slate-300'>
+              {COMPARE_ROWS.map(row => (
+                <tr key={row[1]}>
+                  <td className='py-3 px-4 text-slate-100'>
+                    {isZh ? row[0] : row[1]}
+                  </td>
+                  <td className='py-3 px-4 font-bold text-emerald-400'>
+                    {row[2]}
+                  </td>
+                  <td className='py-3 px-4'>{row[3]}</td>
+                  <td className='py-3 px-4'>{row[4]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* Transparent Pricing */}
+      <section
+        id='pricing'
+        className='max-w-5xl mx-auto px-6 py-12 border-t border-white/10'
+      >
+        <h2 className='text-2xl font-bold text-center text-white mb-2'>
+          {isZh ? '透明定价 · 绝不锁数据' : 'Fair Pricing · Zero Data Lock-In'}
+        </h2>
+        <p className='text-center text-xs sm:text-sm text-slate-400 mb-8'>
+          {isZh
+            ? '所有版本永久免费包含自动填充、Passkeys、2FA 动态码与加密备份导出'
+            : 'AutoFill, Passkeys, 2FA TOTP & encrypted backups stay free forever'}
+        </p>
+
+        <div className='grid grid-cols-1 sm:grid-cols-3 gap-4'>
+          <div className='rounded-2xl p-6 bg-white/[0.04] border border-white/10'>
+            <div className='text-xs font-semibold text-slate-400'>
+              {isZh ? '免费版' : 'Free Forever'}
+            </div>
+            <div className='mt-2 text-3xl font-extrabold text-white'>
+              {isZh ? '¥0' : '$0'}
+            </div>
+            <ul className='mt-4 space-y-2 text-xs text-slate-300'>
+              <li>
+                ✓ {isZh ? '最多 15 条加密条目' : 'Up to 15 encrypted items'}
+              </li>
+              <li>
+                ✓{' '}
+                {isZh
+                  ? '系统自动填充 & Passkeys'
+                  : 'Native AutoFill & Passkeys'}
+              </li>
+              <li>
+                ✓ {isZh ? '内置 2FA 身份验证器' : 'Built-in 2FA Authenticator'}
+              </li>
+              <li>
+                ✓{' '}
+                {isZh
+                  ? '.kbvault 备份 & CSV 导入导出'
+                  : '.kbvault backup & CSV transfer'}
+              </li>
+            </ul>
+          </div>
+
+          <div className='rounded-2xl p-6 bg-blue-600/20 border-2 border-blue-400 relative'>
+            <span className='absolute -top-3 right-5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-500 text-white'>
+              {isZh ? '最受欢迎 · 一次买断' : 'BEST VALUE'}
+            </span>
+            <div className='text-xs font-semibold text-blue-300'>
+              {isZh ? 'KeyBox Pro 终身买断' : 'KeyBox Pro Lifetime'}
+            </div>
+            <div className='mt-2 text-3xl font-extrabold text-white'>
+              {isZh ? '¥68' : '$9.99'}
+              <span className='text-xs font-normal text-slate-300 ml-1'>
+                {isZh ? '一次性' : 'one-time'}
+              </span>
+            </div>
+            <ul className='mt-4 space-y-2 text-xs text-slate-100'>
+              <li>
+                ✓{' '}
+                {isZh
+                  ? '无限加密条目与自定义 #标签'
+                  : 'Unlimited items & custom #tags'}
+              </li>
+              <li>
+                ✓{' '}
+                {isZh
+                  ? 'Mac ↔ iPhone iCloud 端到端同步'
+                  : 'Mac ↔ iPhone iCloud E2EE sync'}
+              </li>
+              <li>
+                ✓{' '}
+                {isZh
+                  ? '全套安全体检卡主题（无水印）'
+                  : 'All Security Shield card themes'}
+              </li>
+              <li>
+                ✓{' '}
+                {isZh
+                  ? '无任何后续续费 · 支持家庭共享'
+                  : 'No recurring fees · Family Sharing'}
+              </li>
+            </ul>
+          </div>
+
+          <div className='rounded-2xl p-6 bg-white/[0.04] border border-white/10'>
+            <div className='text-xs font-semibold text-slate-400'>
+              {isZh ? 'KeyBox Pro 年付订阅' : 'KeyBox Pro Yearly'}
+            </div>
+            <div className='mt-2 text-3xl font-extrabold text-white'>
+              {isZh ? '¥28' : '$3.99'}
+              <span className='text-xs font-normal text-slate-300 ml-1'>
+                {isZh ? '/ 年' : '/ year'}
+              </span>
+            </div>
+            <ul className='mt-4 space-y-2 text-xs text-slate-300'>
+              <li>
+                ✓ {isZh ? '包含 7 天免费试用' : '7-day free trial included'}
+              </li>
+              <li>
+                ✓ {isZh ? '解锁全部 Pro 权益' : 'All Pro features unlocked'}
+              </li>
+              <li>
+                ✓{' '}
+                {isZh ? '随时在 Apple ID 中取消' : 'Cancel anytime in Apple ID'}
+              </li>
+              <li>
+                ✓{' '}
+                {isZh
+                  ? '取消后既有数据永远完整可读'
+                  : 'Existing data stays readable forever'}
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className='max-w-5xl mx-auto px-6 py-8 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400'>
+        <span>© {new Date().getFullYear()} KeyBox · Built by Talljack</span>
+        <div className='flex items-center gap-5'>
+          <Link href='/keybox/support' className='hover:text-white transition'>
+            {isZh ? '使用指南与支持' : 'Support & Guide'}
+          </Link>
+          <Link href='/keybox/privacy' className='hover:text-white transition'>
+            {isZh ? '隐私政策' : 'Privacy Policy'}
+          </Link>
+          <Link href='/keybox/terms' className='hover:text-white transition'>
+            {isZh ? '用户协议' : 'Terms of Use'}
+          </Link>
+        </div>
+      </footer>
+    </div>
+  )
+}
