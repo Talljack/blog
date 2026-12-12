@@ -31,7 +31,8 @@ export default function Page() {
             <li>
               <strong>开启系统自动填充与 Passkeys：</strong>在
               KeyBox「设置」点击 <strong>开启</strong>（或前往 iPhone 设置 →
-              通用 → 自动填充与密码 → 开启 KeyBox）。
+              通用 → 自动填充与密码 → 开启
+              KeyBox），即可原生填充网站密码、Passkey 与 6 位 2FA 动态码。
             </li>
             <li>
               <strong>网页注册 1 步保存：</strong>在 Safari 注册页点键盘上方
@@ -39,14 +40,14 @@ export default function Page() {
               26.2+ 更支持系统原生弹窗自动保存。
             </li>
             <li>
-              <strong>离线拍照/相册识图：</strong>在「录入 →
+              <strong>离线拍照 / 相册识图：</strong>在「录入 →
               智能粘贴」点相机或相册图标，纯离线扫 2FA 二维码或识别银行卡、API
               Key。
             </li>
             <li>
-              <strong>快捷指令与分享菜单：</strong>选中任意密钥点「分享 → Save
-              to KeyBox」，或将 <code>keybox://capture/clipboard</code>{' '}
-              绑定到操作按钮 / 控制中心。
+              <strong>小组件、控制中心与 Siri 快捷指令：</strong>
+              支持桌面小组件、锁屏小组件、iOS 18 控制中心快捷按钮，以及「分享 →
+              Save to KeyBox」和 Siri 原生指令，一键唤起剪贴板预览并加密入库。
             </li>
           </ul>
         </section>
@@ -57,28 +58,38 @@ export default function Page() {
           </h2>
           <ul className='mt-3 list-disc space-y-2 pl-5'>
             <li>
-              <strong>随时呼出面板：</strong>任意窗口按 <code>⌥K</code>
-              （菜单栏可切换 <code>⌥Space</code> / <code>⌘⇧K</code>）。
+              <strong>随时呼出面板与设置：</strong>任意窗口按 <code>⌥K</code>
+              呼出三栏主界面，按 <code>⌘,</code> 打开设置页（支持切换{' '}
+              <code>⌥K</code> / <code>⌥Space</code> / <code>⌃⌥K</code> /{' '}
+              <code>⌘⇧K</code>、中英双语、剪贴板自动清空时长）。
             </li>
             <li>
-              <strong>注册网站自动抓网址：</strong>停留在 Safari / Chrome
-              注册页按 <code>⌥K</code> → Capture →
-              Login，自动填好当前网址与站点名，点魔棒生成并复制强密码，
+              <strong>平台 API Key 极速录入：</strong>网页点击 Copy 复制完整 Key
+              后按 <code>⌥K</code> → <code>⌘N</code> →
+              「粘贴并识别网页」，自动读取当前浏览器域名命名（如{' '}
+              <code>tavily/default</code> + <code>TAVILY_API_KEY</code>
+              ）并关联同域名账号，按 <code>⌘⏎</code> 加密保存后自动清空剪贴板。
+            </li>
+            <li>
+              <strong>注册网站自动抓网址：</strong>停留在 Safari / Chrome / Arc
+              注册页按 <code>⌥K</code> → <code>⌘N</code> →
+              网站登录，自动抓取当前网址与站点名，点魔棒生成并复制强密码，
               <code>⌘⏎</code> 保存。
             </li>
             <li>
-              <strong>Mac ↔ iPhone 同步：</strong>点顶部 ☁️ 云同步图标开启
-              iCloud Drive 自动加密同步（或在终端运行 <code>kb sync</code>
+              <strong>Mac ↔ iPhone 端到端加密同步：</strong>通过 iCloud Keychain
+              同步密钥 + AES-256-GCM 自动同步（或在终端运行 <code>kb sync</code>
               ），也支持一键{' '}
               <strong>
                 AirDrop 隔空投送 <code>.kbvault</code>
               </strong>{' '}
-              到 iPhone。
+              加密备份到 iPhone。
             </li>
             <li>
               <strong>AI Agent 零明文调用：</strong>Claude Code / Codex / T3
-              Code 通过 <code>kb mcp</code> 检索备注与标签、经 Touch ID
-              审批在子进程内存中注入密钥并实时脱敏输出。
+              Code 通过 <code>kb mcp</code> 检索开发类条目、经 Touch ID
+              审批在子进程内存中注入密钥并实时脱敏输出；个人银行卡、网站密码与
+              Passkey 对 AI 彻底隔离不可见。
             </li>
           </ul>
         </section>
