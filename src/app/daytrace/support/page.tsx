@@ -2,77 +2,83 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Daytrace Support · 日迹支持与帮助',
+  title: 'Daymark Support · 日迹支持与帮助',
   description:
-    'Help with Daytrace unified timeline, Screen Time, AI Assistant, Companion Space iCloud sharing, and Daytrace Pro.',
+    'Help with Daymark (日迹, formerly Daytrace) unified timeline, Screen Time, next-morning AI recap, Companion Space, .daymark backup, and Daymark Pro.',
 }
 
 export default function Page() {
   return (
     <article className='mx-auto max-w-3xl px-6 pb-16 text-gray-700 dark:text-gray-300'>
       <p className='text-sm font-medium text-orange-600 dark:text-orange-400'>
-        Daytrace · 日迹
+        Daymark · 日迹
       </p>
       <h1 className='mt-3 text-3xl font-semibold text-gray-950 dark:text-gray-50'>
         Support · 技术支持
       </h1>
       <p className='mt-4 leading-7'>
-        Need help with Daytrace (日迹)? Email{' '}
+        Need help with Daymark (日迹, formerly Daytrace)? Email{' '}
         <a className='underline' href='mailto:support@talljack.com'>
           support@talljack.com
         </a>{' '}
         with your iPhone model, iOS version, and a brief description of the
-        issue.
+        issue. You can also open Profile → Setup &amp; User Guide inside the app
+        for a visual step-by-step walkthrough.
       </p>
 
       <div className='mt-10 space-y-8 text-sm leading-7'>
         <section>
           <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
-            Unified Timeline &amp; Screen Time
+            Unified Timeline, Screen Time &amp; Next-Morning AI Recap
           </h2>
           <p className='mt-3'>
-            Grant Screen Time permission in Profile → Data Sources (or tap the
-            banner on Timeline) to merge your system app usage with Apple
-            Health, location visits, calendar events, and manual entries in one
-            chronological timeline. Use the top-right filter button (default
-            ≥5m) to hide brief app switches.
+            Grant Screen Time permission in Profile → Data Sources (or during
+            onboarding) to merge your system app usage with Apple Health,
+            location visits, calendar events, and photo moments in one
+            chronological timeline. Enable the morning reminder to receive a
+            next-morning AI recap of yesterday’s full 24-hour day in 4
+            selectable tones (Warm, Sharp, Concise, Gentle) and export 6-theme
+            recap posters.
           </p>
         </section>
 
         <section>
           <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
-            Companion Space (Mutual-Consent iCloud Sharing)
+            Companion Space (1 Pro Unlocks 1 Partner Free Share-Back)
           </h2>
           <p className='mt-3'>
             Open Profile → Companion Space to share selected daily activity
-            dimensions with a partner via Apple iCloud or a direct sync code.
-            Ensure both devices are signed into iCloud with available storage.
-            You can pause sharing or tap Revoke Access anytime to delete your
+            dimensions and read-only footprint maps with a partner via Apple
+            iCloud or a direct sync code. One Pro member unlocks 1-to-1 free
+            share-back for their invited partner. You can mask sensitive place
+            keywords, pause sharing, or tap Revoke Access anytime to delete your
             shared CloudKit zone immediately.
           </p>
         </section>
 
         <section>
           <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
-            Language &amp; Exports
+            Backups, Footprints &amp; Exports
           </h2>
           <p className='mt-3'>
             Switch between System, Simplified Chinese, and English anytime in
-            Profile → Language. Export your timeline as Markdown or JSON in
-            Profile → Export Preview, or generate a high-resolution daily poster
-            card from the Timeline share button.
+            Profile → Language. Export a full <code>.daymark</code> archive
+            (including compressed photos, settings, and AI recaps) under Profile
+            → Backup &amp; Restore, or export footprints and timelines as GPX,
+            CSV, Markdown, JSON, and 4-layout share posters.
           </p>
         </section>
 
         <section>
           <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
-            Daytrace Pro Subscriptions
+            Daymark Pro Subscriptions, Lifetime &amp; Offer Codes
           </h2>
           <p className='mt-3'>
-            Subscriptions and lifetime purchases are processed by Apple. To
-            restore a previous purchase, open Profile → Daytrace Pro and tap
-            Restore Purchases. Manage or cancel renewals anytime in your Apple
-            Account subscription settings.
+            Monthly, Yearly (7-day free trial), and one-time Lifetime purchases
+            (¥88 / $12.99) are processed by Apple. To restore a previous
+            purchase or redeem an App Store Offer Code, open Profile → Daymark
+            Pro. Manage or cancel auto-renewing subscriptions anytime in your
+            Apple Account settings.
           </p>
         </section>
       </div>
