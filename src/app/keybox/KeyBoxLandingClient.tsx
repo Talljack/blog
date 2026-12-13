@@ -199,7 +199,8 @@ export default function KeyBoxLandingClient() {
 
         <div className='mt-8 flex flex-wrap items-center justify-center gap-3'>
           <a
-            href='https://github.com/Talljack/keybox/releases/latest/download/KeyBox-0.4.0-macOS.dmg'
+            href='/downloads/keybox/KeyBox-0.4.0-macOS.dmg'
+            download='KeyBox-0.4.0-macOS.dmg'
             className='px-6 py-2.5 rounded-full text-sm font-bold text-white shadow-lg shadow-blue-600/30 hover:opacity-95 transition'
             style={{ background: 'linear-gradient(135deg, #2563EB, #4F46E5)' }}
           >
@@ -214,14 +215,6 @@ export default function KeyBoxLandingClient() {
             className='px-6 py-2.5 rounded-full text-sm font-semibold bg-white/10 hover:bg-white/15 border border-white/15 text-slate-100 transition'
           >
             {isZh ? 'App Store 下载 (iOS) →' : 'iOS App Store →'}
-          </a>
-          <a
-            href='https://github.com/Talljack/keybox/releases'
-            target='_blank'
-            rel='noreferrer'
-            className='px-5 py-2.5 rounded-full text-sm font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition'
-          >
-            {isZh ? 'CLI / GitHub Release' : 'CLI / GitHub'}
           </a>
           <Link
             href='/keybox/support'
@@ -312,7 +305,8 @@ export default function KeyBoxLandingClient() {
               </p>
             </div>
             <a
-              href='https://github.com/Talljack/keybox/releases/latest/download/KeyBox-0.4.0-macOS.dmg'
+              href='/downloads/keybox/KeyBox-0.4.0-macOS.dmg'
+              download='KeyBox-0.4.0-macOS.dmg'
               className='px-4 py-2 rounded-full text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white transition'
             >
               {isZh ? '下载 v0.4.0 DMG ↓' : 'Download v0.4.0 DMG ↓'}
@@ -336,7 +330,7 @@ export default function KeyBoxLandingClient() {
                   : '2. Install kb CLI (Optional)'}
               </div>
               <pre className='mt-1.5 p-2.5 rounded-lg bg-black/60 text-[11px] text-emerald-300 overflow-x-auto font-mono'>
-                {`curl -fsSL https://github.com/Talljack/keybox/releases/latest/download/kb-0.4.0-macos-arm64.tar.gz | tar -xz -C ~/.local/bin`}
+                {`curl -fsSL https://www.talljack.me/downloads/keybox/kb-0.4.0-macos-arm64.tar.gz | tar -xz -C ~/.local/bin`}
               </pre>
             </div>
             <div className='rounded-xl p-4 bg-slate-950/70 border border-white/10'>
