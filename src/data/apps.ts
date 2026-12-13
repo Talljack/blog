@@ -377,7 +377,7 @@ export const allApps: AppCatalogItem[] = [
     accent: 'lime',
     icon: 'languages',
     featured: true,
-    statusBadge: '200+ GitHub Stars',
+    statusBadge: '350+ GitHub Stars',
     pricing: 'Web 免费体验 · 开源可自部署',
     privacyNote: '支持本地浏览器存储与自托管部署，数据完全可控。',
     webUrl: 'https://echo-type.app',
