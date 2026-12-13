@@ -15,22 +15,22 @@ const FEATURES = [
       'Standard RFC 6238 TOTP generator for Stripe, GitHub, Cloudflare & AWS. Scan QR codes offline, auto-fill 6-digit codes, and sync E2EE across Mac & iPhone.',
   },
   {
-    icon: '🔐',
-    zhTitle: '免插件自动填充 & Passkeys',
-    enTitle: 'Zero-Plugin AutoFill & Passkeys',
+    icon: '⚡',
+    zhTitle: '任意 App 焦点框 2 秒自动填入 (⌥K → ↩)',
+    enTitle: 'Universal Mac Auto-Fill (⌥K → ↩)',
     zhDesc:
-      '原生接入 Apple 系统自动填充与 Passkey 硬件级签名，不装任何浏览器插件，Safari / Chrome / App 刷 Touch ID / Face ID 秒登。',
+      '不仅原生接入 Safari / Chrome 自动填充与 Passkeys，在 T3 Code、Cursor、VS Code、终端等 Electron 输入框中按 ⌥K 搜出密钥回车即安全注入，0.3 秒自动清空/还原剪贴板。',
     enDesc:
-      'Native macOS & iOS AutoFill and P-256 Passkeys with zero browser extensions. Biometric Touch ID / Face ID gated across Safari, Chrome & apps.',
+      'Native macOS & iOS AutoFill + Passkeys, plus universal ⌥K → ↩ instant paste into T3 Code, Cursor, VS Code & Terminal with 0.3s concealed clipboard restore.',
   },
   {
     icon: '🤖',
-    zhTitle: 'AI Agent 零明文代理 (CLI / MCP)',
-    enTitle: 'Zero-Leak AI Agent CLI & MCP',
+    zhTitle: 'AI Agent 零明文代理 (MCP / CLI) + 60+ 前缀识别',
+    enTitle: 'Zero-Leak AI Agent MCP & 60+ API Keys',
     zhDesc:
-      '给 Claude Code / Codex / Cursor / T3 Code 通过 kb mcp / kb run 内存注入 API Key + Touch ID 审批 + 实时流式脱敏；个人密码与银行卡彻底对 AI 隐身。',
+      '自动识别 OpenAI、Anthropic、GitHub、AWS、Stripe、Vercel、Slack、Supabase 等 60+ 密钥与 .env 多行拆条；通过 kb mcp / kb run 内存注入 + 域名白名单 + Touch ID 审批，AI 永远看不到明文。',
     enDesc:
-      'Inject secrets into child process memory for Claude Code, Codex & Cursor via `kb run` / `kb mcp` with Touch ID approval, real-time redaction & personal vault isolation.',
+      'Auto-detects 60+ API key formats (OpenAI, Anthropic, GitHub, AWS, Stripe, Vercel, Slack, Supabase) & .env batches. Injects into AI agents via `kb mcp` / `kb run` with domain pinning & Touch ID.',
   },
   {
     icon: '💳',
@@ -199,29 +199,43 @@ export default function KeyBoxLandingClient() {
 
         <div className='mt-8 flex flex-wrap items-center justify-center gap-3'>
           <a
-            href='https://apps.apple.com/app/id6846464778'
-            target='_blank'
-            rel='noreferrer'
+            href='https://github.com/Talljack/keybox/releases/latest/download/KeyBox-0.4.0-macOS.dmg'
             className='px-6 py-2.5 rounded-full text-sm font-bold text-white shadow-lg shadow-blue-600/30 hover:opacity-95 transition'
             style={{ background: 'linear-gradient(135deg, #2563EB, #4F46E5)' }}
           >
-            {isZh ? 'App Store 下载 (iOS) →' : 'Download on App Store →'}
+            {isZh
+              ? '下载 macOS 安装包 (Apple 公证 DMG) ↓'
+              : 'Download for macOS (Notarized DMG) ↓'}
           </a>
           <a
-            href='https://github.com/Talljack/keybox'
+            href='https://apps.apple.com/app/id6846464778'
             target='_blank'
             rel='noreferrer'
             className='px-6 py-2.5 rounded-full text-sm font-semibold bg-white/10 hover:bg-white/15 border border-white/15 text-slate-100 transition'
           >
-            {isZh ? 'macOS 版 & CLI / GitHub' : 'macOS & CLI on GitHub'}
+            {isZh ? 'App Store 下载 (iOS) →' : 'iOS App Store →'}
+          </a>
+          <a
+            href='https://github.com/Talljack/keybox/releases'
+            target='_blank'
+            rel='noreferrer'
+            className='px-5 py-2.5 rounded-full text-sm font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition'
+          >
+            {isZh ? 'CLI / GitHub Release' : 'CLI / GitHub'}
           </a>
           <Link
             href='/keybox/support'
-            className='px-6 py-2.5 rounded-full text-sm font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition'
+            className='px-5 py-2.5 rounded-full text-sm font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition'
           >
-            {isZh ? '使用指南' : 'Quick Start Guide'}
+            {isZh ? '使用指南' : 'Quick Start'}
           </Link>
         </div>
+
+        <p className='mt-3 text-[11px] text-slate-400'>
+          {isZh
+            ? 'macOS 14+ (Apple Silicon / Intel) · Apple Developer ID 签名并公证 · 拖入「应用程序」即用，零安全警告'
+            : 'macOS 14+ · Signed & Apple Notarized Developer ID build · Drag to Applications with zero Gatekeeper warnings'}
+        </p>
 
         {/* 3 Framed Screenshots */}
         <div className='mt-12 grid grid-cols-1 sm:grid-cols-3 gap-6 items-start'>
@@ -278,6 +292,67 @@ export default function KeyBoxLandingClient() {
               </p>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* macOS Desktop + AI Agent MCP Quick Setup */}
+      <section className='max-w-5xl mx-auto px-6 py-12 border-t border-white/10'>
+        <div className='rounded-2xl p-6 sm:p-8 bg-white/[0.03] border border-white/10'>
+          <div className='flex flex-wrap items-center justify-between gap-4 mb-5'>
+            <div>
+              <h2 className='text-xl font-bold text-white'>
+                {isZh
+                  ? 'macOS 桌面端与 AI Agent MCP 30 秒接入'
+                  : 'macOS Desktop & AI Agent MCP in 30 Seconds'}
+              </h2>
+              <p className='text-xs sm:text-sm text-slate-400 mt-1'>
+                {isZh
+                  ? 'Apple 密码装不下的 API Key、.env 与多账号 Token，以及不敢贴给 Claude / Cursor / T3 Code 的密钥，全交给 KeyBox。'
+                  : 'Everything Apple Passwords cannot hold: API keys, .env batches, multi-account tokens & zero-plaintext AI agent brokering.'}
+              </p>
+            </div>
+            <a
+              href='https://github.com/Talljack/keybox/releases/latest/download/KeyBox-0.4.0-macOS.dmg'
+              className='px-4 py-2 rounded-full text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white transition'
+            >
+              {isZh ? '下载 v0.4.0 DMG ↓' : 'Download v0.4.0 DMG ↓'}
+            </a>
+          </div>
+          <div className='grid grid-cols-1 md:grid-cols-3 gap-4 text-xs'>
+            <div className='rounded-xl p-4 bg-slate-950/70 border border-white/10'>
+              <div className='font-bold text-blue-300 mb-1.5'>
+                {isZh ? '1. 拖入应用程序即用' : '1. Drag to Applications'}
+              </div>
+              <p className='text-slate-300 leading-relaxed'>
+                {isZh
+                  ? '打开 Apple 官方公证 DMG，将 KeyBox 拖入 Applications。按 ⌥K 随时呼出搜索，按 ↩ 直接自动填入 T3 Code / Cursor / 浏览器输入框。'
+                  : 'Open the Apple-notarized DMG and drag KeyBox into Applications. Press ⌥K to search and ↩ to auto-fill into T3 Code, Cursor, or any browser.'}
+              </p>
+            </div>
+            <div className='rounded-xl p-4 bg-slate-950/70 border border-white/10'>
+              <div className='font-bold text-blue-300 mb-1.5'>
+                {isZh
+                  ? '2. 安装 kb 命令行 (可选)'
+                  : '2. Install kb CLI (Optional)'}
+              </div>
+              <pre className='mt-1.5 p-2.5 rounded-lg bg-black/60 text-[11px] text-emerald-300 overflow-x-auto font-mono'>
+                {`curl -fsSL https://github.com/Talljack/keybox/releases/latest/download/kb-0.4.0-macos-arm64.tar.gz | tar -xz -C ~/.local/bin`}
+              </pre>
+            </div>
+            <div className='rounded-xl p-4 bg-slate-950/70 border border-white/10'>
+              <div className='font-bold text-blue-300 mb-1.5'>
+                {isZh
+                  ? '3. 接入 Claude / Cursor / T3 Code'
+                  : '3. Connect AI Agents via MCP'}
+              </div>
+              <pre className='mt-1.5 p-2.5 rounded-lg bg-black/60 text-[11px] text-sky-300 overflow-x-auto font-mono'>
+                {`{ "mcpServers": { "keybox": {
+  "command": "~/.local/bin/kb",
+  "args": ["mcp"]
+} } }`}
+              </pre>
+            </div>
+          </div>
         </div>
       </section>
 
