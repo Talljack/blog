@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next'
+import { allApps } from '@/data/apps'
 import { getAllPosts } from '@/lib/blog'
 import { siteConfig } from '@/lib/config'
 
@@ -14,6 +15,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'daily',
       priority: 1,
     },
+    {
+      url: `${baseUrl}/apps`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.95,
+    },
+    ...allApps.map(app => ({
+      url: `${baseUrl}${app.route}`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly' as const,
+      priority: 0.85,
+    })),
     {
       url: `${baseUrl}/blog`,
       lastModified: new Date(),

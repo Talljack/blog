@@ -1,15 +1,11 @@
 import Link from 'next/link'
-import { ArrowUpRight, Github } from 'lucide-react'
+import { ArrowUpRight, Download, Github, Globe } from 'lucide-react'
+import { AppIconTile } from '@/components/AppLandingTemplate'
 import BlogCard from '@/components/BlogCard'
 import Newsletter from '@/components/Newsletter'
-import { featuredProjects, openSourceProjects } from '@/data/projects'
+import { allApps } from '@/data/apps'
+import { openSourceProjects } from '@/data/projects'
 import { getAllPosts, getFeaturedPosts } from '@/lib/blog'
-
-const accentClasses = {
-  lime: 'bg-lime-300 text-stone-950',
-  amber: 'bg-amber-300 text-stone-950',
-  sky: 'bg-sky-300 text-stone-950',
-}
 
 export default async function HomePage() {
   const [allPosts, featuredPosts] = await Promise.all([
@@ -41,13 +37,13 @@ export default async function HomePage() {
             产品、开发者工具和原生应用，关注学习效率、个人生产力与本地优先的软件体验。
           </p>
           <div className='mt-8 flex flex-wrap items-center gap-4'>
-            <a
-              href='#work'
+            <Link
+              href='/apps'
               className='inline-flex min-h-10 items-center gap-2 rounded-lg bg-lime-300 px-4 py-2 text-sm font-semibold text-stone-950 transition-transform duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 focus-visible:ring-offset-2 dark:ring-offset-stone-950'
             >
-              查看正在做的产品
+              浏览全部 {allApps.length} 款应用
               <ArrowUpRight aria-hidden='true' className='h-4 w-4' />
-            </a>
+            </Link>
             <a
               href='https://github.com/Talljack'
               target='_blank'
@@ -97,77 +93,107 @@ export default async function HomePage() {
         <div className='mb-9 flex items-end justify-between gap-6'>
           <div>
             <p className='code-font text-xs tracking-[0.16em] text-stone-500 dark:text-stone-400'>
-              01 / SELECTED WORK
+              01 / APPS &amp; PRODUCTS
             </p>
             <h2 className='heading-font mt-3 text-2xl font-semibold tracking-[-0.012em] text-stone-950 dark:text-stone-100 sm:text-3xl'>
-              正在交付的产品
+              正在交付的产品与 App
             </h2>
           </div>
-          <span className='hidden items-center gap-2 text-xs text-stone-500 sm:flex'>
-            <span className='h-2 w-2 rounded-full bg-lime-400' />
-            actively maintained
-          </span>
+          <Link
+            href='/apps'
+            className='inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-stone-600 transition-colors hover:text-stone-950 dark:text-stone-300 dark:hover:text-white'
+          >
+            全部 {allApps.length} 款应用
+            <ArrowUpRight aria-hidden='true' className='h-4 w-4' />
+          </Link>
         </div>
 
-        <div className='space-y-5'>
-          {featuredProjects.map((project, index) => (
+        <div className='grid gap-5 md:grid-cols-2'>
+          {allApps.map((app, index) => (
             <article
-              key={project.name}
-              className={`group grid gap-7 rounded-xl p-6 transition-transform duration-300 motion-safe:[@media(hover:hover)]:hover:-translate-y-1 sm:p-8 md:grid-cols-[minmax(0,1fr)_auto] ${
+              key={app.slug}
+              className={`group flex flex-col justify-between rounded-xl border border-stone-200/80 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-stone-300 dark:border-white/10 dark:hover:border-white/20 ${
                 index === 0
-                  ? 'bg-white shadow-[0_12px_40px_rgba(28,25,23,0.10)] dark:bg-white/[0.05] dark:shadow-none'
-                  : 'bg-stone-100/80 dark:bg-white/[0.025]'
+                  ? 'bg-white shadow-[0_12px_40px_rgba(28,25,23,0.08)] dark:bg-white/[0.05] dark:shadow-none'
+                  : 'bg-stone-100/70 dark:bg-white/[0.025]'
               }`}
             >
               <div>
-                <div className='flex flex-wrap items-center gap-3'>
-                  <span
-                    className={`code-font rounded px-2 py-1 text-[10px] font-bold tracking-[0.12em] ${accentClasses[project.accent]}`}
-                  >
-                    {project.eyebrow}
-                  </span>
-                  <span className='code-font text-[11px] text-stone-500 dark:text-stone-400'>
-                    {project.signal}
+                <div className='flex items-start justify-between gap-3'>
+                  <div className='flex items-center gap-3'>
+                    <AppIconTile app={app} size='md' />
+                    <div>
+                      <Link
+                        href={app.route}
+                        className='heading-font text-xl font-semibold tracking-[-0.014em] text-stone-950 transition-colors group-hover:text-lime-700 dark:text-stone-100 dark:group-hover:text-lime-300'
+                      >
+                        {app.name}
+                      </Link>
+                      <div className='mt-1 flex flex-wrap gap-1.5'>
+                        {app.platforms.map(p => (
+                          <span
+                            key={p}
+                            className='code-font rounded bg-stone-200/70 px-1.5 py-0.5 text-[10px] text-stone-600 dark:bg-white/10 dark:text-stone-300'
+                          >
+                            {p}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                  <span className='code-font text-[11px] text-stone-400'>
+                    {String(index + 1).padStart(2, '0')}
                   </span>
                 </div>
-                <h3 className='heading-font mt-5 text-3xl font-semibold tracking-[-0.018em] text-stone-950 dark:text-stone-100'>
-                  {project.name}
-                </h3>
-                <p className='mt-3 max-w-2xl text-pretty leading-7 text-stone-600 dark:text-stone-300'>
-                  {project.description}
+
+                <p className='mt-4 text-sm leading-6 text-stone-600 dark:text-stone-300'>
+                  {app.tagline}
                 </p>
-                <ul className='mt-5 flex flex-wrap gap-x-4 gap-y-2 text-xs text-stone-500 dark:text-stone-400'>
-                  {project.stack.map(item => (
-                    <li key={item}>· {item}</li>
-                  ))}
-                </ul>
               </div>
 
-              <div className='flex min-w-36 flex-row items-end gap-4 md:flex-col md:justify-between'>
-                <span className='code-font text-xs text-stone-400'>
-                  0{index + 1}
-                </span>
-                <div className='flex flex-wrap gap-3 md:flex-col md:items-end'>
-                  {project.productHref && (
+              <div className='mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-stone-200/70 pt-4 dark:border-white/10'>
+                <Link
+                  href={app.route}
+                  className='inline-flex items-center gap-1 text-sm font-semibold text-stone-950 underline decoration-lime-400 decoration-2 underline-offset-4 dark:text-stone-100'
+                >
+                  查看介绍
+                  <ArrowUpRight aria-hidden='true' className='h-4 w-4' />
+                </Link>
+
+                <div className='flex items-center gap-2'>
+                  {app.appStoreUrl && (
                     <a
-                      href={project.productHref}
+                      href={app.appStoreUrl}
                       target='_blank'
                       rel='noreferrer'
-                      className='inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-stone-950 underline decoration-lime-400 decoration-2 underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 dark:text-stone-100'
+                      className='inline-flex items-center gap-1.5 rounded-lg bg-stone-950 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-stone-800 dark:bg-lime-300 dark:text-stone-950 dark:hover:bg-lime-200'
                     >
-                      {project.productLabel}
-                      <ArrowUpRight aria-hidden='true' className='h-4 w-4' />
+                      <Download aria-hidden='true' className='h-3.5 w-3.5' />
+                      App Store
                     </a>
                   )}
-                  <a
-                    href={project.href}
-                    target='_blank'
-                    rel='noreferrer'
-                    className='inline-flex min-h-10 items-center gap-1.5 text-sm text-stone-500 transition-colors hover:text-stone-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 dark:text-stone-400 dark:hover:text-white'
-                  >
-                    源码
-                    <ArrowUpRight aria-hidden='true' className='h-3.5 w-3.5' />
-                  </a>
+                  {app.webUrl && (
+                    <a
+                      href={app.webUrl}
+                      target='_blank'
+                      rel='noreferrer'
+                      className='inline-flex items-center gap-1.5 rounded-lg bg-lime-300 px-3 py-1.5 text-xs font-semibold text-stone-950 transition-colors hover:bg-lime-200'
+                    >
+                      <Globe aria-hidden='true' className='h-3.5 w-3.5' />
+                      立即体验
+                    </a>
+                  )}
+                  {!app.appStoreUrl && !app.webUrl && app.macDownloadUrl && (
+                    <a
+                      href={app.macDownloadUrl}
+                      target='_blank'
+                      rel='noreferrer'
+                      className='inline-flex items-center gap-1.5 rounded-lg bg-stone-950 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-stone-800 dark:bg-lime-300 dark:text-stone-950 dark:hover:bg-lime-200'
+                    >
+                      <Download aria-hidden='true' className='h-3.5 w-3.5' />
+                      下载 macOS
+                    </a>
+                  )}
                 </div>
               </div>
             </article>

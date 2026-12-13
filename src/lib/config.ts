@@ -17,7 +17,7 @@ export const siteConfig = {
     },
   },
   navigation: [
-    { name: '作品', href: '/#work' },
+    { name: '应用', href: '/apps' },
     { name: '博客', href: '/blog' },
     { name: '课程', href: '/course' },
     { name: '模板', href: '/template' },

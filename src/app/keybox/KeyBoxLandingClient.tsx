@@ -198,19 +198,29 @@ export default function KeyBoxLandingClient() {
         </p>
 
         <div className='mt-8 flex flex-wrap items-center justify-center gap-3'>
-          <Link
-            href='/keybox/support'
+          <a
+            href='https://apps.apple.com/app/id6846464778'
+            target='_blank'
+            rel='noreferrer'
             className='px-6 py-2.5 rounded-full text-sm font-bold text-white shadow-lg shadow-blue-600/30 hover:opacity-95 transition'
             style={{ background: 'linear-gradient(135deg, #2563EB, #4F46E5)' }}
           >
-            {isZh ? '阅读完整使用指南 →' : 'Read Quick Start Guide →'}
-          </Link>
+            {isZh ? 'App Store 下载 (iOS) →' : 'Download on App Store →'}
+          </a>
           <a
-            href='#verify-security'
+            href='https://github.com/Talljack/keybox'
+            target='_blank'
+            rel='noreferrer'
             className='px-6 py-2.5 rounded-full text-sm font-semibold bg-white/10 hover:bg-white/15 border border-white/15 text-slate-100 transition'
           >
-            {isZh ? '4 步自证安全性' : 'Verify Zero-Cloud Security'}
+            {isZh ? 'macOS 版 & CLI / GitHub' : 'macOS & CLI on GitHub'}
           </a>
+          <Link
+            href='/keybox/support'
+            className='px-6 py-2.5 rounded-full text-sm font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition'
+          >
+            {isZh ? '使用指南' : 'Quick Start Guide'}
+          </Link>
         </div>
 
         {/* 3 Framed Screenshots */}
