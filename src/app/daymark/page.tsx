@@ -2,14 +2,14 @@ import type { Metadata } from 'next'
 import AppLandingTemplate from '@/components/AppLandingTemplate'
 import { getAppBySlug } from '@/data/apps'
 
-const app = getAppBySlug('daytrace')!
+const app = getAppBySlug('daymark')!
 
 export const metadata: Metadata = {
-  title: `${app.name} (Daymark) — ${app.tagline}`,
+  title: `${app.name} — ${app.tagline}`,
   description: app.description,
-  alternates: { canonical: 'https://www.talljack.me/daytrace' },
+  alternates: { canonical: 'https://www.talljack.me/daymark' },
 }
 
-export default function DaymarkPage() {
+export default function DayMarkPage() {
   return <AppLandingTemplate app={app} />
 }

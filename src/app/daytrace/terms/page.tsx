@@ -84,10 +84,10 @@ export default function Page() {
       </div>
 
       <div className='mt-12 flex flex-wrap gap-5 text-sm'>
-        <Link className='underline' href='/daytrace/privacy'>
+        <Link className='underline' href='/daymark/privacy'>
           Privacy Policy
         </Link>
-        <Link className='underline' href='/daytrace/support'>
+        <Link className='underline' href='/daymark/support'>
           Support
         </Link>
       </div>

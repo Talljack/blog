@@ -192,14 +192,14 @@ export const allApps: AppCatalogItem[] = [
     ],
   },
   {
-    slug: 'daytrace',
-    route: '/daytrace',
-    name: '日迹 Daytrace',
-    enName: 'Daytrace',
+    slug: 'daymark',
+    route: '/daymark',
+    name: '日迹 DayMark',
+    enName: 'DayMark',
     eyebrow: 'AUTOMATIC LIFE TIMELINE',
     tagline: '自动时间线与足迹地图：无感串联每日步数、Apple 健康与停留路线。',
     description:
-      '不需要手动打卡的自动生活记录应用。日迹在后台低功耗串联你的每日行走轨迹、停留地点、Apple 健康步数/运动数据与每日复盘，让你随时回看「这一天去过哪、做了什么」。',
+      '不需要手动打卡的自动生活记录应用。日迹 DayMark 在后台低功耗串联你的每日行走轨迹、停留地点、Apple 健康步数/运动数据与每日复盘，让你随时回看「这一天去过哪、做了什么」。',
     category: 'ios',
     platforms: ['iOS', 'Apple Health'],
     accent: 'indigo',
@@ -210,9 +210,9 @@ export const allApps: AppCatalogItem[] = [
     privacyNote:
       '位置与健康数据严格保留在本机与你的私有 iCloud，绝不上传第三方服务器。',
     appStoreUrl: 'https://apps.apple.com/app/id6840523622',
-    supportPath: '/daytrace/support',
-    privacyPath: '/daytrace/privacy',
-    termsPath: '/daytrace/terms',
+    supportPath: '/daymark/support',
+    privacyPath: '/daymark/privacy',
+    termsPath: '/daymark/terms',
     stack: ['SwiftUI', 'CoreLocation', 'HealthKit', 'MapKit'],
     highlights: [
       {
@@ -324,47 +324,6 @@ export const allApps: AppCatalogItem[] = [
     ],
   },
   {
-    slug: 'aimday',
-    route: '/aimday',
-    name: 'Aimday',
-    enName: 'Aimday',
-    eyebrow: 'GOAL EXECUTION SYSTEM',
-    tagline: '把长期目标拆解为每日计划、专注番茄钟与复盘洞察的原生执行系统。',
-    description:
-      '专为把「想法」变成「每日推进」设计的原生 iPhone 目标管理系统。从年度/季度里程碑出发，自动生成每日聚焦清单，配合专注计时、轻量复盘与桌面小组件，让目标真正落地。',
-    category: 'ios',
-    platforms: ['iOS', 'Widgets'],
-    accent: 'sky',
-    icon: 'compass',
-    statusBadge: 'iOS App',
-    pricing: '免费体验 · Pro 解锁完整目标拆解与统计',
-    privacyNote: '数据本地优先存储并支持 iCloud 私有同步。',
-    supportPath: '/aimday/support',
-    privacyPath: '/aimday/privacy',
-    termsPath: '/aimday/terms',
-    stack: ['SwiftUI', 'WidgetKit', 'Live Activities', 'SwiftData'],
-    highlights: [
-      {
-        title: '长期目标 → 里程碑 → 每日行动',
-        description:
-          '把抽象的大目标拆解成可执行的阶段节点与每天 1~3 件核心推进项。',
-      },
-      {
-        title: '内置专注会话计时',
-        description:
-          '直接针对某条任务启动专注时段，自动累计投入时长到对应目标。',
-      },
-      {
-        title: '日/周复盘与进度洞察',
-        description: '清晰看见每个目标的实际推进曲线，及时调整节奏与优先级。',
-      },
-      {
-        title: '锁屏与桌面小组件',
-        description: '把今日最重要的 1 个目标留在主屏幕，打开手机即刻聚焦。',
-      },
-    ],
-  },
-  {
     slug: 'menu-hub',
     route: '/menu-hub',
     name: 'Menu Hub',
@@ -451,44 +410,44 @@ export const allApps: AppCatalogItem[] = [
     ],
   },
   {
-    slug: 'where-my-money',
-    route: '/where-my-money',
-    name: 'WhereMyMoney',
-    enName: 'WhereMyMoney',
-    eyebrow: 'SUBSCRIPTION INTELLIGENCE',
-    tagline: '多币种订阅管理、续费提醒、年度账单分析与 AI 财务助手。',
+    slug: 'indiehackers',
+    route: '/indiehackers',
+    name: 'IndieHackers.cv',
+    enName: 'IndieHackers.cv',
+    eyebrow: 'PROOF-OF-WORK BENTO CV',
+    tagline: '独立开发者的工作量证明 Bento 简历、MRR 验证与创始人实战拆解库。',
     description:
-      '帮你看清每一笔周期性 SaaS、流媒体与云服务开销。集中管理所有订阅服务的扣款周期、多币种汇率换算、到期前提醒与年度消费报告，内置 AI 财务助手给出降本优化建议。',
+      '专为独立开发者打造的中英双语 Proof-of-Work Bento 主页平台：支持专属短链（indiehackers.cv/你的名字）、Stripe 只读验证真实 MRR、GitHub 活跃度同步、一键生成 Build-in-Public 动态海报，并持续拆解全球盈利独立开发者的增长路径与工具箱。',
     category: 'web',
-    platforms: ['Web SaaS'],
+    platforms: ['Web', 'Bilingual EN/中文'],
     accent: 'sky',
-    icon: 'wallet',
-    statusBadge: 'Web App · Open Source',
-    pricing: '在线免费体验 · 社区版开源',
-    privacyNote: '账单数据隔离存储，支持随时导出与自托管。',
-    webUrl: 'https://my-subscriptions.vercel.app',
-    githubUrl: 'https://github.com/Talljack/subscription-manage-community',
-    stack: ['Next.js', 'PostgreSQL', 'Stripe', 'AI Assistant'],
+    icon: 'compass',
+    featured: true,
+    statusBadge: 'Live · indiehackers.cv',
+    pricing: '免费创建 Bento 简历 · Pro 解锁定制域名与高级洞察',
+    privacyNote: 'Stripe 验证仅使用只读 Restricted Key，绝不触碰资金权限。',
+    webUrl: 'https://indiehackers.cv',
+    stack: ['Next.js', 'Supabase', 'Stripe', 'next/og'],
     highlights: [
       {
-        title: '全局订阅日历与续费预警',
+        title: '专属短链 Bento 工作量证明主页',
         description:
-          '提前提醒即将扣款的年付/月付订阅，不再为忘记取消的试用期白白扣费。',
+          '提供 Minimal Light、Warm Paper、Terminal Dark 等多套高质感主题，集中展示你的全部产品与成绩。',
       },
       {
-        title: '多币种自动换算与分类统计',
+        title: 'Stripe 真实 MRR & GitHub 活跃验证',
         description:
-          '美元、人民币、欧元、日元订阅自动按实时汇率汇总，一眼看清月度固定支出。',
+          '通过只读 Stripe Key 与 GitHub API 自动同步可验证的收入徽章与开源提交记录。',
       },
       {
-        title: '可视化年度支出报告',
+        title: '动态 OG / 社交分享海报与徽章',
         description:
-          '按分类、周期与趋势多维度展示订阅结构，快速找出高开销重复工具。',
+          '自动生成 1200×630 X/社交卡片与可嵌入网站的防篡改 SVG 信任徽章，方便 Build in Public。',
       },
       {
-        title: 'AI 财务助手建议',
+        title: '双语独立开发者案例与增长手册',
         description:
-          '基于你的订阅清单自动识别重叠服务并提出更省钱的套餐组合建议。',
+          '持续拆解 Pieter Levels、Marc Lou 等盈利独立开发者的冷启动、SEO 与变现路径。',
       },
     ],
   },
