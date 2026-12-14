@@ -62,6 +62,15 @@ const nextConfig = {
     ]
   },
 
+  async rewrites() {
+    return [
+      {
+        source: '/api/pino-ai/:path*',
+        destination: 'https://pino-ai.yugang-cao12.workers.dev/:path*',
+      },
+    ]
+  },
+
   async headers() {
     return [
       {
@@ -88,6 +97,15 @@ const nextConfig = {
           {
             key: 'Cache-Control',
             value: 'public, s-maxage=60, stale-while-revalidate=300',
+          },
+        ],
+      },
+      {
+        source: '/api/pino-ai/(.*)',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'no-store, max-age=0',
           },
         ],
       },
