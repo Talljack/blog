@@ -9,7 +9,7 @@ import {
 } from '@/lib/security'
 
 // 引入现有的views路由逻辑
-import { Redis } from '@upstash/redis'
+import { getRedisClient, isRedisAvailable } from '@/lib/redis'
 import { promises as fs } from 'fs'
 import path from 'path'
 
@@ -21,15 +21,11 @@ const totalViewsRateLimit = rateLimit({
   windowMs: parseInt(process.env.RATE_LIMIT_WINDOW_MS || '900000'), // 15分钟
 })
 
-const redis = Redis.fromEnv()
-
-const isVercelEnvironment = () => {
-  return process.env.VERCEL === '1' && process.env.KV_REST_API_URL
-}
-
 // 从Redis获取总访问量
 async function getTotalViewsFromKV(): Promise<number> {
   try {
+    const redis = getRedisClient()
+    if (!redis) return 0
     const keys = await redis.keys(`${KV_PREFIX}*`)
     if (keys.length === 0) return 0
 
@@ -77,7 +73,7 @@ async function getTotalViewsFromFile(): Promise<number> {
 
 // 统一接口
 async function getTotalViews(): Promise<number> {
-  if (isVercelEnvironment()) {
+  if (isRedisAvailable()) {
     return await getTotalViewsFromKV()
   } else {
     return await getTotalViewsFromFile()
@@ -105,7 +101,7 @@ export async function GET(request: NextRequest) {
 
     const response = createSuccessResponse({
       totalViews,
-      storage: isVercelEnvironment() ? 'redis' : 'file',
+      storage: isRedisAvailable() ? 'redis' : 'file',
       timestamp: new Date().toISOString(),
     })
 

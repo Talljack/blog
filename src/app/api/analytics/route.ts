@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server'
-import { Redis } from '@upstash/redis'
+import { getRedisClient, isRedisAvailable } from '@/lib/redis'
 import {
   createErrorResponse,
   createSuccessResponse,
@@ -9,7 +9,6 @@ import {
 import { hasAdminAccess } from '@/lib/auth'
 import { getAllPosts } from '@/lib/blog'
 
-const redis = Redis.fromEnv()
 const KV_PREFIX = 'blog:views:'
 
 // 配置速率限制 - 考虑Vercel KV免费版限制
@@ -56,7 +55,8 @@ interface AnalyticsData {
 // 获取所有浏览量数据
 async function getAllViewsData(): Promise<Record<string, number>> {
   try {
-    if (process.env.VERCEL === '1' && process.env.KV_REST_API_URL) {
+    const redis = getRedisClient()
+    if (redis) {
       // Vercel环境使用Redis
       const keys = await redis.keys(`${KV_PREFIX}*`)
       if (keys.length === 0) return {}

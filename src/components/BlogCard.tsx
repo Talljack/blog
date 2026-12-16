@@ -6,11 +6,13 @@ import ViewCounter from './ViewCounter'
 interface BlogCardProps {
   post: BlogPostMeta
   showDescription?: boolean
+  initialViews?: number | null
 }
 
 export default function BlogCard({
   post,
   showDescription = true,
+  initialViews,
 }: BlogCardProps) {
   return (
     <article className='py-4 border-b border-gray-100 dark:border-gray-800 last:border-b-0'>
@@ -70,7 +72,11 @@ export default function BlogCard({
         )}
         <span>{Math.ceil((post.readTime || 5) * 200)} 字</span>
         <span>·</span>
-        <ViewCounter slug={post.slug} increment={false} />
+        <ViewCounter
+          slug={post.slug}
+          increment={false}
+          initialViews={initialViews}
+        />
       </div>
 
       {/* 标签 - 可点击，hover显示剩余标签 */}

@@ -1,6 +1,6 @@
 // 热门文章API - 提供热门文章排行
 import { NextRequest } from 'next/server'
-import { Redis } from '@upstash/redis'
+import { getRedisClient, isRedisAvailable } from '@/lib/redis'
 import { promises as fs } from 'fs'
 import path from 'path'
 import {
@@ -20,15 +20,10 @@ const popularRateLimit = rateLimit({
   windowMs: 300000, // 5分钟窗口 - 适配Vercel KV免费版限制
 })
 
-const redis = Redis.fromEnv()
-
-const isVercelEnvironment = () => {
-  return process.env.VERCEL === '1' && process.env.KV_REST_API_URL
-}
-
 // 获取所有浏览量数据
 async function getAllViews(): Promise<Record<string, number>> {
-  if (isVercelEnvironment()) {
+  const redis = getRedisClient()
+  if (redis) {
     try {
       const keys = await redis.keys(`${KV_PREFIX}*`)
       if (keys.length === 0) return {}
@@ -95,7 +90,7 @@ export async function GET(request: NextRequest) {
     const response = createSuccessResponse({
       posts: popularPosts,
       total: popularPosts.length,
-      storage: isVercelEnvironment() ? 'redis' : 'file',
+      storage: isRedisAvailable() ? 'redis' : 'file',
       generatedAt: new Date().toISOString(),
     })
 

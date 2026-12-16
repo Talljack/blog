@@ -232,23 +232,172 @@ body {
 
 .prose code {
   background: rgb(var(--accent));
-  padding: 0.2rem 0.4rem;
-  border-radius: 0.25rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.3rem;
   font-size: 0.875em;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 500;
+}
+
+.prose code::before,
+.prose code::after {
+  content: none !important;
 }
 
 .prose pre {
-  background: rgb(var(--accent));
-  padding: 1rem;
-  border-radius: 0.5rem;
+  position: relative;
+  background: #f5f3ec;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 1rem 1.15rem;
+  border-radius: 0.65rem;
   overflow-x: auto;
   margin: 1.5rem 0;
+}
+
+.dark .prose pre {
+  background: #141210;
+  border-color: rgba(255, 255, 255, 0.1);
 }
 
 .prose pre code {
   background: transparent;
   padding: 0;
+  font-weight: 400;
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+
+.prose img {
+  border-radius: 0.75rem;
+  cursor: zoom-in;
+  transition: opacity 0.15s ease;
+}
+
+.prose img:hover {
+  opacity: 0.94;
+}
+
+/* 代码语法高亮（Light / Dark 适配暖纸主题） */
+.hljs-comment,
+.hljs-quote {
+  color: #78716c;
+  font-style: italic;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-subst {
+  color: #b45309;
+  font-weight: 500;
+}
+.hljs-string,
+.hljs-doctag,
+.hljs-regexp {
+  color: #15803d;
+}
+.hljs-title,
+.hljs-section,
+.hljs-selector-id,
+.hljs-function .hljs-title {
+  color: #1d4ed8;
+}
+.hljs-number,
+.hljs-literal,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-attr {
+  color: #0f766e;
+}
+.hljs-type,
+.hljs-built_in,
+.hljs-class .hljs-title {
+  color: #7c3aed;
+}
+
+.dark .hljs-comment,
+.dark .hljs-quote {
+  color: #a8a29e;
+}
+.dark .hljs-keyword,
+.dark .hljs-selector-tag,
+.dark .hljs-subst {
+  color: #fbbf24;
+}
+.dark .hljs-string,
+.dark .hljs-doctag,
+.dark .hljs-regexp {
+  color: #86efac;
+}
+.dark .hljs-title,
+.dark .hljs-section,
+.dark .hljs-selector-id,
+.dark .hljs-function .hljs-title {
+  color: #93c5fd;
+}
+.dark .hljs-number,
+.dark .hljs-literal,
+.dark .hljs-variable,
+.dark .hljs-template-variable,
+.dark .hljs-attr {
+  color: #5eead4;
+}
+.dark .hljs-type,
+.dark .hljs-built_in,
+.dark .hljs-class .hljs-title {
+  color: #c4b5fd;
+}
+
+/* 代码块一键复制按钮 */
+.code-copy-btn {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.45rem;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.85);
+  color: #57534e;
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.prose pre:hover .code-copy-btn,
+.code-copy-btn:focus-visible,
+.code-copy-btn[data-copied='true'] {
+  opacity: 1;
+}
+
+.code-copy-btn:hover {
+  background: #ffffff;
+  color: #1c1917;
+}
+
+.code-copy-btn[data-copied='true'] {
+  color: #15803d;
+  border-color: rgba(21, 128, 61, 0.35);
+}
+
+.dark .code-copy-btn {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(28, 25, 23, 0.85);
+  color: #a8a29e;
+}
+
+.dark .code-copy-btn:hover {
+  background: #292524;
+  color: #f5f5f4;
+}
+
+.dark .code-copy-btn[data-copied='true'] {
+  color: #86efac;
+  border-color: rgba(134, 239, 172, 0.4);
 }
 
 /* 搜索高亮样式 */
