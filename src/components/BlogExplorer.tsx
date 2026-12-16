@@ -1,8 +1,9 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { BookOpen, FolderOpen, X } from 'lucide-react'
+import { BookOpen, Clock, Flame, FolderOpen, X } from 'lucide-react'
 import BlogCard from '@/components/BlogCard'
 import type { BlogPostMeta, CategorySummary, SeriesSummary } from '@/lib/blog'
 
@@ -23,6 +24,7 @@ export default function BlogExplorer({
   const activeCategory = searchParams.get('category') || ''
   const activeSeries = searchParams.get('series') || ''
   const [viewsMap, setViewsMap] = useState<Record<string, number> | null>(null)
+  const [sortBy, setSortBy] = useState<'latest' | 'popular'>('latest')
 
   useEffect(() => {
     let cancelled = false
@@ -55,17 +57,41 @@ export default function BlogExplorer({
     router.push(qs ? `/blog?${qs}` : '/blog', { scroll: false })
   }
 
+  const topPopularPosts = useMemo(() => {
+    return [...posts]
+      .sort((a, b) => {
+        const va = viewsMap?.[a.slug] ?? 0
+        const vb = viewsMap?.[b.slug] ?? 0
+        if (vb !== va) return vb - va
+        return new Date(b.date).getTime() - new Date(a.date).getTime()
+      })
+      .slice(0, 5)
+  }, [posts, viewsMap])
+
   const filteredPosts = useMemo(() => {
+    let list: BlogPostMeta[]
     if (activeSeries) {
       const target = seriesList.find(s => s.name === activeSeries)
-      if (target) return target.posts
-      return posts.filter(p => p.series === activeSeries)
+      list = target
+        ? [...target.posts]
+        : posts.filter(p => p.series === activeSeries)
+    } else if (activeCategory) {
+      list = posts.filter(p => p.category === activeCategory)
+    } else {
+      list = [...posts]
     }
-    if (activeCategory) {
-      return posts.filter(p => p.category === activeCategory)
+
+    if (sortBy === 'popular') {
+      return [...list].sort((a, b) => {
+        const va = viewsMap?.[a.slug] ?? 0
+        const vb = viewsMap?.[b.slug] ?? 0
+        if (vb !== va) return vb - va
+        return new Date(b.date).getTime() - new Date(a.date).getTime()
+      })
     }
-    return posts
-  }, [posts, seriesList, activeCategory, activeSeries])
+
+    return list
+  }, [posts, seriesList, activeCategory, activeSeries, sortBy, viewsMap])
 
   return (
     <div>
@@ -155,25 +181,108 @@ export default function BlogExplorer({
         </div>
       )}
 
-      {/* 当前筛选提示 */}
-      {(activeCategory || activeSeries) && (
-        <div className='flex items-center justify-between mb-4 text-xs text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-lg px-3 py-2'>
-          <span>
-            {activeSeries
-              ? `系列专栏「${activeSeries}」· 按章节正序共 ${filteredPosts.length} 篇`
-              : `主题「${activeCategory}」· 共 ${filteredPosts.length} 篇`}
-          </span>
-          <button
-            type='button'
-            onClick={() => updateFilter({})}
-            aria-label='清除筛选'
-            className='inline-flex items-center gap-1 text-gray-500 hover:text-gray-900 dark:hover:text-gray-100 transition-colors'
-          >
-            <X className='w-3.5 h-3.5' />
-            <span>全部</span>
-          </button>
+      {/* 热门阅读 Top 5（未筛选时展示） */}
+      {!activeCategory && !activeSeries && topPopularPosts.length > 0 && (
+        <div className='mb-8 rounded-2xl border border-stone-200/80 bg-stone-50/70 p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.025]'>
+          <div className='mb-3 flex items-center justify-between gap-2'>
+            <div className='flex items-center gap-1.5 text-xs font-semibold text-stone-700 dark:text-stone-200'>
+              <Flame className='h-3.5 w-3.5 text-lime-600 dark:text-lime-400' />
+              <span>热门阅读 Top {topPopularPosts.length}</span>
+            </div>
+            <span className='code-font text-[10px] tracking-[0.12em] text-stone-400 dark:text-stone-500'>
+              MOST READ
+            </span>
+          </div>
+          <ol className='divide-y divide-stone-200/70 dark:divide-white/10'>
+            {topPopularPosts.map((post, idx) => {
+              const views = viewsMap ? (viewsMap[post.slug] ?? 0) : null
+              return (
+                <li key={post.slug}>
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className='group flex items-center justify-between gap-3 py-2.5 transition-colors'
+                  >
+                    <div className='flex min-w-0 items-baseline gap-3'>
+                      <span
+                        className={`code-font w-5 shrink-0 text-xs font-semibold tabular-nums ${
+                          idx < 3
+                            ? 'text-lime-700 dark:text-lime-400'
+                            : 'text-stone-400 dark:text-stone-500'
+                        }`}
+                      >
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <span className='truncate text-sm font-medium text-stone-800 transition-colors group-hover:text-lime-700 dark:text-stone-200 dark:group-hover:text-lime-300'>
+                        {post.title}
+                      </span>
+                    </div>
+                    <span className='code-font shrink-0 text-[11px] tabular-nums text-stone-400 dark:text-stone-500'>
+                      {views !== null ? `${views.toLocaleString()} 阅读` : '—'}
+                    </span>
+                  </Link>
+                </li>
+              )
+            })}
+          </ol>
         </div>
       )}
+
+      {/* 当前筛选提示 + 排序切换 */}
+      <div className='mb-4 flex flex-wrap items-center justify-between gap-3'>
+        {activeCategory || activeSeries ? (
+          <div className='flex flex-1 items-center justify-between gap-2 rounded-lg border border-stone-200/80 bg-stone-50/80 px-3 py-1.5 text-xs text-stone-600 dark:border-white/10 dark:bg-white/[0.03] dark:text-stone-300'>
+            <span>
+              {activeSeries
+                ? `系列专栏「${activeSeries}」· 共 ${filteredPosts.length} 篇`
+                : `主题「${activeCategory}」· 共 ${filteredPosts.length} 篇`}
+            </span>
+            <button
+              type='button'
+              onClick={() => updateFilter({})}
+              aria-label='清除筛选'
+              className='inline-flex items-center gap-1 text-stone-500 transition-colors hover:text-stone-900 dark:hover:text-stone-100'
+            >
+              <X className='h-3.5 w-3.5' />
+              <span>全部</span>
+            </button>
+          </div>
+        ) : (
+          <span className='text-xs font-medium text-stone-500 dark:text-stone-400'>
+            全部文章（{filteredPosts.length}）
+          </span>
+        )}
+
+        <div
+          className='inline-flex items-center rounded-lg border border-stone-200/80 bg-stone-100/70 p-0.5 text-xs dark:border-white/10 dark:bg-white/[0.04]'
+          role='group'
+          aria-label='文章排序方式'
+        >
+          <button
+            type='button'
+            onClick={() => setSortBy('latest')}
+            className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-medium transition-colors ${
+              sortBy === 'latest'
+                ? 'bg-white text-stone-950 shadow-sm dark:bg-stone-800 dark:text-stone-100'
+                : 'text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-200'
+            }`}
+          >
+            <Clock className='h-3 w-3' />
+            {activeSeries ? '按章节' : '最新'}
+          </button>
+          <button
+            type='button'
+            onClick={() => setSortBy('popular')}
+            className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-medium transition-colors ${
+              sortBy === 'popular'
+                ? 'bg-white text-stone-950 shadow-sm dark:bg-lime-300 dark:text-stone-950'
+                : 'text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-200'
+            }`}
+          >
+            <Flame className='h-3 w-3' />
+            热门
+          </button>
+        </div>
+      </div>
 
       {/* 文章列表 */}
       {filteredPosts.length > 0 ? (
