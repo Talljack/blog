@@ -12,12 +12,12 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import ArticleEnhancer from '@/components/ArticleEnhancer'
 import Comments from '@/components/Comments'
+import CopyLinkButton from '@/components/CopyLinkButton'
 import StructuredData from '@/components/StructuredData'
 import ViewCounter from '@/components/ViewCounter'
 import TableOfContents, {
   MobileTableOfContents,
 } from '@/components/TableOfContents'
-import ReadingProgress from '@/components/ReadingProgress'
 import { getPostBySlug, getAllPosts, getSeriesPosts } from '@/lib/blog'
 import { formatDateChinese } from '@/lib/utils'
 
@@ -134,7 +134,6 @@ export default async function PostPage({ params }: PostPageProps) {
   return (
     <>
       <StructuredData type='article' data={post} />
-      <ReadingProgress />
       <div className='min-h-screen relative'>
         {/* TOC Sidebar - Fixed Desktop Only */}
         {post.tableOfContents && post.tableOfContents.length > 0 && (
@@ -150,9 +149,9 @@ export default async function PostPage({ params }: PostPageProps) {
         )}
 
         {/* Main Container */}
-        <div className='max-w-4xl mx-auto px-6 pb-16 lg:pr-80'>
+        <div className='max-w-3xl mx-auto px-6 pb-16 xl:max-w-5xl xl:pr-72'>
           {/* Main Content */}
-          <div className='max-w-2xl'>
+          <div className='max-w-3xl mx-auto xl:mx-0'>
             {/* 返回链接 - 简洁优雅 */}
             <div className='mb-8'>
               <Link
@@ -244,9 +243,13 @@ export default async function PostPage({ params }: PostPageProps) {
                 <div className='flex items-center gap-2 flex-wrap'>
                   <Tag className='w-4 h-4 text-gray-400' />
                   {post.tags.map(tag => (
-                    <span key={tag} className='tag'>
+                    <Link
+                      key={tag}
+                      href={`/tag/${encodeURIComponent(tag)}`}
+                      className='tag hover:opacity-80 transition-opacity'
+                    >
                       {tag}
-                    </span>
+                    </Link>
                   ))}
                 </div>
               )}
@@ -354,8 +357,10 @@ export default async function PostPage({ params }: PostPageProps) {
                     更多博客
                   </Link>
 
-                  {/* 分享按钮 - 可以后续添加 */}
-                  <div className='text-xs text-gray-400'>感谢阅读</div>
+                  <div className='flex items-center gap-3'>
+                    <span className='text-xs text-gray-400'>感谢阅读</span>
+                    <CopyLinkButton />
+                  </div>
                 </div>
               </div>
             </footer>

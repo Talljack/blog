@@ -19,8 +19,8 @@ export const siteConfig = {
   navigation: [
     { name: '应用', href: '/apps' },
     { name: '博客', href: '/blog' },
-    { name: '课程', href: '/course' },
-    { name: '模板', href: '/template' },
+    { name: '此刻', href: '/now' },
+    { name: '工具', href: '/uses' },
     { name: '关于', href: '/about' },
   ],
   seo: {

@@ -104,42 +104,42 @@ export default function Newsletter({
   if (variant === 'card') {
     return (
       <div
-        className={`bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-lg border border-gray-200 dark:border-gray-700 p-6 ${className}`}
+        className={`rounded-xl border border-stone-200/80 bg-stone-100/70 p-6 dark:border-white/10 dark:bg-white/[0.03] ${className}`}
       >
-        <div className='flex items-start gap-4'>
-          <div className='p-3 bg-blue-100 dark:bg-blue-900/40 rounded-lg'>
-            <Mail className='w-6 h-6 text-blue-600 dark:text-blue-400' />
+        <div className='flex flex-col gap-4 sm:flex-row sm:items-start'>
+          <div className='inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-lime-300/80 text-stone-950 dark:bg-lime-300'>
+            <Mail className='h-5 w-5' />
           </div>
 
           <div className='flex-1'>
-            <h3 className='text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2'>
+            <h3 className='heading-font mb-1.5 text-lg font-semibold text-stone-950 dark:text-stone-100'>
               {title}
             </h3>
-            <p className='text-gray-600 dark:text-gray-400 text-sm mb-4'>
+            <p className='mb-4 text-sm leading-6 text-stone-600 dark:text-stone-400'>
               {description}
             </p>
 
             <form onSubmit={handleSubmit} className='space-y-3'>
-              <div className='flex gap-2'>
+              <div className='flex flex-col gap-2 sm:flex-row'>
                 <input
                   type='email'
                   value={email}
                   onChange={e => setEmail(e.target.value)}
                   placeholder='your@email.com'
-                  className='flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400'
+                  className='flex-1 rounded-lg border border-stone-300/80 bg-white px-3.5 py-2 text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-lime-500 dark:border-white/15 dark:bg-stone-900 dark:text-stone-100'
                   disabled={status === 'loading' || status === 'success'}
                 />
                 <button
                   type='submit'
                   disabled={status === 'loading' || status === 'success'}
-                  className='px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white rounded-md transition-colors flex items-center gap-2 whitespace-nowrap'
+                  className='inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-stone-950 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-stone-800 disabled:opacity-50 dark:bg-lime-300 dark:text-stone-950 dark:hover:bg-lime-200'
                 >
                   {status === 'loading' ? (
-                    <Loader2 className='w-4 h-4 animate-spin' />
+                    <Loader2 className='h-4 w-4 animate-spin' />
                   ) : status === 'success' ? (
-                    <Check className='w-4 h-4' />
+                    <Check className='h-4 w-4' />
                   ) : (
-                    <Mail className='w-4 h-4' />
+                    <Mail className='h-4 w-4' />
                   )}
                   {status === 'success' ? '已订阅' : '订阅'}
                 </button>
@@ -149,12 +149,12 @@ export default function Newsletter({
                 <div
                   className={`flex items-center gap-2 text-sm ${
                     status === 'success'
-                      ? 'text-green-600 dark:text-green-400'
+                      ? 'text-lime-700 dark:text-lime-400'
                       : 'text-red-600 dark:text-red-400'
                   }`}
                 >
-                  {status === 'error' && <AlertCircle className='w-4 h-4' />}
-                  {status === 'success' && <Check className='w-4 h-4' />}
+                  {status === 'error' && <AlertCircle className='h-4 w-4' />}
+                  {status === 'success' && <Check className='h-4 w-4' />}
                   {message}
                 </div>
               )}

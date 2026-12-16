@@ -10,9 +10,6 @@ import Logo from './Logo'
 export default function Header() {
   const pathname = usePathname()
 
-  // 判断是否在需要隐藏个人信息的页面 - 现在所有页面都隐藏个人信息
-  const hidePersonalInfo = true
-
   return (
     <header className='w-full py-6'>
       <div className='max-w-5xl mx-auto px-6 sm:px-8'>
@@ -50,7 +47,6 @@ export default function Header() {
                         }`}
                       >
                         {nav.name}
-                        {nav.href === '/template' && '🔥'}
                       </Link>
                     </li>
                   )
@@ -142,7 +138,6 @@ export default function Header() {
                       }`}
                     >
                       {nav.name}
-                      {nav.href === '/template' && '🔥'}
                     </Link>
                   </li>
                 )
@@ -150,85 +145,6 @@ export default function Header() {
             </ul>
           </nav>
         </div>
-
-        {/* 条件性显示个人信息区域 */}
-        {!hidePersonalInfo && (
-          <>
-            {/* 主标题区域 */}
-            <div className='mb-4'>
-              <Link href='/'>
-                <h1 className='heading-font text-2xl font-normal text-gray-900 dark:text-gray-100 hover:opacity-80 transition-opacity'>
-                  Guangzheng Li
-                </h1>
-              </Link>
-            </div>
-
-            {/* 个人简介 */}
-            <div className='mb-6 space-y-2'>
-              <p className='text-sm text-gray-600 dark:text-gray-400'>
-                阅读与思考，真理与自由
-              </p>
-              <p className='text-sm text-gray-600 dark:text-gray-400'>
-                一个还在重新学习，重塑思想的开发者
-              </p>
-            </div>
-
-            {/* 首页搜索框 - 仅在首页且非移动端显示 */}
-            <div className='mb-6 hidden lg:block'>
-              <Search
-                className='max-w-sm'
-                placeholder='搜索文章与构建笔记...'
-              />
-            </div>
-
-            {/* 社交链接 */}
-            <div className='flex items-center flex-wrap text-sm text-gray-600 dark:text-gray-400'>
-              {siteConfig.features.enableRss && (
-                <>
-                  <Link
-                    href='/feed.xml'
-                    className='elegant-link hover:text-gray-900 dark:hover:text-gray-100'
-                  >
-                    RSS订阅
-                  </Link>
-                  <span className='mx-2'>·</span>
-                </>
-              )}
-              {siteConfig.author.social.github && (
-                <>
-                  <Link
-                    href={siteConfig.author.social.github}
-                    target='_blank'
-                    className='elegant-link hover:text-gray-900 dark:hover:text-gray-100'
-                  >
-                    GitHub
-                  </Link>
-                  <span className='mx-2'>·</span>
-                </>
-              )}
-              {siteConfig.author.social.twitter && (
-                <>
-                  <Link
-                    href={siteConfig.author.social.twitter}
-                    target='_blank'
-                    className='elegant-link hover:text-gray-900 dark:hover:text-gray-100'
-                  >
-                    X
-                  </Link>
-                  <span className='mx-2'>·</span>
-                </>
-              )}
-              {siteConfig.author.social.email && (
-                <Link
-                  href={`mailto:${siteConfig.author.social.email}`}
-                  className='elegant-link hover:text-gray-900 dark:hover:text-gray-100'
-                >
-                  联系我
-                </Link>
-              )}
-            </div>
-          </>
-        )}
       </div>
     </header>
   )
