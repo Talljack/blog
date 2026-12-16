@@ -15,32 +15,22 @@ export default function Logo({ className = '', size = 28 }: LogoProps) {
       className={`shrink-0 transition-transform duration-200 group-hover:-translate-y-px group-active:scale-95 ${className}`}
     >
       <rect
-        x='1'
-        y='1'
-        width='30'
-        height='30'
+        x='0.5'
+        y='0.5'
+        width='31'
+        height='31'
         rx='8'
-        className='fill-stone-900 stroke-stone-900/10 dark:fill-stone-900 dark:stroke-white/15'
+        className='fill-stone-900 stroke-stone-900/10 dark:fill-[#22201e] dark:stroke-white/15'
         strokeWidth='1'
       />
-      {/* T */}
       <path
-        d='M6.5 10.5H15.5M11 10.5V22'
-        stroke='#fafaf9'
-        strokeWidth='2.3'
+        d='M8.5 10.5L15.2 16L8.5 21.5'
+        stroke='#FAFAF9'
+        strokeWidth='3'
         strokeLinecap='round'
         strokeLinejoin='round'
       />
-      {/* J */}
-      <path
-        d='M21 10.5V18.6C21 20.7 19.6 22 17.6 22C16.5 22 15.6 21.5 15.1 20.8'
-        stroke='#fafaf9'
-        strokeWidth='2.3'
-        strokeLinecap='round'
-        strokeLinejoin='round'
-      />
-      {/* Signature lime period */}
-      <circle cx='25' cy='21.2' r='1.85' fill='#bef264' />
+      <rect x='16.5' y='19.5' width='7.5' height='3' rx='1.5' fill='#BEF264' />
     </svg>
   )
 }
