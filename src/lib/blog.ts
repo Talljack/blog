@@ -20,6 +20,7 @@ export interface BlogPost {
   date: string
   description: string
   content: string
+  rawContent?: string
   readTime: number
   tags: string[]
   category?: string
@@ -208,6 +209,7 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
       date: data.date || new Date().toISOString(),
       description: data.description || '',
       content: contentHtml,
+      rawContent: content,
       readTime: calculateReadTime(content),
       tags: data.tags || [],
       category: data.category,
@@ -228,6 +230,36 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
 export async function getFeaturedPosts(): Promise<BlogPostMeta[]> {
   const allPosts = await getAllPosts()
   return allPosts.filter(post => post.featured).slice(0, 3)
+}
+
+export async function getRelatedPosts(
+  currentSlug: string,
+  limit = 3
+): Promise<BlogPostMeta[]> {
+  const allPosts = await getAllPosts()
+  const current = allPosts.find(p => p.slug === currentSlug)
+  if (!current) return []
+
+  const currentTags = new Set(current.tags || [])
+
+  return allPosts
+    .filter(p => p.slug !== currentSlug)
+    .map(post => {
+      let score = 0
+      if (current.series && post.series === current.series) score += 4
+      if (current.category && post.category === current.category) score += 3
+      for (const tag of post.tags || []) {
+        if (currentTags.has(tag)) score += 2
+      }
+      return { post, score }
+    })
+    .filter(item => item.score > 0)
+    .sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score
+      return new Date(b.post.date).getTime() - new Date(a.post.date).getTime()
+    })
+    .slice(0, limit)
+    .map(item => item.post)
 }
 
 export async function getPostsByTag(tag: string): Promise<BlogPostMeta[]> {

@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { siteConfig } from '@/lib/config'
-import Search from './Search'
+import CommandPalette from './CommandPalette'
 import ThemeToggle from './ThemeToggle'
 import Logo from './Logo'
 
@@ -56,13 +56,11 @@ export default function Header() {
           </div>
 
           {/* 右侧功能区 */}
-          <div className='flex items-center space-x-3'>
-            {/* 全局搜索 */}
-            <div className='hidden lg:block'>
-              <Search className='w-64' placeholder='搜索文章与构建笔记...' />
-            </div>
+          <div className='flex items-center space-x-2'>
+            {/* 全局 ⌘K 命令面板 */}
+            <CommandPalette />
 
-            <div className='flex items-center space-x-2'>
+            <div className='flex items-center space-x-1'>
               {siteConfig.features.enableRss && (
                 <Link
                   href='/feed.xml'
@@ -114,12 +112,9 @@ export default function Header() {
           </div>
         </div>
 
-        {/* 中小屏幕的搜索和导航 */}
-        <div className='lg:hidden mb-4'>
-          <Search className='w-full mb-4' placeholder='搜索文章与构建笔记...' />
-
-          {/* 移动端导航 */}
-          <nav className='sm:hidden'>
+        {/* 移动端导航 */}
+        <div className='sm:hidden mb-4'>
+          <nav>
             <ul className='flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm'>
               {siteConfig.navigation.map(nav => {
                 const isActive =

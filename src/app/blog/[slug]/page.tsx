@@ -13,12 +13,19 @@ import { notFound } from 'next/navigation'
 import ArticleEnhancer from '@/components/ArticleEnhancer'
 import Comments from '@/components/Comments'
 import CopyLinkButton from '@/components/CopyLinkButton'
+import CopyMarkdownButton from '@/components/CopyMarkdownButton'
+import LikeButton from '@/components/LikeButton'
 import StructuredData from '@/components/StructuredData'
 import ViewCounter from '@/components/ViewCounter'
 import TableOfContents, {
   MobileTableOfContents,
 } from '@/components/TableOfContents'
-import { getPostBySlug, getAllPosts, getSeriesPosts } from '@/lib/blog'
+import {
+  getPostBySlug,
+  getAllPosts,
+  getSeriesPosts,
+  getRelatedPosts,
+} from '@/lib/blog'
 import { formatDateChinese } from '@/lib/utils'
 
 interface PostPageProps {
@@ -122,7 +129,10 @@ export default async function PostPage({ params }: PostPageProps) {
     notFound()
   }
 
-  const seriesPosts = post.series ? await getSeriesPosts(post.series) : []
+  const [seriesPosts, relatedPosts] = await Promise.all([
+    post.series ? getSeriesPosts(post.series) : Promise.resolve([]),
+    getRelatedPosts(post.slug, 3),
+  ])
   const currentSeriesIndex = seriesPosts.findIndex(p => p.slug === post.slug)
   const prevSeriesPost =
     currentSeriesIndex > 0 ? seriesPosts[currentSeriesIndex - 1] : null
@@ -357,13 +367,52 @@ export default async function PostPage({ params }: PostPageProps) {
                     更多博客
                   </Link>
 
-                  <div className='flex items-center gap-3'>
-                    <span className='text-xs text-gray-400'>感谢阅读</span>
+                  <div className='flex items-center gap-2'>
+                    <LikeButton slug={post.slug} />
+                    {post.rawContent && (
+                      <CopyMarkdownButton
+                        title={post.title}
+                        slug={post.slug}
+                        markdown={post.rawContent}
+                      />
+                    )}
                     <CopyLinkButton />
                   </div>
                 </div>
               </div>
             </footer>
+
+            {/* 相关文章推荐 */}
+            {relatedPosts.length > 0 && (
+              <section className='mt-10 pt-8 border-t border-stone-200/80 dark:border-white/10'>
+                <h2 className='heading-font text-sm font-semibold text-stone-900 dark:text-stone-100 mb-4'>
+                  继续阅读
+                </h2>
+                <div className='grid gap-3 sm:grid-cols-3'>
+                  {relatedPosts.map(rel => (
+                    <Link
+                      key={rel.slug}
+                      href={`/blog/${rel.slug}`}
+                      className='group flex flex-col justify-between rounded-xl border border-stone-200/80 bg-stone-50/70 p-4 transition-colors hover:border-stone-300 hover:bg-white dark:border-white/10 dark:bg-white/[0.025] dark:hover:border-white/20 dark:hover:bg-white/[0.05]'
+                    >
+                      <div>
+                        {rel.category && (
+                          <span className='code-font text-[10px] text-lime-700 dark:text-lime-400'>
+                            {rel.category}
+                          </span>
+                        )}
+                        <h3 className='mt-1 line-clamp-2 text-sm font-medium text-stone-900 transition-colors group-hover:text-lime-700 dark:text-stone-100 dark:group-hover:text-lime-300'>
+                          {rel.title}
+                        </h3>
+                      </div>
+                      <p className='mt-3 text-[11px] text-stone-500 dark:text-stone-400'>
+                        {formatDateChinese(rel.date)} · {rel.readTime} 分钟
+                      </p>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
 
             {/* 评论系统 */}
             <div className='mt-12'>
