@@ -2,20 +2,38 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { allApps } from '@/data/apps'
 import { siteConfig } from '@/lib/config'
 import CommandPalette from './CommandPalette'
 import ThemeToggle from './ThemeToggle'
 import Logo from './Logo'
 
+const appRoutes = new Set(allApps.map(app => app.route))
+
+function isNavActive(pathname: string, href: string): boolean {
+  if (href === '/') return pathname === '/'
+  if (href === '/tools') {
+    return (
+      pathname === '/tools' ||
+      pathname.startsWith('/tools/') ||
+      pathname === '/apps' ||
+      pathname.startsWith('/apps/') ||
+      Array.from(appRoutes).some(
+        route => pathname === route || pathname.startsWith(`${route}/`)
+      )
+    )
+  }
+  return pathname === href || pathname.startsWith(`${href}/`)
+}
+
 export default function Header() {
   const pathname = usePathname()
 
   return (
-    <header className='w-full py-6'>
-      <div className='max-w-5xl mx-auto px-6 sm:px-8'>
-        {/* 顶部导航栏 - 优化布局 */}
-        <div className='flex justify-between items-center mb-6'>
-          <div className='flex items-center space-x-6'>
+    <header className='sticky top-0 z-40 w-full border-b border-stone-200/70 bg-[var(--canvas)]/85 backdrop-blur-md transition-colors dark:border-white/10'>
+      <div className='mx-auto max-w-5xl px-6 py-3.5 sm:px-8'>
+        <div className='flex items-center justify-between gap-4'>
+          <div className='flex items-center space-x-7'>
             {/* Logo组件 - 点击回到主页 */}
             <div className='flex items-center gap-2.5'>
               <Logo size={28} />
@@ -27,23 +45,21 @@ export default function Header() {
               </Link>
             </div>
 
-            {/* 导航菜单 */}
-            <nav className='hidden sm:block'>
-              <ul className='flex space-x-6 text-sm'>
+            {/* 桌面导航菜单 */}
+            <nav className='hidden sm:block' aria-label='主导航'>
+              <ul className='flex items-center space-x-6 text-sm'>
                 {siteConfig.navigation.map(nav => {
-                  const isActive =
-                    pathname === nav.href ||
-                    (nav.href !== '/' && pathname.startsWith(nav.href))
+                  const isActive = isNavActive(pathname, nav.href)
 
                   return (
                     <li key={nav.href}>
                       <Link
                         href={nav.href}
                         prefetch={true}
-                        className={`transition-colors ${
+                        className={`relative py-1 transition-colors ${
                           isActive
-                            ? 'text-gray-900 dark:text-gray-100 font-medium'
-                            : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100'
+                            ? 'font-medium text-stone-950 after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-lime-500 dark:text-stone-100 dark:after:bg-lime-300'
+                            : 'text-stone-500 hover:text-stone-950 dark:text-stone-400 dark:hover:text-stone-100'
                         }`}
                       >
                         {nav.name}
@@ -56,20 +72,20 @@ export default function Header() {
           </div>
 
           {/* 右侧功能区 */}
-          <div className='flex items-center space-x-2'>
-            {/* 全局 ⌘K 命令面板 */}
+          <div className='flex items-center space-x-1.5'>
             <CommandPalette />
 
-            <div className='flex items-center space-x-1'>
+            <div className='flex items-center space-x-0.5'>
               {siteConfig.features.enableRss && (
                 <Link
                   href='/feed.xml'
                   target='_blank'
-                  className='p-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors'
+                  className='rounded-lg p-2 text-stone-500 transition-colors hover:bg-stone-200/60 hover:text-stone-950 dark:text-stone-400 dark:hover:bg-white/[0.08] dark:hover:text-stone-100'
                   title='RSS 订阅'
+                  aria-label='RSS 订阅'
                 >
                   <svg
-                    className='w-4 h-4'
+                    className='h-4 w-4'
                     viewBox='0 0 24 24'
                     fill='currentColor'
                   >
@@ -80,11 +96,12 @@ export default function Header() {
               <Link
                 href={siteConfig.author.social.github || '#'}
                 target='_blank'
-                className='p-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors'
+                className='rounded-lg p-2 text-stone-500 transition-colors hover:bg-stone-200/60 hover:text-stone-950 dark:text-stone-400 dark:hover:bg-white/[0.08] dark:hover:text-stone-100'
                 title='GitHub'
+                aria-label='GitHub'
               >
                 <svg
-                  className='w-4 h-4'
+                  className='h-4 w-4'
                   viewBox='0 0 24 24'
                   fill='currentColor'
                 >
@@ -95,11 +112,12 @@ export default function Header() {
                 <Link
                   href={siteConfig.author.social.twitter}
                   target='_blank'
-                  className='p-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors'
+                  className='rounded-lg p-2 text-stone-500 transition-colors hover:bg-stone-200/60 hover:text-stone-950 dark:text-stone-400 dark:hover:bg-white/[0.08] dark:hover:text-stone-100'
                   title='X (Twitter)'
+                  aria-label='X (Twitter)'
                 >
                   <svg
-                    className='w-4 h-4'
+                    className='h-4 w-4'
                     viewBox='0 0 24 24'
                     fill='currentColor'
                   >
@@ -113,33 +131,29 @@ export default function Header() {
         </div>
 
         {/* 移动端导航 */}
-        <div className='sm:hidden mb-4'>
-          <nav>
-            <ul className='flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm'>
-              {siteConfig.navigation.map(nav => {
-                const isActive =
-                  pathname === nav.href ||
-                  (nav.href !== '/' && pathname.startsWith(nav.href))
+        <nav className='mt-2.5 sm:hidden' aria-label='移动端导航'>
+          <ul className='flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-sm'>
+            {siteConfig.navigation.map(nav => {
+              const isActive = isNavActive(pathname, nav.href)
 
-                return (
-                  <li key={`mobile-${nav.href}`}>
-                    <Link
-                      href={nav.href}
-                      prefetch={true}
-                      className={`transition-colors ${
-                        isActive
-                          ? 'text-gray-900 dark:text-gray-100 font-medium'
-                          : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100'
-                      }`}
-                    >
-                      {nav.name}
-                    </Link>
-                  </li>
-                )
-              })}
-            </ul>
-          </nav>
-        </div>
+              return (
+                <li key={`mobile-${nav.href}`}>
+                  <Link
+                    href={nav.href}
+                    prefetch={true}
+                    className={`relative py-0.5 transition-colors ${
+                      isActive
+                        ? 'font-medium text-stone-950 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-lime-500 dark:text-stone-100 dark:after:bg-lime-300'
+                        : 'text-stone-500 hover:text-stone-950 dark:text-stone-400 dark:hover:text-stone-100'
+                    }`}
+                  >
+                    {nav.name}
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        </nav>
       </div>
     </header>
   )

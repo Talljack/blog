@@ -52,10 +52,10 @@ export default function AboutPage() {
             当前关注
           </h2>
           <Link
-            href='/apps'
+            href='/tools'
             className='mt-4 inline-flex items-center gap-1 text-xs font-medium text-stone-500 underline decoration-stone-300 underline-offset-4 hover:text-stone-950 dark:text-stone-400 dark:decoration-stone-600 dark:hover:text-white'
           >
-            查看全部 {allApps.length} 款应用
+            查看全部应用与工具
             <ArrowUpRight aria-hidden='true' className='h-3.5 w-3.5' />
           </Link>
         </div>

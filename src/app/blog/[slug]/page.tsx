@@ -159,7 +159,7 @@ export default async function PostPage({ params }: PostPageProps) {
         )}
 
         {/* Main Container */}
-        <div className='max-w-3xl mx-auto px-6 pb-16 xl:max-w-5xl xl:pr-72'>
+        <div className='max-w-3xl mx-auto px-6 pt-8 pb-16 xl:max-w-5xl xl:pr-72'>
           {/* Main Content */}
           <div className='max-w-3xl mx-auto xl:mx-0'>
             {/* 返回链接 - 简洁优雅 */}

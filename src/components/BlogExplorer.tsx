@@ -82,8 +82,8 @@ export default function BlogExplorer({
               onClick={() => updateFilter({})}
               className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${
                 !activeCategory && !activeSeries
-                  ? 'bg-gray-900 text-white border-gray-900 dark:bg-gray-100 dark:text-gray-900 dark:border-gray-100 font-medium'
-                  : 'bg-transparent text-gray-600 dark:text-gray-400 border-gray-200 dark:border-gray-800 hover:border-gray-400 dark:hover:border-gray-600'
+                  ? 'bg-stone-950 text-white border-stone-950 dark:bg-lime-300 dark:text-stone-950 dark:border-lime-300 font-medium'
+                  : 'bg-transparent text-stone-600 dark:text-stone-400 border-stone-200 dark:border-white/10 hover:border-stone-400 dark:hover:border-white/25'
               }`}
             >
               全部 ({posts.length})
@@ -99,8 +99,8 @@ export default function BlogExplorer({
                   }
                   className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${
                     isActive
-                      ? 'bg-gray-900 text-white border-gray-900 dark:bg-gray-100 dark:text-gray-900 dark:border-gray-100 font-medium'
-                      : 'bg-transparent text-gray-600 dark:text-gray-400 border-gray-200 dark:border-gray-800 hover:border-gray-400 dark:hover:border-gray-600'
+                      ? 'bg-stone-950 text-white border-stone-950 dark:bg-lime-300 dark:text-stone-950 dark:border-lime-300 font-medium'
+                      : 'bg-transparent text-stone-600 dark:text-stone-400 border-stone-200 dark:border-white/10 hover:border-stone-400 dark:hover:border-white/25'
                   }`}
                 >
                   {cat.name} ({cat.count})

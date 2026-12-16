@@ -22,7 +22,7 @@ export default async function BlogPage() {
   ])
 
   return (
-    <main className='max-w-4xl mx-auto px-6 sm:px-8 pb-16'>
+    <main className='max-w-4xl mx-auto px-6 sm:px-8 pt-8 pb-16'>
       {/* 页面标题和描述 - 简洁版本 */}
       <div className='mb-8'>
         <h1 className='heading-font text-xl font-semibold mb-2 text-gray-900 dark:text-gray-100'>
