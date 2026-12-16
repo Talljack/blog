@@ -53,7 +53,7 @@ export default async function TagPage({ params }: TagPageProps) {
   }
 
   return (
-    <main className='max-w-4xl mx-auto px-6 sm:px-8 pb-16'>
+    <main className='max-w-4xl mx-auto px-6 sm:px-8 pt-8 pb-16'>
       {/* 返回链接 */}
       <div className='mb-8'>
         <Link

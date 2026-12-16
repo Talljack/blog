@@ -38,10 +38,10 @@ export default async function HomePage() {
           </p>
           <div className='mt-8 flex flex-wrap items-center gap-4'>
             <Link
-              href='/apps'
+              href='/tools'
               className='inline-flex min-h-10 items-center gap-2 rounded-lg bg-lime-300 px-4 py-2 text-sm font-semibold text-stone-950 transition-transform duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 focus-visible:ring-offset-2 dark:ring-offset-stone-950'
             >
-              浏览全部 {allApps.length} 款应用
+              浏览全部应用与工具
               <ArrowUpRight aria-hidden='true' className='h-4 w-4' />
             </Link>
             <a
@@ -100,10 +100,10 @@ export default async function HomePage() {
             </h2>
           </div>
           <Link
-            href='/apps'
+            href='/tools'
             className='inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-stone-600 transition-colors hover:text-stone-950 dark:text-stone-300 dark:hover:text-white'
           >
-            全部 {allApps.length} 款应用
+            全部应用与工具
             <ArrowUpRight aria-hidden='true' className='h-4 w-4' />
           </Link>
         </div>
