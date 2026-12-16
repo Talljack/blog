@@ -72,19 +72,8 @@ export default function NowPage() {
             此刻正在做的事。
           </h1>
         </div>
-        <div className='space-y-4 text-pretty text-base leading-8 text-stone-600 dark:text-stone-300'>
-          <p>
-            这是一个受{' '}
-            <a
-              href='https://nownownow.com/about'
-              target='_blank'
-              rel='noreferrer'
-              className='underline decoration-stone-300 underline-offset-4 hover:text-stone-950 dark:decoration-stone-600 dark:hover:text-white'
-            >
-              /now 页面运动
-            </a>{' '}
-            启发的动态快照——如果一位许久未见的朋友问我「最近在忙什么」，这就是我此刻的回答。
-          </p>
+        <div className='space-y-4 text-pretty text-base leading-8 text-stone-600 dark:text-stone-300 md:self-end'>
+          <p>记录最近正在写的系列、持续打磨的产品，以及当下关注的工程方向。</p>
           <p className='code-font text-xs text-stone-500 dark:text-stone-400'>
             最后更新：2026 年 12 月 · 中国
           </p>
