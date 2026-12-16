@@ -9,7 +9,9 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
+:root,
+.light {
+  color-scheme: light;
   --foreground-rgb: 41, 37, 36;
   --background-start-rgb: 250, 249, 245;
   --background-end-rgb: 250, 249, 245;
@@ -21,21 +23,9 @@
   --signal: oklch(0.82 0.19 128);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 231, 229, 228;
-    --background-start-rgb: 28, 25, 23;
-    --background-end-rgb: 28, 25, 23;
-    --muted-foreground: 168, 162, 158;
-    --border: 68, 64, 60;
-    --accent: 41, 37, 36;
-    --canvas: oklch(0.13 0.008 95);
-    --ink: oklch(0.91 0.006 95);
-  }
-}
-
-/* 基于类的暗色模式 - 用于手动切换 */
+/* 基于类的暗色模式 - 由 next-themes (attribute="class", enableSystem) 统一控制 */
 .dark {
+  color-scheme: dark;
   --foreground-rgb: 231, 229, 228;
   --background-start-rgb: 28, 25, 23;
   --background-end-rgb: 28, 25, 23;

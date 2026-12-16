@@ -79,7 +79,7 @@ export default async function HomePage() {
             </div>
             <div>
               <dt className='text-3xl font-semibold tabular-nums text-stone-950 dark:text-stone-100'>
-                2017 →
+                2026 →
               </dt>
               <dd className='mt-1 text-sm text-stone-500 dark:text-stone-400'>
                 持续构建与开源
