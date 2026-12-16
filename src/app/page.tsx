@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { ArrowUpRight, Download, Github, Globe } from 'lucide-react'
 import { AppIconTile } from '@/components/AppLandingTemplate'
-import BlogCard from '@/components/BlogCard'
+import HomeRecentPosts from '@/components/HomeRecentPosts'
 import Newsletter from '@/components/Newsletter'
 import { allApps } from '@/data/apps'
 import { openSourceProjects } from '@/data/projects'
@@ -71,10 +71,10 @@ export default async function HomePage() {
             </div>
             <div>
               <dt className='text-3xl font-semibold tabular-nums text-stone-950 dark:text-stone-100'>
-                100+
+                {allApps.length} 款
               </dt>
               <dd className='mt-1 text-sm text-stone-500 dark:text-stone-400'>
-                公开代码仓库
+                已上线原生与 Web 应用
               </dd>
             </div>
             <div>
@@ -263,11 +263,9 @@ export default async function HomePage() {
           </Link>
         </div>
 
-        <div className='space-y-0'>
-          {[...featuredPosts, ...recentPosts].slice(0, 5).map(post => (
-            <BlogCard key={post.slug} post={post} showDescription />
-          ))}
-        </div>
+        <HomeRecentPosts
+          posts={[...featuredPosts, ...recentPosts].slice(0, 5)}
+        />
       </section>
 
       <section className='border-t border-stone-300/70 pt-14 dark:border-white/10'>

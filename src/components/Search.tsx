@@ -129,7 +129,7 @@ export default function Search({
 
       {/* 搜索结果 */}
       {isOpen && (
-        <div className='absolute top-full left-0 right-0 mt-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg z-[100] max-h-80 overflow-hidden min-w-[500px]'>
+        <div className='absolute top-full right-0 mt-2 w-full sm:w-[420px] max-w-[calc(100vw-2rem)] bg-white dark:bg-stone-900 border border-stone-200 dark:border-white/10 rounded-xl shadow-lg z-[100] max-h-80 overflow-hidden'>
           {isLoading ? (
             <div className='p-4 text-center'>
               <div className='flex items-center justify-center space-x-2 text-gray-500 dark:text-gray-400'>

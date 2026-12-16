@@ -1,5 +1,6 @@
+import Link from 'next/link'
 import { ArrowUpRight, Github } from 'lucide-react'
-import { featuredProjects } from '@/data/projects'
+import { allApps } from '@/data/apps'
 import { siteConfig } from '@/lib/config'
 
 export const metadata = {
@@ -32,8 +33,8 @@ export default function AboutPage() {
         </div>
         <div className='space-y-5 text-pretty text-base leading-8 text-stone-600 dark:text-stone-300 sm:text-lg'>
           <p>
-            我是 Talljack，一名来自中国的全栈独立开发者。我的工作横跨
-            Web、桌面端、macOS 原生应用、AI 与开发者基础设施。
+            我是 Talljack，一名来自中国的全栈独立开发者。我的工作横跨 iOS /
+            macOS / watchOS 原生应用、Web 产品、AI 与开发者基础设施。
           </p>
           <p>
             我喜欢那些范围明确、能真正改变日常体验的软件：帮助语言学习者形成练习闭环，帮助
@@ -50,32 +51,37 @@ export default function AboutPage() {
           <h2 className='heading-font mt-3 text-2xl font-semibold text-stone-950 dark:text-stone-100'>
             当前关注
           </h2>
+          <Link
+            href='/apps'
+            className='mt-4 inline-flex items-center gap-1 text-xs font-medium text-stone-500 underline decoration-stone-300 underline-offset-4 hover:text-stone-950 dark:text-stone-400 dark:decoration-stone-600 dark:hover:text-white'
+          >
+            查看全部 {allApps.length} 款应用
+            <ArrowUpRight aria-hidden='true' className='h-3.5 w-3.5' />
+          </Link>
         </div>
         <div className='divide-y divide-stone-300/70 border-y border-stone-300/70 dark:divide-white/10 dark:border-white/10'>
-          {featuredProjects.map((project, index) => (
-            <a
-              key={project.name}
-              href={project.productHref || project.href}
-              target='_blank'
-              rel='noreferrer'
+          {allApps.slice(0, 6).map((app, index) => (
+            <Link
+              key={app.slug}
+              href={app.route}
               className='group grid grid-cols-[2rem_1fr_auto] gap-4 py-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500'
             >
               <span className='code-font text-xs text-stone-400'>
                 0{index + 1}
               </span>
               <div>
-                <h3 className='text-lg font-semibold text-stone-950 dark:text-stone-100'>
-                  {project.name}
+                <h3 className='text-lg font-semibold text-stone-950 transition-colors group-hover:text-lime-700 dark:text-stone-100 dark:group-hover:text-lime-300'>
+                  {app.name}
                 </h3>
                 <p className='mt-2 text-sm leading-6 text-stone-500 dark:text-stone-400'>
-                  {project.description}
+                  {app.tagline}
                 </p>
               </div>
               <ArrowUpRight
                 aria-hidden='true'
                 className='h-4 w-4 text-stone-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5'
               />
-            </a>
+            </Link>
           ))}
         </div>
       </section>
