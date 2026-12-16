@@ -1,21 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
-import { Redis } from '@upstash/redis'
 import { Resend } from 'resend'
+import { getRedisClient } from '@/lib/redis'
 
 // 订阅请求验证
 const subscribeSchema = z.object({
   email: z.string().email('Invalid email address'),
 })
 
-// Redis client for storing subscribers
-const redis = new Redis({
-  url: process.env.UPSTASH_REDIS_REST_URL!,
-  token: process.env.UPSTASH_REDIS_REST_TOKEN!,
-})
-
 // Resend client for sending emails
-const resend = new Resend(process.env.RESEND_API_KEY!)
+const resend = new Resend(process.env.RESEND_API_KEY || '')
 
 // 邮件验证正则
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -41,6 +35,14 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         { success: false, message: '邮箱格式不正确' },
         { status: 400 }
+      )
+    }
+
+    const redis = getRedisClient()
+    if (!redis) {
+      return NextResponse.json(
+        { success: false, message: '订阅存储服务暂未配置' },
+        { status: 503 }
       )
     }
 
@@ -72,7 +74,7 @@ export async function POST(request: NextRequest) {
     // 发送欢迎邮件
     try {
       const { data, error } = await resend.emails.send({
-        from: process.env.EMAIL_FROM || 'noreply@your-domain.com',
+        from: process.env.EMAIL_FROM || 'noreply@talljack.me',
         to: email,
         subject: '🎉 欢迎订阅我的博客！',
         html: `
@@ -129,6 +131,8 @@ export async function POST(request: NextRequest) {
 // 获取订阅统计（可选的管理端点）
 export async function GET() {
   try {
+    const redis = getRedisClient()
+    if (!redis) return NextResponse.json({ count: 0 })
     const count = (await redis.get('newsletter:count')) || 0
     return NextResponse.json({
       count: Number(count),
@@ -143,6 +147,13 @@ export async function GET() {
 // 取消订阅端点 (通过邮箱)
 export async function DELETE(request: NextRequest) {
   try {
+    const redis = getRedisClient()
+    if (!redis) {
+      return NextResponse.json(
+        { success: false, message: '订阅存储服务暂未配置' },
+        { status: 503 }
+      )
+    }
     const { searchParams } = new URL(request.url)
     const email = searchParams.get('email')
 

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useMemo } from 'react'
 import { List } from 'lucide-react'
 import type { TableOfContentsItem } from '@/types/blog'
 
@@ -11,69 +11,70 @@ interface TableOfContentsProps {
   position?: 'sticky' | 'fixed' | 'static'
 }
 
+function parseHeadingsFromHtml(
+  htmlContent: string,
+  maxDepth: number
+): TableOfContentsItem[] {
+  const regex = /<h([1-6])([^>]*)>([\s\S]*?)<\/h\1>/gi
+  const items: TableOfContentsItem[] = []
+  let match: RegExpExecArray | null
+  let index = 0
+
+  while ((match = regex.exec(htmlContent)) !== null) {
+    const level = parseInt(match[1], 10)
+    if (level > maxDepth) {
+      index++
+      continue
+    }
+    const attrs = match[2] || ''
+    const idMatch = attrs.match(/\bid=["']([^"']+)["']/i)
+    const id = idMatch ? idMatch[1] : `heading-${index}`
+    const title = match[3].replace(/<[^>]+>/g, '').trim()
+
+    if (title) {
+      items.push({ id, title, level, children: [] })
+    }
+    index++
+  }
+
+  return items
+}
+
+function buildTocTree(flatItems: TableOfContentsItem[]): TableOfContentsItem[] {
+  const tocItems: TableOfContentsItem[] = []
+  const stack: { item: TableOfContentsItem; level: number }[] = []
+
+  for (const raw of flatItems) {
+    const tocItem: TableOfContentsItem = { ...raw, children: [] }
+    while (stack.length > 0 && stack[stack.length - 1].level >= tocItem.level) {
+      stack.pop()
+    }
+    if (stack.length === 0) {
+      tocItems.push(tocItem)
+    } else {
+      const parent = stack[stack.length - 1].item
+      parent.children = parent.children || []
+      parent.children.push(tocItem)
+    }
+    stack.push({ item: tocItem, level: tocItem.level })
+  }
+
+  return tocItems
+}
+
 export default function TableOfContents({
   content,
   className = '',
   maxDepth = 4,
   position = 'sticky',
 }: TableOfContentsProps) {
-  const [toc, setToc] = useState<TableOfContentsItem[]>([])
+  const toc = useMemo(
+    () =>
+      content ? buildTocTree(parseHeadingsFromHtml(content, maxDepth)) : [],
+    [content, maxDepth]
+  )
   const [activeId, setActiveId] = useState<string>('')
   const observerRef = useRef<IntersectionObserver | null>(null)
-
-  // 从HTML内容中提取目录结构
-  useEffect(() => {
-    const extractTOC = (htmlContent: string): TableOfContentsItem[] => {
-      const parser = new DOMParser()
-      const doc = parser.parseFromString(htmlContent, 'text/html')
-      const headings = doc.querySelectorAll('h1, h2, h3, h4, h5, h6')
-
-      const tocItems: TableOfContentsItem[] = []
-      const stack: { item: TableOfContentsItem; level: number }[] = []
-
-      headings.forEach((heading, index) => {
-        const level = parseInt(heading.tagName.charAt(1))
-        if (level > maxDepth) return
-
-        const id = heading.id || `heading-${index}`
-        const title = heading.textContent || ''
-
-        // 如果标题没有ID，为其添加ID
-        if (!heading.id) {
-          heading.id = id
-        }
-
-        const tocItem: TableOfContentsItem = {
-          id,
-          title,
-          level,
-          children: [],
-        }
-
-        // 处理层级关系
-        while (stack.length > 0 && stack[stack.length - 1].level >= level) {
-          stack.pop()
-        }
-
-        if (stack.length === 0) {
-          tocItems.push(tocItem)
-        } else {
-          const parent = stack[stack.length - 1].item
-          parent.children = parent.children || []
-          parent.children.push(tocItem)
-        }
-
-        stack.push({ item: tocItem, level })
-      })
-
-      return tocItems
-    }
-
-    if (content) {
-      const tocData = extractTOC(content)
-      setToc(tocData)
-    }
-  }, [content, maxDepth])
 
   // 滚动监听，高亮当前章节
   useEffect(() => {
@@ -136,18 +137,21 @@ export default function TableOfContents({
     const hasChildren = item.children && item.children.length > 0
 
     return (
-      <li key={item.id} className={`${depth > 0 ? `ml-${depth * 3}` : ''}`}>
+      <li
+        key={item.id}
+        style={depth > 0 ? { paddingLeft: `${depth * 12}px` } : undefined}
+      >
         <button
           onClick={() => handleTOCClick(item.id)}
           className={`
-            w-full text-left text-xs lg:text-sm transition-all duration-200
-            hover:text-blue-600 dark:hover:text-blue-400
+            w-full text-left text-xs lg:text-sm transition-colors duration-200
+            hover:text-stone-950 dark:hover:text-stone-100
             ${
               isActive
-                ? 'text-blue-600 dark:text-blue-400 font-medium bg-blue-50 dark:bg-blue-900/30'
-                : 'text-gray-600 dark:text-gray-400'
+                ? 'text-lime-800 dark:text-lime-300 font-medium bg-lime-100/70 dark:bg-lime-950/50'
+                : 'text-stone-600 dark:text-stone-400'
             }
-            px-2 py-1 lg:py-1.5 rounded-md block
+            px-2.5 py-1.5 rounded-md block
           `}
           title={item.title}
         >
@@ -179,9 +183,9 @@ export default function TableOfContents({
     <nav
       className={`
         ${positionClasses[position]}
-        w-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md
-        border border-gray-200/50 dark:border-gray-700/50
-        rounded-xl shadow-xl p-3 lg:p-4
+        w-full bg-white/85 dark:bg-stone-900/85 backdrop-blur-md
+        border border-stone-200/80 dark:border-white/10
+        rounded-xl shadow-sm p-3 lg:p-4
         max-h-[min(60vh,400px)] lg:max-h-[calc(100vh-200px)] overflow-y-auto
         text-sm lg:text-base
         ${className}
@@ -189,9 +193,9 @@ export default function TableOfContents({
       aria-label='目录导航'
     >
       {/* 头部 */}
-      <div className='flex items-center gap-2 mb-4'>
-        <List className='w-4 h-4 text-blue-500' />
-        <h3 className='font-semibold text-gray-900 dark:text-gray-100 text-sm'>
+      <div className='flex items-center gap-2 mb-3'>
+        <List className='w-4 h-4 text-lime-600 dark:text-lime-400' />
+        <h3 className='font-semibold text-stone-900 dark:text-stone-100 text-sm'>
           目录
         </h3>
       </div>
@@ -212,26 +216,12 @@ export function MobileTableOfContents({
   content,
   maxDepth = 3,
 }: MobileTOCProps) {
-  const [toc, setToc] = useState<TableOfContentsItem[]>([])
+  const toc = useMemo(
+    () => (content ? parseHeadingsFromHtml(content, maxDepth) : []),
+    [content, maxDepth]
+  )
   const [isOpen, setIsOpen] = useState(false)
   const [activeId, setActiveId] = useState<string>('')
-
-  useEffect(() => {
-    // 提取TOC逻辑（简化版）
-    const parser = new DOMParser()
-    const doc = parser.parseFromString(content, 'text/html')
-    const headings = doc.querySelectorAll('h1, h2, h3, h4')
-
-    const tocItems: TableOfContentsItem[] = Array.from(headings)
-      .slice(0, maxDepth * 3)
-      .map((heading, index) => ({
-        id: heading.id || `heading-${index}`,
-        title: heading.textContent || '',
-        level: parseInt(heading.tagName.charAt(1)),
-      }))
-
-    setToc(tocItems)
-  }, [content, maxDepth])
 
   const handleItemClick = (id: string) => {
     const element = document.getElementById(id)
@@ -246,30 +236,32 @@ export function MobileTableOfContents({
 
   return (
     <>
-      {/* 移动端触发按钮 */}
+      {/* 移动端与中等屏触发按钮 */}
       <button
         onClick={() => setIsOpen(true)}
-        className='md:hidden fixed bottom-20 left-4 z-40 w-12 h-12 bg-blue-600 text-white rounded-full shadow-lg flex items-center justify-center'
+        className='xl:hidden fixed bottom-20 left-4 z-40 w-11 h-11 bg-stone-900 text-white dark:bg-lime-300 dark:text-stone-950 rounded-full shadow-lg flex items-center justify-center transition-transform active:scale-95'
         aria-label='打开目录'
       >
-        <List className='w-6 h-6' />
+        <List className='w-5 h-5' />
       </button>
 
       {/* 全屏抽屉 */}
       {isOpen && (
-        <div className='md:hidden fixed inset-0 z-50 bg-white dark:bg-gray-900 mobile-toc-drawer'>
-          <div className='flex items-center justify-between p-3 border-b border-gray-200 dark:border-gray-700'>
-            <h2 className='text-base font-semibold'>目录</h2>
+        <div className='xl:hidden fixed inset-0 z-50 bg-stone-50 dark:bg-stone-950 mobile-toc-drawer'>
+          <div className='flex items-center justify-between p-4 border-b border-stone-200 dark:border-white/10'>
+            <h2 className='text-base font-semibold text-stone-900 dark:text-stone-100'>
+              目录
+            </h2>
             <button
               onClick={() => setIsOpen(false)}
-              className='w-8 h-8 flex items-center justify-center rounded-full text-gray-500 hover:text-gray-700 hover:bg-gray-100 dark:hover:text-gray-300 dark:hover:bg-gray-800 transition-colors'
+              className='w-8 h-8 flex items-center justify-center rounded-full text-stone-500 hover:text-stone-800 hover:bg-stone-200/70 dark:hover:text-stone-200 dark:hover:bg-white/10 transition-colors'
               aria-label='关闭目录'
             >
               ✕
             </button>
           </div>
 
-          <div className='p-3 overflow-y-auto max-h-[calc(100vh-80px)] mobile-toc-content'>
+          <div className='p-4 overflow-y-auto max-h-[calc(100vh-80px)] mobile-toc-content'>
             <ul className='space-y-1'>
               {toc.map(item => (
                 <li key={item.id}>
@@ -279,11 +271,13 @@ export function MobileTableOfContents({
                       w-full text-left p-2 rounded-md transition-colors text-sm
                       ${
                         activeId === item.id
-                          ? 'bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 font-medium'
-                          : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800'
+                          ? 'bg-lime-100/80 dark:bg-lime-950/50 text-lime-800 dark:text-lime-300 font-medium'
+                          : 'text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-white/[0.06]'
                       }
                     `}
-                    style={{ marginLeft: `${(item.level - 1) * 12}px` }}
+                    style={{
+                      paddingLeft: `${Math.max(0, item.level - 2) * 12 + 8}px`,
+                    }}
                   >
                     <span className='line-clamp-2 leading-5'>{item.title}</span>
                   </button>

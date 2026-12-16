@@ -126,43 +126,47 @@ export default function Comments({ slug, title }: CommentsProps) {
     return () => observer.disconnect()
   }, [isVisible])
 
-  // 如果没有配置 Giscus，显示备用评论界面
+  // 如果没有配置 Giscus，显示优雅的交流引导（不暴露内部配置路径）
   if (
     !siteConfig.giscus?.repo ||
     siteConfig.giscus.repo === 'your-username/your-repo'
   ) {
     return (
       <section className='mt-8'>
-        <h3 className='heading-font text-base font-semibold mb-6 text-gray-900 dark:text-gray-100'>
-          评论
-        </h3>
-
-        <div className='bg-gray-50 dark:bg-gray-800/50 rounded-lg p-6 text-center'>
-          <p className='text-sm text-gray-600 dark:text-gray-400 mb-4'>
-            评论功能尚未配置。
-          </p>
-          <div className='text-xs text-gray-500 dark:text-gray-500 space-y-1'>
-            <p>要启用评论功能，请：</p>
-            <p>1. 创建 GitHub 仓库并启用 Discussions</p>
-            <p>
-              2. 在{' '}
-              <code className='bg-gray-200 dark:bg-gray-700 px-1 py-0.5 rounded'>
-                src/lib/config.ts
-              </code>{' '}
-              中配置 Giscus
-            </p>
-            <p>
-              3. 访问{' '}
-              <a
-                href='https://giscus.app/zh-CN'
-                target='_blank'
-                rel='noopener noreferrer'
-                className='elegant-link'
-              >
-                giscus.app
-              </a>{' '}
-              获取配置参数
-            </p>
+        <div className='rounded-xl border border-stone-200/80 bg-stone-100/60 p-6 dark:border-white/10 dark:bg-white/[0.03]'>
+          <div className='flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'>
+            <div>
+              <h3 className='heading-font text-base font-semibold text-stone-900 dark:text-stone-100'>
+                欢迎交流讨论
+              </h3>
+              <p className='mt-1 text-sm text-stone-600 dark:text-stone-400'>
+                如果这篇文章对你有启发，或你在复现过程中遇到问题，欢迎直接来找我聊。
+              </p>
+            </div>
+            <div className='flex items-center gap-2 shrink-0'>
+              {siteConfig.author.social.twitter && (
+                <a
+                  href={siteConfig.author.social.twitter}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  className='inline-flex items-center gap-1.5 rounded-lg bg-stone-950 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-stone-800 dark:bg-lime-300 dark:text-stone-950 dark:hover:bg-lime-200'
+                >
+                  在 X 上讨论
+                  <ExternalLink className='h-3.5 w-3.5' />
+                </a>
+              )}
+              {siteConfig.author.social.github && (
+                <a
+                  href={siteConfig.author.social.github}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  className='inline-flex items-center gap-1.5 rounded-lg border border-stone-300 px-3.5 py-2 text-xs font-medium text-stone-700 transition-colors hover:bg-stone-200/60 dark:border-white/15 dark:text-stone-300 dark:hover:bg-white/[0.08]'
+                >
+                  GitHub
+                  <ExternalLink className='h-3.5 w-3.5' />
+                </a>
+              )}
+            </div>
           </div>
         </div>
       </section>
@@ -174,7 +178,7 @@ export default function Comments({ slug, title }: CommentsProps) {
       {/* 评论标题栏 */}
       <div className='flex items-center justify-between mb-6'>
         <div className='flex items-center gap-3'>
-          <MessageCircle className='w-5 h-5 text-blue-600 dark:text-blue-400' />
+          <MessageCircle className='w-5 h-5 text-lime-600 dark:text-lime-400' />
           <h3 className='heading-font text-base font-semibold text-gray-900 dark:text-gray-100'>
             评论
             {stats && (

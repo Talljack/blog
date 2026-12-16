@@ -33,7 +33,7 @@ export default function ScrollToTop({
       timeoutId = setTimeout(toggleVisibility, 100)
     }
 
-    window.addEventListener('scroll', handleScroll)
+    window.addEventListener('scroll', handleScroll, { passive: true })
 
     // 初始检查
     toggleVisibility()
@@ -64,14 +64,14 @@ export default function ScrollToTop({
       onClick={scrollToTop}
       className={`
         fixed bottom-8 right-8 z-50
-        w-12 h-12
-        bg-blue-600 hover:bg-blue-700 
-        dark:bg-blue-500 dark:hover:bg-blue-600
-        text-white rounded-full
+        w-11 h-11
+        bg-stone-900 hover:bg-stone-800
+        dark:bg-lime-300 dark:hover:bg-lime-200
+        text-white dark:text-stone-950 rounded-full
         shadow-lg hover:shadow-xl
-        transition-all duration-300 ease-in-out
-        transform hover:scale-110
-        focus:outline-none focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-800
+        transition-all duration-200 ease-out
+        transform hover:scale-105 active:scale-95
+        focus:outline-none focus:ring-2 focus:ring-lime-500 focus:ring-offset-2 dark:focus:ring-offset-stone-950
         md:bottom-8 md:right-8
         sm:bottom-6 sm:right-6
         ${className}
@@ -79,7 +79,7 @@ export default function ScrollToTop({
       aria-label='回到顶部'
       title='回到顶部'
     >
-      <ArrowUp className='w-6 h-6 mx-auto' />
+      <ArrowUp className='w-5 h-5 mx-auto' />
     </button>
   )
 }
@@ -120,7 +120,7 @@ export function ScrollToTopWithProgress({
       timeoutId = setTimeout(handleScroll, 50)
     }
 
-    window.addEventListener('scroll', debouncedHandleScroll)
+    window.addEventListener('scroll', debouncedHandleScroll, { passive: true })
     handleScroll() // 初始检查
 
     return () => {

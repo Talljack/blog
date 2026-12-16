@@ -55,7 +55,7 @@ export default function BlogCard({
       )}
 
       {/* 元信息 - 完全按照参考网站的布局 */}
-      <div className='flex items-center text-xs text-gray-500 dark:text-gray-500 space-x-1'>
+      <div className='flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-stone-500 dark:text-stone-400'>
         <time dateTime={post.date}>{formatDateChinese(post.date)}</time>
         <span>·</span>
         {post.readTime && (
