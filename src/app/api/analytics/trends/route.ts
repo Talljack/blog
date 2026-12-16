@@ -1,6 +1,6 @@
 // 趋势分析API - 提供访问趋势数据
 import { NextRequest } from 'next/server'
-import { Redis } from '@upstash/redis'
+import { getRedisClient, isRedisAvailable } from '@/lib/redis'
 import { promises as fs } from 'fs'
 import path from 'path'
 import {
@@ -19,15 +19,10 @@ const trendsRateLimit = rateLimit({
   windowMs: 300000, // 5分钟窗口 - 适配Vercel KV免费版限制
 })
 
-const redis = Redis.fromEnv()
-
-const isVercelEnvironment = () => {
-  return process.env.VERCEL === '1' && process.env.KV_REST_API_URL
-}
-
 // 获取总浏览量
 async function getTotalViews(): Promise<number> {
-  if (isVercelEnvironment()) {
+  const redis = getRedisClient()
+  if (redis) {
     try {
       const keys = await redis.keys(`${KV_PREFIX}*`)
       if (keys.length === 0) return 0
@@ -201,7 +196,7 @@ export async function GET(request: NextRequest) {
 
     const response = createSuccessResponse({
       ...responseData,
-      storage: isVercelEnvironment() ? 'redis' : 'file',
+      storage: isRedisAvailable() ? 'redis' : 'file',
       generatedAt: new Date().toISOString(),
     })
 

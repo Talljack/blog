@@ -7,18 +7,30 @@ import { sendPageView, sendViewCountEvent } from '@/lib/analytics'
 interface ViewCounterProps {
   slug: string
   increment?: boolean // 是否增加浏览量
+  initialViews?: number | null // number: 已有值; null: 父组件正在批量加载，勿重复发请求; undefined: 自行拉取
   className?: string
 }
 
 export default function ViewCounter({
   slug,
   increment = false,
+  initialViews,
   className = '',
 }: ViewCounterProps) {
-  const [views, setViews] = useState<number | null>(null)
-  const [isLoading, setIsLoading] = useState(true)
+  const [views, setViews] = useState<number | null>(
+    typeof initialViews === 'number' ? initialViews : null
+  )
+  const [isLoading, setIsLoading] = useState(typeof initialViews !== 'number')
 
   useEffect(() => {
+    if (!increment && initialViews !== undefined) {
+      if (typeof initialViews === 'number') {
+        setViews(initialViews)
+        setIsLoading(false)
+      }
+      return
+    }
+
     const fetchAndTrackViews = async () => {
       if (!slug || !slug.trim()) {
         setIsLoading(false)
@@ -123,7 +135,7 @@ export default function ViewCounter({
     }
 
     fetchAndTrackViews()
-  }, [slug, increment])
+  }, [slug, increment, initialViews])
 
   if (isLoading) {
     return (

@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { BookOpen, FolderOpen, X } from 'lucide-react'
 import BlogCard from '@/components/BlogCard'
@@ -22,6 +22,30 @@ export default function BlogExplorer({
 
   const activeCategory = searchParams.get('category') || ''
   const activeSeries = searchParams.get('series') || ''
+  const [viewsMap, setViewsMap] = useState<Record<string, number> | null>(null)
+
+  useEffect(() => {
+    let cancelled = false
+    fetch('/api/views')
+      .then(res => (res.ok ? res.json() : null))
+      .then(json => {
+        if (cancelled || !json) return
+        const data = json.success && json.data ? json.data : json
+        if (data && typeof data === 'object') {
+          const map: Record<string, number> = {}
+          Object.entries(data).forEach(([k, v]) => {
+            if (typeof v === 'number') map[k] = v
+          })
+          setViewsMap(map)
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setViewsMap({})
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   const updateFilter = (next: { category?: string; series?: string }) => {
     const params = new URLSearchParams()
@@ -156,7 +180,12 @@ export default function BlogExplorer({
         <section>
           <div className='space-y-0'>
             {filteredPosts.map(post => (
-              <BlogCard key={post.slug} post={post} showDescription={true} />
+              <BlogCard
+                key={post.slug}
+                post={post}
+                showDescription={true}
+                initialViews={viewsMap ? (viewsMap[post.slug] ?? 0) : null}
+              />
             ))}
           </div>
         </section>

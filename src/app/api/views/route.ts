@@ -1,5 +1,5 @@
 // Upstash Redis版本的Views API
-import { Redis } from '@upstash/redis'
+import { getRedisClient, isRedisAvailable } from '@/lib/redis'
 import {
   createErrorResponse,
   createSuccessResponse,
@@ -24,32 +24,30 @@ const viewsRateLimit = rateLimit({
   windowMs: parseInt(process.env.RATE_LIMIT_WINDOW_MS || '900000'), // 15分钟
 })
 
-// 判断是否在Vercel环境中并配置Redis客户端
-const redis = Redis.fromEnv()
-
-const isVercelEnvironment = () => {
-  return process.env.VERCEL === '1' && process.env.KV_REST_API_URL
-}
-
 // Upstash Redis存储操作
 async function getViewsFromKV(
   slug?: string
 ): Promise<number | Record<string, number>> {
+  const redis = getRedisClient()
+  if (!redis) return slug ? 0 : {}
+
   if (slug) {
     const views = await redis.get(`${KV_PREFIX}${slug}`)
-    return typeof views === 'number' ? views : 0
+    return typeof views === 'number' ? views : Number(views) || 0
   } else {
     // 获取所有浏览量数据
     const keys = await redis.keys(`${KV_PREFIX}*`)
+    if (keys.length === 0) return {}
+
     const pipeline = redis.pipeline()
     keys.forEach(key => pipeline.get(key))
     const values = await pipeline.exec()
 
     const result: Record<string, number> = {}
     keys.forEach((key, index) => {
-      const slug = key.replace(KV_PREFIX, '')
+      const slugKey = key.replace(KV_PREFIX, '')
       const views = values[index]
-      result[slug] = typeof views === 'number' ? views : 0
+      result[slugKey] = typeof views === 'number' ? views : Number(views) || 0
     })
 
     return result
@@ -57,6 +55,8 @@ async function getViewsFromKV(
 }
 
 async function incrementViewsInKV(slug: string): Promise<number> {
+  const redis = getRedisClient()
+  if (!redis) return 0
   const newViews = await redis.incr(`${KV_PREFIX}${slug}`)
   return newViews
 }
@@ -140,7 +140,7 @@ async function incrementViewsInFile(slug: string): Promise<number> {
 async function getViews(
   slug?: string
 ): Promise<number | Record<string, number>> {
-  if (isVercelEnvironment()) {
+  if (isRedisAvailable()) {
     return await getViewsFromKV(slug)
   } else {
     return await getViewsFromFile(slug)
@@ -148,7 +148,7 @@ async function getViews(
 }
 
 async function incrementViews(slug: string): Promise<number> {
-  if (isVercelEnvironment()) {
+  if (isRedisAvailable()) {
     return await incrementViewsInKV(slug)
   } else {
     return await incrementViewsInFile(slug)
@@ -186,7 +186,7 @@ export async function GET(request: NextRequest) {
       const response = createSuccessResponse({
         slug: sanitizedSlug,
         views,
-        storage: isVercelEnvironment() ? 'redis' : 'file',
+        storage: isRedisAvailable() ? 'redis' : 'file',
       })
 
       return setCorsHeaders(response, request.headers.get('origin'))
@@ -198,7 +198,7 @@ export async function GET(request: NextRequest) {
 
       const response = createSuccessResponse({
         ...limitedData,
-        storage: isVercelEnvironment() ? 'redis' : 'file',
+        storage: isRedisAvailable() ? 'redis' : 'file',
       })
       return setCorsHeaders(response, request.headers.get('origin'))
     }
@@ -251,7 +251,7 @@ export async function POST(request: NextRequest) {
     const response = createSuccessResponse({
       slug,
       views: newViews,
-      storage: isVercelEnvironment() ? 'redis' : 'file',
+      storage: isRedisAvailable() ? 'redis' : 'file',
     })
 
     return setCorsHeaders(response, request.headers.get('origin'))

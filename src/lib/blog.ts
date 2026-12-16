@@ -7,6 +7,7 @@ import remarkToc from 'remark-toc'
 import remarkRehype from 'remark-rehype'
 import rehypeSlug from 'rehype-slug'
 import rehypeAutolinkHeadings from 'rehype-autolink-headings'
+import rehypeHighlight from 'rehype-highlight'
 import rehypeStringify from 'rehype-stringify'
 import { JSDOM } from 'jsdom'
 import type { TableOfContentsItem } from '@/types/blog'
@@ -194,6 +195,7 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
           className: ['anchor-link'],
         },
       })
+      .use(rehypeHighlight, { detect: true, ignoreMissing: true })
       .use(rehypeStringify)
       .process(content)
 

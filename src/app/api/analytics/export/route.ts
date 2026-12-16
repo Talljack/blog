@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server'
-import { Redis } from '@upstash/redis'
+import { getRedisClient, isRedisAvailable } from '@/lib/redis'
 import {
   createErrorResponse,
   createSuccessResponse,
@@ -9,7 +9,6 @@ import {
 import { hasAdminAccess } from '@/lib/auth'
 import { getAllPosts } from '@/lib/blog'
 
-const redis = Redis.fromEnv()
 const KV_PREFIX = 'blog:views:'
 
 // 更严格的速率限制用于导出
@@ -83,7 +82,8 @@ export async function GET(request: NextRequest) {
     // 获取浏览量数据
     let viewsData: Record<string, number> = {}
 
-    if (process.env.VERCEL === '1' && process.env.KV_REST_API_URL) {
+    const redis = getRedisClient()
+    if (redis) {
       try {
         const keys = await redis.keys(`${KV_PREFIX}*`)
         if (keys.length > 0) {

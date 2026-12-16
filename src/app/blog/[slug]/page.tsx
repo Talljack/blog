@@ -10,6 +10,7 @@ import {
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import ArticleEnhancer from '@/components/ArticleEnhancer'
 import Comments from '@/components/Comments'
 import StructuredData from '@/components/StructuredData'
 import ViewCounter from '@/components/ViewCounter'
@@ -54,6 +55,18 @@ export async function generateMetadata({
     ? new Date(post.lastModified).toISOString()
     : publishedTime
 
+  const ogParams = new URLSearchParams({
+    title: post.title,
+    description: post.description || '',
+    type: 'article',
+    author: post.author || 'Talljack',
+    date: post.date,
+  })
+  if (post.tags && post.tags.length > 0) {
+    ogParams.set('tags', post.tags.slice(0, 4).join(','))
+  }
+  const ogImageUrl = `/og?${ogParams.toString()}`
+
   return {
     title: post.title,
     description: post.description,
@@ -69,7 +82,7 @@ export async function generateMetadata({
       tags: post.tags,
       images: [
         {
-          url: '/og-image.png', // 你可以为每篇文章设置特定的图片
+          url: ogImageUrl,
           width: 1200,
           height: 630,
           alt: post.title,
@@ -80,7 +93,7 @@ export async function generateMetadata({
       card: 'summary_large_image',
       title: post.title,
       description: post.description,
-      images: ['/og-image.png'],
+      images: [ogImageUrl],
     },
     alternates: {
       canonical: `/blog/${slug}`,
@@ -242,13 +255,8 @@ export default async function PostPage({ params }: PostPageProps) {
             {/* 优雅的分割线 */}
             <div className='elegant-divider mb-8' />
 
-            {/* 文章内容 - 专注阅读模式 */}
-            <article className='prose reading-mode'>
-              <div
-                dangerouslySetInnerHTML={{ __html: post.content }}
-                className='prose max-w-none'
-              />
-            </article>
+            {/* 文章内容 - 专注阅读模式（含代码高亮复制 + 配图灯箱） */}
+            <ArticleEnhancer html={post.content} />
 
             {/* 系列专栏目录与上下篇导航 */}
             {post.series && seriesPosts.length > 0 && (
