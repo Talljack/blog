@@ -2,6 +2,7 @@
 title: '使用 Next.js 构建现代化博客系统'
 description: '详细介绍如何使用 Next.js 15、TypeScript 和 Tailwind CSS 构建一个功能完整的博客系统。'
 date: '2024-01-02'
+category: '知识分享'
 tags: ['Next.js', 'React', 'TypeScript', '博客', '教程']
 featured: true
 author: 'Talljack'

@@ -15,6 +15,27 @@ export default function BlogCard({
   return (
     <article className='py-4 border-b border-gray-100 dark:border-gray-800 last:border-b-0'>
       {/* 文章标题 - 更小的字体，符合参考网站 */}
+      <div className='flex flex-wrap items-center gap-2 mb-1.5'>
+        {post.category && (
+          <Link
+            href={`/blog?category=${encodeURIComponent(post.category)}`}
+            className='text-[11px] font-medium px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors'
+          >
+            {post.category}
+          </Link>
+        )}
+        {post.series && (
+          <Link
+            href={`/blog?series=${encodeURIComponent(post.series)}`}
+            className='text-[11px] font-medium px-2 py-0.5 rounded-full bg-lime-100/80 dark:bg-lime-950/50 text-lime-800 dark:text-lime-300 border border-lime-200 dark:border-lime-900 hover:bg-lime-200/70 dark:hover:bg-lime-900/60 transition-colors'
+          >
+            {post.series}
+            {post.seriesOrder !== undefined
+              ? ` · ${String(post.seriesOrder).padStart(2, '0')}`
+              : ''}
+          </Link>
+        )}
+      </div>
       <h2 className='heading-font text-base font-medium leading-tight mb-2'>
         <Link
           href={`/blog/${post.slug}`}

@@ -1,14 +1,25 @@
-import BlogCard from '@/components/BlogCard'
+import { Suspense } from 'react'
+import BlogExplorer from '@/components/BlogExplorer'
 import TagCloud from '@/components/TagCloud'
-import { getAllPosts, getAllTags } from '@/lib/blog'
+import {
+  getAllCategories,
+  getAllPosts,
+  getAllSeries,
+  getAllTags,
+} from '@/lib/blog'
 
 export const metadata = {
   title: '博客',
-  description: '所有博客文章',
+  description: '所有博客文章、主题分类与系列专栏',
 }
 
 export default async function BlogPage() {
-  const [allPosts, allTags] = await Promise.all([getAllPosts(), getAllTags()])
+  const [allPosts, allTags, categories, seriesList] = await Promise.all([
+    getAllPosts(),
+    getAllTags(),
+    getAllCategories(),
+    getAllSeries(),
+  ])
 
   return (
     <main className='max-w-2xl mx-auto px-6 pb-16'>
@@ -19,26 +30,24 @@ export default async function BlogPage() {
         </h1>
         <p className='text-sm text-gray-600 dark:text-gray-400'>
           共 {allPosts.length} 篇文章
+          {categories.length > 0 && ` · ${categories.length} 个主题`}
+          {seriesList.length > 0 && ` · ${seriesList.length} 个专栏`}
         </p>
       </div>
 
-      {/* 标签云 */}
-      <div className='mb-8 pb-8 border-b border-gray-200 dark:border-gray-800'>
-        <h2 className='heading-font text-sm font-medium mb-4 text-gray-900 dark:text-gray-100'>
-          标签
-        </h2>
-        <TagCloud maxTags={15} />
-      </div>
-
-      {/* 文章列表 */}
+      {/* 主题分类 + 系列专栏 + 文章列表 */}
       {allPosts.length > 0 ? (
-        <section>
-          <div className='space-y-0'>
-            {allPosts.map(post => (
-              <BlogCard key={post.slug} post={post} showDescription={true} />
-            ))}
-          </div>
-        </section>
+        <Suspense
+          fallback={
+            <div className='py-8 text-sm text-gray-500'>加载文章列表中...</div>
+          }
+        >
+          <BlogExplorer
+            posts={allPosts}
+            categories={categories}
+            seriesList={seriesList}
+          />
+        </Suspense>
       ) : (
         <section className='text-center py-16'>
           <div className='space-y-4'>
@@ -52,11 +61,22 @@ export default async function BlogPage() {
         </section>
       )}
 
+      {/* 标签云 */}
+      {allTags.length > 0 && (
+        <div className='mt-12 pt-8 border-t border-gray-200 dark:border-gray-800'>
+          <h2 className='heading-font text-sm font-medium mb-4 text-gray-900 dark:text-gray-100'>
+            全部标签
+          </h2>
+          <TagCloud maxTags={20} />
+        </div>
+      )}
+
       {/* 文章统计 */}
       {allPosts.length > 0 && (
-        <div className='mt-12 pt-8 border-t border-gray-200 dark:border-gray-800 text-center'>
+        <div className='mt-8 pt-6 border-t border-gray-100 dark:border-gray-800/80 text-center'>
           <p className='text-xs text-gray-500 dark:text-gray-500'>
-            共 {allPosts.length} 篇文章 · {allTags.length} 个标签
+            共 {allPosts.length} 篇文章 · {categories.length} 个主题 ·{' '}
+            {allTags.length} 个标签
           </p>
         </div>
       )}
