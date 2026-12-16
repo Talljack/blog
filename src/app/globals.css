@@ -502,19 +502,6 @@ body {
     0 4px 6px -1px rgba(0, 0, 0, 0.1),
     0 2px 4px -1px rgba(0, 0, 0, 0.06);
 }
-/* 搜索结果高亮 */
-.search-highlight {
-  background-color: rgb(254 240 138 / 0.5); /* yellow-200 with opacity */
-  padding: 0.1rem 0.2rem;
-  border-radius: 0.25rem;
-  font-weight: 500;
-}
-
-/* 深色模式下的搜索高亮 */
-.dark .search-highlight {
-  background-color: rgb(180 83 9 / 0.3); /* amber-700 with opacity */
-}
-
 /* 限制文本行数 */
 .line-clamp-1 {
   overflow: hidden;

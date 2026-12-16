@@ -1,14 +1,12 @@
-import { NextRequest, NextResponse } from 'next/server'
-import { Redis } from '@upstash/redis'
-
-// Redis client for storing subscribers
-const redis = new Redis({
-  url: process.env.UPSTASH_REDIS_REST_URL!,
-  token: process.env.UPSTASH_REDIS_REST_TOKEN!,
-})
+import { NextRequest } from 'next/server'
+import { getRedisClient } from '@/lib/redis'
 
 export async function GET(request: NextRequest) {
   try {
+    const redis = getRedisClient()
+    if (!redis) {
+      return new Response('订阅存储服务暂未配置', { status: 503 })
+    }
     const { searchParams } = new URL(request.url)
     const token = searchParams.get('token')
 

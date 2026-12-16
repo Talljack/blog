@@ -1,17 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { Redis } from '@upstash/redis'
 import { Resend } from 'resend'
 import { z } from 'zod'
 import { getPostBySlug } from '@/lib/blog'
-
-// Redis client for storing subscribers
-const redis = new Redis({
-  url: process.env.UPSTASH_REDIS_REST_URL!,
-  token: process.env.UPSTASH_REDIS_REST_TOKEN!,
-})
+import { getRedisClient } from '@/lib/redis'
 
 // Resend client for sending emails
-const resend = new Resend(process.env.RESEND_API_KEY!)
+const resend = new Resend(process.env.RESEND_API_KEY || '')
 
 // 发送邮件请求验证
 const sendNewsletterSchema = z.object({
@@ -25,6 +19,13 @@ const sendNewsletterSchema = z.object({
 
 export async function POST(request: NextRequest) {
   try {
+    const redis = getRedisClient()
+    if (!redis) {
+      return NextResponse.json(
+        { success: false, message: '订阅存储服务暂未配置' },
+        { status: 503 }
+      )
+    }
     const body = await request.json()
 
     // 验证请求数据
@@ -141,7 +142,7 @@ export async function POST(request: NextRequest) {
         }
 
         const { data, error } = await resend.emails.send({
-          from: process.env.EMAIL_FROM || 'noreply@your-domain.com',
+          from: process.env.EMAIL_FROM || 'noreply@talljack.me',
           to: email,
           subject: `🎉 来自 Talljack 的新文章：${finalTitle}`,
           html: `
@@ -291,6 +292,8 @@ export async function POST(request: NextRequest) {
 // 获取发送历史
 export async function GET() {
   try {
+    const redis = getRedisClient()
+    if (!redis) return NextResponse.json({ history: [] })
     const history = await redis.lrange('newsletter:history', 0, 9) // 获取最近10条记录
     const parsedHistory = history
       .map(record => {

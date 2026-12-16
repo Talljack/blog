@@ -35,16 +35,16 @@ export default function TotalViewsCounter() {
 
   if (loading) {
     return (
-      <span className='text-xs text-gray-400 dark:text-gray-600'>
+      <span className='text-xs text-stone-500 dark:text-stone-400'>
         总访问量: <span className='animate-pulse'>...</span>
       </span>
     )
   }
 
   return (
-    <span className='text-xs text-gray-400 dark:text-gray-600'>
+    <span className='text-xs text-stone-500 dark:text-stone-400'>
       总访问量:{' '}
-      <span className='font-medium text-gray-500 dark:text-gray-500'>
+      <span className='font-medium text-stone-700 dark:text-stone-300 tabular-nums'>
         {totalViews?.toLocaleString() || 0}
       </span>
     </span>

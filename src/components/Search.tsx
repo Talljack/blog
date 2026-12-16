@@ -107,7 +107,7 @@ export default function Search({
     <div ref={searchRef} className={`relative ${className}`}>
       {/* 搜索输入框 */}
       <div className='relative'>
-        <SearchIcon className='absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400' />
+        <SearchIcon className='absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-stone-400' />
         <input
           ref={inputRef}
           type='text'
@@ -115,7 +115,7 @@ export default function Search({
           value={query}
           onChange={e => setQuery(e.target.value)}
           onFocus={() => results.length > 0 && setIsOpen(true)}
-          className='w-full pl-10 pr-10 py-2 text-sm border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 transition-colors'
+          className='w-full pl-10 pr-10 py-2 text-sm border border-stone-200/90 dark:border-white/10 rounded-lg bg-white/80 dark:bg-white/[0.04] text-stone-900 dark:text-stone-100 placeholder-stone-400 dark:placeholder-stone-500 focus:outline-none focus:ring-2 focus:ring-lime-500/70 dark:focus:ring-lime-400/60 transition-colors'
         />
         {query && (
           <button
