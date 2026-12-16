@@ -1,315 +1,258 @@
 'use client'
 
-import { siteConfig } from '@/lib/config'
-import { useTheme } from 'next-themes'
-import { useEffect, useRef, useState } from 'react'
-import { MessageCircle, ExternalLink, Loader2, Eye, EyeOff } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Loader2, MessageCircle, Send } from 'lucide-react'
+
+interface BlogComment {
+  id: string
+  author: string
+  content: string
+  createdAt: string
+}
 
 interface CommentsProps {
   slug: string
   title: string
 }
 
-interface CommentStats {
-  count: number
-  lastUpdated?: string
+function formatCommentTime(iso: string): string {
+  const date = new Date(iso)
+  if (Number.isNaN(date.getTime())) return ''
+  return date.toLocaleString('zh-CN', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
 }
 
-export default function Comments({ slug, title }: CommentsProps) {
-  const ref = useRef<HTMLDivElement>(null)
-  const { resolvedTheme } = useTheme()
+export default function Comments({ slug }: CommentsProps) {
+  const [comments, setComments] = useState<BlogComment[]>([])
   const [isLoading, setIsLoading] = useState(true)
-  const [isVisible, setIsVisible] = useState(false)
+  const [author, setAuthor] = useState('')
+  const [content, setContent] = useState('')
+  const [website, setWebsite] = useState('') // honeypot
+  const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [stats, setStats] = useState<CommentStats | null>(null)
+  const [successMsg, setSuccessMsg] = useState<string | null>(null)
 
-  // 延迟加载评论
   useEffect(() => {
-    const loadComments = () => {
-      if (!ref.current || !isVisible) return
+    let active = true
 
-      setIsLoading(true)
-      setError(null)
-
-      // 清理之前的评论组件
-      const existingScript = ref.current.querySelector('script')
-      if (existingScript) {
-        ref.current.innerHTML = ''
-      }
-
-      // 创建新的 Giscus 脚本
-      const script = document.createElement('script')
-      const config = siteConfig.giscus
-
-      script.src = 'https://giscus.app/client.js'
-      script.setAttribute('data-repo', config.repo || 'your-username/your-repo')
-      script.setAttribute('data-repo-id', config.repoId || 'your-repo-id')
-      script.setAttribute('data-category', config.category || 'Announcements')
-      script.setAttribute(
-        'data-category-id',
-        config.categoryId || 'your-category-id'
-      )
-      script.setAttribute('data-mapping', 'specific')
-      script.setAttribute('data-term', `${slug}: ${title}`)
-      script.setAttribute('data-strict', '0')
-      script.setAttribute('data-reactions-enabled', '1')
-      script.setAttribute('data-emit-metadata', '1')
-      script.setAttribute('data-input-position', 'top')
-      script.setAttribute(
-        'data-theme',
-        resolvedTheme === 'dark' ? 'dark' : 'light'
-      )
-      script.setAttribute('data-lang', 'zh-CN')
-      script.setAttribute('data-loading', 'lazy')
-      script.crossOrigin = 'anonymous'
-      script.async = true
-
-      // 监听 Giscus 消息
-      const handleGiscusMessage = (event: MessageEvent) => {
-        if (event.origin !== 'https://giscus.app') return
-
-        const { data } = event
-        if (data?.giscus) {
-          if (data.giscus.discussion) {
-            setStats({
-              count: data.giscus.discussion.totalCommentCount || 0,
-              lastUpdated: data.giscus.discussion.updatedAt,
-            })
-            setIsLoading(false)
-            setError(null) // 清除错误状态
-          }
-          if (data.giscus.error) {
-            // 如果是讨论不存在的错误，不显示为错误状态，因为这是正常的
-            if (data.giscus.error.includes('Discussion not found')) {
-              setStats({ count: 0 })
-              setError(null)
-            } else {
-              setError(data.giscus.error)
-            }
-            setIsLoading(false)
-          }
+    fetch(`/api/comments?slug=${encodeURIComponent(slug)}`)
+      .then(res => (res.ok ? res.json() : null))
+      .then(json => {
+        if (!active) return
+        if (Array.isArray(json?.data?.comments)) {
+          setComments(json.data.comments)
         }
-      }
+        try {
+          const savedAuthor = localStorage.getItem('blog:comment:author')
+          if (savedAuthor) setAuthor(savedAuthor)
+        } catch {
+          // ignore storage errors
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (active) setIsLoading(false)
+      })
 
-      window.addEventListener('message', handleGiscusMessage)
-      script.onload = () => setTimeout(() => setIsLoading(false), 2000)
-      script.onerror = () => {
-        setError('评论加载失败')
-        setIsLoading(false)
-      }
+    return () => {
+      active = false
+    }
+  }, [slug])
 
-      ref.current.appendChild(script)
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setError(null)
+    setSuccessMsg(null)
 
-      return () => {
-        window.removeEventListener('message', handleGiscusMessage)
-      }
+    const trimmedAuthor = author.trim()
+    const trimmedContent = content.trim()
+
+    if (!trimmedAuthor) {
+      setError('请先填写一个昵称')
+      return
+    }
+    if (trimmedContent.length < 2) {
+      setError('评论内容至少 2 个字')
+      return
     }
 
-    loadComments()
-  }, [slug, title, resolvedTheme, isVisible])
+    setIsSubmitting(true)
+    try {
+      const res = await fetch('/api/comments', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          slug,
+          author: trimmedAuthor,
+          content: trimmedContent,
+          website,
+        }),
+      })
 
-  // Intersection Observer for lazy loading
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !isVisible) {
-          setIsVisible(true)
-        }
-      },
-      { rootMargin: '100px' }
-    )
+      const json = await res.json()
+      if (!res.ok || !json?.success) {
+        setError(json?.error || '发送失败，请稍后重试')
+        return
+      }
 
-    if (ref.current) {
-      observer.observe(ref.current)
+      if (json.data?.comment && json.data.comment.id !== 'ignored') {
+        setComments(prev => [json.data.comment, ...prev])
+      }
+      setContent('')
+      setSuccessMsg('评论已发布')
+      setTimeout(() => setSuccessMsg(null), 2500)
+
+      try {
+        localStorage.setItem('blog:comment:author', trimmedAuthor)
+      } catch {
+        // ignore
+      }
+    } catch {
+      setError('网络错误，请检查连接后重试')
+    } finally {
+      setIsSubmitting(false)
     }
-
-    return () => observer.disconnect()
-  }, [isVisible])
-
-  // 如果没有配置 Giscus，显示优雅的交流引导（不暴露内部配置路径）
-  if (
-    !siteConfig.giscus?.repo ||
-    siteConfig.giscus.repo === 'your-username/your-repo'
-  ) {
-    return (
-      <section className='mt-8'>
-        <div className='rounded-xl border border-stone-200/80 bg-stone-100/60 p-6 dark:border-white/10 dark:bg-white/[0.03]'>
-          <div className='flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'>
-            <div>
-              <h3 className='heading-font text-base font-semibold text-stone-900 dark:text-stone-100'>
-                欢迎交流讨论
-              </h3>
-              <p className='mt-1 text-sm text-stone-600 dark:text-stone-400'>
-                如果这篇文章对你有启发，或你在复现过程中遇到问题，欢迎直接来找我聊。
-              </p>
-            </div>
-            <div className='flex items-center gap-2 shrink-0'>
-              {siteConfig.author.social.twitter && (
-                <a
-                  href={siteConfig.author.social.twitter}
-                  target='_blank'
-                  rel='noopener noreferrer'
-                  className='inline-flex items-center gap-1.5 rounded-lg bg-stone-950 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-stone-800 dark:bg-lime-300 dark:text-stone-950 dark:hover:bg-lime-200'
-                >
-                  在 X 上讨论
-                  <ExternalLink className='h-3.5 w-3.5' />
-                </a>
-              )}
-              {siteConfig.author.social.github && (
-                <a
-                  href={siteConfig.author.social.github}
-                  target='_blank'
-                  rel='noopener noreferrer'
-                  className='inline-flex items-center gap-1.5 rounded-lg border border-stone-300 px-3.5 py-2 text-xs font-medium text-stone-700 transition-colors hover:bg-stone-200/60 dark:border-white/15 dark:text-stone-300 dark:hover:bg-white/[0.08]'
-                >
-                  GitHub
-                  <ExternalLink className='h-3.5 w-3.5' />
-                </a>
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
-    )
   }
 
   return (
-    <section className='mt-8'>
-      {/* 评论标题栏 */}
-      <div className='flex items-center justify-between mb-6'>
-        <div className='flex items-center gap-3'>
-          <MessageCircle className='w-5 h-5 text-lime-600 dark:text-lime-400' />
-          <h3 className='heading-font text-base font-semibold text-gray-900 dark:text-gray-100'>
+    <section className='mt-8' aria-label='文章评论'>
+      <div className='mb-5 flex items-center justify-between gap-2'>
+        <div className='flex items-center gap-2'>
+          <MessageCircle className='h-4 w-4 text-lime-600 dark:text-lime-400' />
+          <h3 className='heading-font text-base font-semibold text-stone-900 dark:text-stone-100'>
             评论
-            {stats && (
-              <span className='ml-2 text-sm font-normal text-gray-500 dark:text-gray-400'>
-                ({stats.count})
-              </span>
-            )}
+            <span className='ml-1.5 text-sm font-normal tabular-nums text-stone-500 dark:text-stone-400'>
+              ({comments.length})
+            </span>
           </h3>
         </div>
-
-        <div className='flex items-center gap-2'>
-          {!isVisible && (
-            <button
-              onClick={() => setIsVisible(true)}
-              className='flex items-center gap-2 px-3 py-1.5 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 border border-gray-200 dark:border-gray-700 rounded-md hover:border-gray-300 dark:hover:border-gray-600 transition-colors'
-            >
-              <Eye className='w-4 h-4' />
-              加载评论
-            </button>
-          )}
-
-          {isVisible && !isLoading && (
-            <button
-              onClick={() => {
-                setIsVisible(false)
-                if (ref.current) {
-                  ref.current.innerHTML = ''
-                }
-              }}
-              className='flex items-center gap-2 px-3 py-1.5 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 border border-gray-200 dark:border-gray-700 rounded-md hover:border-gray-300 dark:hover:border-gray-600 transition-colors'
-            >
-              <EyeOff className='w-4 h-4' />
-              隐藏评论
-            </button>
-          )}
-
-          <a
-            href={`https://github.com/${siteConfig.giscus?.repo}/discussions`}
-            target='_blank'
-            rel='noopener noreferrer'
-            className='flex items-center gap-1 px-3 py-1.5 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 border border-gray-200 dark:border-gray-700 rounded-md hover:border-gray-300 dark:hover:border-gray-600 transition-colors'
-          >
-            在GitHub讨论
-            <ExternalLink className='w-3 h-3' />
-          </a>
-        </div>
+        <span className='text-xs text-stone-400 dark:text-stone-500'>
+          无需登录 · 填昵称即可留言
+        </span>
       </div>
 
-      {/* 评论内容区域 */}
-      <div className='min-h-[200px] relative'>
-        {/* 加载状态 */}
-        {isVisible && isLoading && (
-          <div className='flex items-center justify-center py-12'>
-            <div className='flex items-center gap-3 text-gray-500 dark:text-gray-400'>
-              <Loader2 className='w-5 h-5 animate-spin' />
-              <span className='text-sm'>正在加载评论...</span>
-            </div>
-          </div>
-        )}
-
-        {/* 错误状态 */}
-        {error && (
-          <div className='bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4 mb-4'>
-            <div className='flex items-center gap-2 text-red-800 dark:text-red-200'>
-              <MessageCircle className='w-4 h-4' />
-              <span className='text-sm font-medium'>评论加载失败</span>
-            </div>
-            <p className='text-sm text-red-600 dark:text-red-300 mt-1'>
-              {error}
-            </p>
-            <button
-              onClick={() => setIsVisible(true)}
-              className='text-sm text-red-700 dark:text-red-300 hover:text-red-900 dark:hover:text-red-100 mt-2 underline'
-            >
-              重试加载
-            </button>
-          </div>
-        )}
-
-        {/* 未加载状态提示 */}
-        {!isVisible && (
-          <div className='border-2 border-dashed border-gray-200 dark:border-gray-700 rounded-lg p-8 text-center'>
-            <MessageCircle className='w-8 h-8 text-gray-400 dark:text-gray-500 mx-auto mb-3' />
-            <p className='text-sm text-gray-600 dark:text-gray-400 mb-3'>
-              点击&ldquo;加载评论&rdquo;来查看和参与讨论
-            </p>
-            <p className='text-xs text-gray-500 dark:text-gray-500'>
-              评论将延迟加载以提升页面性能
-            </p>
-          </div>
-        )}
-
-        {/* Giscus 评论组件容器 */}
-        <div
-          ref={ref}
-          className={`giscus-container transition-opacity duration-300 ${
-            isLoading ? 'opacity-50' : 'opacity-100'
-          }`}
-          style={{
-            minHeight: isVisible ? '300px' : '0px',
-          }}
+      {/* 评论表单 */}
+      <form
+        onSubmit={handleSubmit}
+        className='mb-8 rounded-2xl border border-stone-200/80 bg-stone-50/70 p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.025]'
+      >
+        {/* Honeypot for spam bots */}
+        <input
+          type='text'
+          name='website'
+          value={website}
+          onChange={e => setWebsite(e.target.value)}
+          tabIndex={-1}
+          autoComplete='off'
+          className='hidden'
+          aria-hidden='true'
         />
-      </div>
 
-      {/* 底部信息栏 */}
-      <div className='flex items-center justify-between mt-4 pt-4 border-t border-gray-200 dark:border-gray-700'>
-        <div className='flex items-center gap-4 text-xs text-gray-500 dark:text-gray-500'>
-          <span>
-            评论由{' '}
-            <a
-              href='https://giscus.app/zh-CN'
-              target='_blank'
-              rel='noopener noreferrer'
-              className='elegant-link'
-            >
-              Giscus
-            </a>{' '}
-            提供支持
-          </span>
-          {stats?.lastUpdated && (
-            <span>
-              最后更新:{' '}
-              {new Date(stats.lastUpdated).toLocaleDateString('zh-CN')}
-            </span>
-          )}
+        <div className='mb-3'>
+          <input
+            type='text'
+            value={author}
+            onChange={e => setAuthor(e.target.value)}
+            maxLength={30}
+            placeholder='你的昵称'
+            aria-label='你的昵称'
+            disabled={isSubmitting}
+            className='w-full rounded-lg border border-stone-200/90 bg-white px-3.5 py-2 text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-lime-500/70 dark:border-white/10 dark:bg-stone-900/80 dark:text-stone-100 dark:placeholder-stone-500 sm:w-64'
+          />
         </div>
 
-        <div className='text-xs text-gray-400 dark:text-gray-500'>
-          需要 GitHub 账号参与讨论
+        <textarea
+          value={content}
+          onChange={e => setContent(e.target.value)}
+          onKeyDown={e => {
+            if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+              handleSubmit(e)
+            }
+          }}
+          rows={3}
+          maxLength={1000}
+          placeholder='写下你的想法、问题或踩坑经历（⌘ + Enter 快捷发送）...'
+          aria-label='评论内容'
+          disabled={isSubmitting}
+          className='w-full resize-y rounded-lg border border-stone-200/90 bg-white px-3.5 py-2.5 text-sm leading-relaxed text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-lime-500/70 dark:border-white/10 dark:bg-stone-900/80 dark:text-stone-100 dark:placeholder-stone-500'
+        />
+
+        <div className='mt-3 flex flex-wrap items-center justify-between gap-2'>
+          <div className='text-xs'>
+            {error ? (
+              <span className='text-red-600 dark:text-red-400'>{error}</span>
+            ) : successMsg ? (
+              <span className='text-lime-700 dark:text-lime-400'>
+                {successMsg}
+              </span>
+            ) : (
+              <span className='tabular-nums text-stone-400 dark:text-stone-500'>
+                {content.length} / 1000
+              </span>
+            )}
+          </div>
+
+          <button
+            type='submit'
+            disabled={
+              isSubmitting || !author.trim() || content.trim().length < 2
+            }
+            className='inline-flex items-center gap-1.5 rounded-lg bg-stone-950 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-stone-800 disabled:cursor-not-allowed disabled:opacity-45 dark:bg-lime-300 dark:text-stone-950 dark:hover:bg-lime-200'
+          >
+            {isSubmitting ? (
+              <Loader2 className='h-3.5 w-3.5 animate-spin' />
+            ) : (
+              <Send className='h-3.5 w-3.5' />
+            )}
+            发送评论
+          </button>
         </div>
-      </div>
+      </form>
+
+      {/* 评论列表 */}
+      {isLoading ? (
+        <div className='flex items-center justify-center py-8 text-xs text-stone-400'>
+          <Loader2 className='mr-2 h-4 w-4 animate-spin' />
+          加载评论中...
+        </div>
+      ) : comments.length === 0 ? (
+        <div className='rounded-xl border border-dashed border-stone-200 py-8 text-center text-sm text-stone-500 dark:border-white/10 dark:text-stone-400'>
+          还没有评论，欢迎抢个沙发。
+        </div>
+      ) : (
+        <ul className='divide-y divide-stone-200/70 dark:divide-white/10'>
+          {comments.map(item => (
+            <li key={item.id} className='py-4 first:pt-0'>
+              <div className='flex items-start gap-3'>
+                <div className='flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-lime-100/80 text-xs font-semibold text-lime-900 dark:bg-lime-950/60 dark:text-lime-300'>
+                  {item.author.slice(0, 1).toUpperCase()}
+                </div>
+                <div className='min-w-0 flex-1'>
+                  <div className='flex flex-wrap items-baseline gap-x-2 gap-y-0.5'>
+                    <span className='text-sm font-medium text-stone-900 dark:text-stone-100'>
+                      {item.author}
+                    </span>
+                    <time
+                      dateTime={item.createdAt}
+                      className='code-font text-[11px] text-stone-400 dark:text-stone-500'
+                    >
+                      {formatCommentTime(item.createdAt)}
+                    </time>
+                  </div>
+                  <p className='mt-1.5 whitespace-pre-wrap break-words text-sm leading-relaxed text-stone-700 dark:text-stone-300'>
+                    {item.content}
+                  </p>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   )
 }
