@@ -1,4 +1,12 @@
-import { ArrowLeft, Calendar, Clock, Tag, User } from 'lucide-react'
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  Calendar,
+  Clock,
+  Tag,
+  User,
+} from 'lucide-react'
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -9,7 +17,7 @@ import TableOfContents, {
   MobileTableOfContents,
 } from '@/components/TableOfContents'
 import ReadingProgress from '@/components/ReadingProgress'
-import { getPostBySlug, getAllPosts } from '@/lib/blog'
+import { getPostBySlug, getAllPosts, getSeriesPosts } from '@/lib/blog'
 import { formatDateChinese } from '@/lib/utils'
 
 interface PostPageProps {
@@ -81,7 +89,7 @@ export async function generateMetadata({
       'article:author': post.author || 'Anonymous',
       'article:published_time': publishedTime,
       'article:modified_time': modifiedTime,
-      'article:section': 'Technology',
+      'article:section': post.category || 'Technology',
       ...post.tags?.reduce(
         (acc, tag, index) => ({
           ...acc,
@@ -100,6 +108,15 @@ export default async function PostPage({ params }: PostPageProps) {
   if (!post) {
     notFound()
   }
+
+  const seriesPosts = post.series ? await getSeriesPosts(post.series) : []
+  const currentSeriesIndex = seriesPosts.findIndex(p => p.slug === post.slug)
+  const prevSeriesPost =
+    currentSeriesIndex > 0 ? seriesPosts[currentSeriesIndex - 1] : null
+  const nextSeriesPost =
+    currentSeriesIndex >= 0 && currentSeriesIndex < seriesPosts.length - 1
+      ? seriesPosts[currentSeriesIndex + 1]
+      : null
 
   return (
     <>
@@ -136,6 +153,34 @@ export default async function PostPage({ params }: PostPageProps) {
 
             {/* 文章头部 */}
             <header className='mb-8'>
+              {/* 主题分类与系列专栏 */}
+              {(post.category || post.series) && (
+                <div className='flex flex-wrap items-center gap-2 mb-3'>
+                  {post.category && (
+                    <Link
+                      href={`/blog?category=${encodeURIComponent(post.category)}`}
+                      className='text-xs font-medium px-2.5 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors'
+                    >
+                      {post.category}
+                    </Link>
+                  )}
+                  {post.series && (
+                    <Link
+                      href={`/blog?series=${encodeURIComponent(post.series)}`}
+                      className='inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-lime-100/80 dark:bg-lime-950/50 text-lime-800 dark:text-lime-300 border border-lime-200 dark:border-lime-900 hover:bg-lime-200/70 dark:hover:bg-lime-900/60 transition-colors'
+                    >
+                      <BookOpen className='w-3.5 h-3.5' />
+                      <span>
+                        {post.series}
+                        {post.seriesOrder !== undefined
+                          ? ` · 第 ${post.seriesOrder} 篇`
+                          : ''}
+                      </span>
+                    </Link>
+                  )}
+                </div>
+              )}
+
               {/* 文章标题 */}
               <h1 className='heading-font text-2xl md:text-3xl font-semibold leading-tight mb-4 text-gray-900 dark:text-gray-100'>
                 {post.title}
@@ -204,6 +249,81 @@ export default async function PostPage({ params }: PostPageProps) {
                 className='prose max-w-none'
               />
             </article>
+
+            {/* 系列专栏目录与上下篇导航 */}
+            {post.series && seriesPosts.length > 0 && (
+              <section className='mt-10 p-5 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50/70 dark:bg-gray-900/40'>
+                <div className='flex items-center justify-between gap-2 mb-3'>
+                  <Link
+                    href={`/blog?series=${encodeURIComponent(post.series)}`}
+                    className='inline-flex items-center gap-2 heading-font text-sm font-semibold text-gray-900 dark:text-gray-100 hover:underline'
+                  >
+                    <BookOpen className='w-4 h-4 text-lime-600 dark:text-lime-400' />
+                    <span>系列专栏：{post.series}</span>
+                  </Link>
+                  <span className='text-xs text-gray-500 dark:text-gray-400'>
+                    第 {currentSeriesIndex + 1} / {seriesPosts.length} 篇
+                  </span>
+                </div>
+
+                <ol className='space-y-1.5 text-sm'>
+                  {seriesPosts.map((item, idx) => {
+                    const isCurrent = item.slug === post.slug
+                    return (
+                      <li key={item.slug} className='flex items-baseline gap-2'>
+                        <span className='text-xs font-mono text-gray-400 w-5 shrink-0'>
+                          {String(item.seriesOrder ?? idx + 1).padStart(2, '0')}
+                        </span>
+                        {isCurrent ? (
+                          <span className='font-medium text-gray-900 dark:text-gray-100'>
+                            {item.title}
+                            <span className='ml-2 text-[11px] px-1.5 py-0.5 rounded bg-lime-100 dark:bg-lime-950/60 text-lime-800 dark:text-lime-300'>
+                              当前阅读
+                            </span>
+                          </span>
+                        ) : (
+                          <Link
+                            href={`/blog/${item.slug}`}
+                            className='text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors'
+                          >
+                            {item.title}
+                          </Link>
+                        )}
+                      </li>
+                    )
+                  })}
+                </ol>
+
+                {(prevSeriesPost || nextSeriesPost) && (
+                  <div className='mt-4 pt-3 border-t border-gray-200 dark:border-gray-800 flex items-center justify-between gap-4 text-xs'>
+                    {prevSeriesPost ? (
+                      <Link
+                        href={`/blog/${prevSeriesPost.slug}`}
+                        className='inline-flex items-center gap-1.5 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 truncate'
+                      >
+                        <ArrowLeft className='w-3.5 h-3.5 shrink-0' />
+                        <span className='truncate'>
+                          上一篇：{prevSeriesPost.title}
+                        </span>
+                      </Link>
+                    ) : (
+                      <span />
+                    )}
+                    {nextSeriesPost ? (
+                      <Link
+                        href={`/blog/${nextSeriesPost.slug}`}
+                        className='inline-flex items-center gap-1.5 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 truncate ml-auto'
+                      >
+                        <span className='truncate'>
+                          下一篇：{nextSeriesPost.title}
+                        </span>
+                        <ArrowRight className='w-3.5 h-3.5 shrink-0' />
+                      </Link>
+                    ) : null}
+                  </div>
+                )}
+              </section>
+            )}
 
             {/* 文章底部信息 */}
             <footer className='mt-12 pt-8 border-t border-gray-200 dark:border-gray-800'>

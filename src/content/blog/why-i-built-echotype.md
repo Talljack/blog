@@ -2,6 +2,7 @@
 title: '我为什么做 EchoType：AI 英语学习产品的真实起点'
 description: 'EchoType 起步于一个很具体的问题：英语学习材料散落在不同工具里，很难连续练习。做了一段时间后，我才发现，功能齐全也不等于形成了学习闭环。'
 date: '2026-09-18'
+category: '独立开发'
 tags: ['EchoType', 'AI', '英语学习', '独立开发', '产品复盘']
 featured: true
 author: 'Talljack'

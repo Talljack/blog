@@ -2,6 +2,7 @@
 title: 'Next.js 独立开发者完整指南：从零到上线的实战教程'
 description: '全面介绍独立开发者如何使用 Next.js 构建现代化应用，从环境搭建到部署上线的完整流程。'
 date: '2025-09-08'
+category: '独立开发'
 tags: ['Next.js', '独立开发', '全栈开发', '部署', '新手指南']
 featured: true
 author: 'Talljack'

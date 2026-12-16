@@ -21,6 +21,9 @@ export interface BlogPost {
   content: string
   readTime: number
   tags: string[]
+  category?: string
+  series?: string
+  seriesOrder?: number
   author?: string
   featured?: boolean
   newsletter?: boolean // 是否发送到邮件订阅
@@ -35,10 +38,25 @@ export interface BlogPostMeta {
   description: string
   readTime: number
   tags: string[]
+  category?: string
+  series?: string
+  seriesOrder?: number
   author?: string
   featured?: boolean
   newsletter?: boolean // 是否发送到邮件订阅
   lastModified?: string
+}
+
+export interface CategorySummary {
+  name: string
+  count: number
+}
+
+export interface SeriesSummary {
+  name: string
+  count: number
+  latestDate: string
+  posts: BlogPostMeta[]
 }
 
 function ensurePostsDirectory() {
@@ -48,9 +66,15 @@ function ensurePostsDirectory() {
 }
 
 function calculateReadTime(content: string): number {
-  const wordsPerMinute = 200
-  const words = content.split(/\s+/).length
-  return Math.ceil(words / wordsPerMinute)
+  const plainText = content.replace(/```[\s\S]*?```/g, ' ')
+  const chineseChars = (plainText.match(/[\u4e00-\u9fff]/g) || []).length
+  const englishWords = plainText
+    .replace(/[\u4e00-\u9fff]/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length
+  const minutes = chineseChars / 350 + englishWords / 200
+  return Math.max(1, Math.ceil(minutes))
 }
 
 function extractTableOfContents(
@@ -125,6 +149,10 @@ export async function getAllPosts(): Promise<BlogPostMeta[]> {
           description: data.description || '',
           readTime: calculateReadTime(content),
           tags: data.tags || [],
+          category: data.category,
+          series: data.series,
+          seriesOrder:
+            typeof data.seriesOrder === 'number' ? data.seriesOrder : undefined,
           author: data.author,
           featured: data.featured || false,
           newsletter: data.newsletter || false,
@@ -180,6 +208,10 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
       content: contentHtml,
       readTime: calculateReadTime(content),
       tags: data.tags || [],
+      category: data.category,
+      series: data.series,
+      seriesOrder:
+        typeof data.seriesOrder === 'number' ? data.seriesOrder : undefined,
       author: data.author,
       featured: data.featured || false,
       newsletter: data.newsletter || false,
@@ -213,4 +245,57 @@ export async function getAllTags(): Promise<string[]> {
 export async function getNewsletterPosts(): Promise<BlogPostMeta[]> {
   const allPosts = await getAllPosts()
   return allPosts.filter(post => post.newsletter === true)
+}
+
+export async function getAllCategories(): Promise<CategorySummary[]> {
+  const allPosts = await getAllPosts()
+  const counts = new Map<string, number>()
+  allPosts.forEach(post => {
+    if (post.category) {
+      counts.set(post.category, (counts.get(post.category) || 0) + 1)
+    }
+  })
+  return Array.from(counts.entries())
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'zh-CN'))
+}
+
+export async function getAllSeries(): Promise<SeriesSummary[]> {
+  const allPosts = await getAllPosts()
+  const grouped = new Map<string, BlogPostMeta[]>()
+  allPosts.forEach(post => {
+    if (post.series) {
+      const list = grouped.get(post.series) || []
+      list.push(post)
+      grouped.set(post.series, list)
+    }
+  })
+
+  return Array.from(grouped.entries())
+    .map(([name, posts]) => {
+      const sorted = [...posts].sort((a, b) => {
+        if (a.seriesOrder !== undefined && b.seriesOrder !== undefined) {
+          return a.seriesOrder - b.seriesOrder
+        }
+        return a.date < b.date ? -1 : 1
+      })
+      const latestDate = posts.reduce(
+        (latest, p) => (p.date > latest ? p.date : latest),
+        posts[0]?.date || ''
+      )
+      return {
+        name,
+        count: sorted.length,
+        latestDate,
+        posts: sorted,
+      }
+    })
+    .sort((a, b) => (a.latestDate < b.latestDate ? 1 : -1))
+}
+
+export async function getSeriesPosts(
+  seriesName: string
+): Promise<BlogPostMeta[]> {
+  const allSeries = await getAllSeries()
+  return allSeries.find(s => s.name === seriesName)?.posts || []
 }
