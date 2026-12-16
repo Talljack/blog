@@ -4,7 +4,7 @@ import { siteConfig } from '@/lib/config'
 import TotalViewsCounter from './TotalViewsCounter'
 
 export default function Footer() {
-  const currentDate = '2017 — Present'
+  const currentDate = '2026 — Present'
 
   return (
     <footer className='mt-16 py-8 border-t border-gray-200 dark:border-gray-800'>
