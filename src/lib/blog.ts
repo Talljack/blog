@@ -162,7 +162,13 @@ export async function getAllPosts(): Promise<BlogPostMeta[]> {
       })
   )
 
-  return allPostsData.sort((a, b) => (a.date < b.date ? 1 : -1))
+  return allPostsData.sort((a, b) => {
+    if (a.date !== b.date) return a.date < b.date ? 1 : -1
+    if (a.seriesOrder !== undefined && b.seriesOrder !== undefined) {
+      return b.seriesOrder - a.seriesOrder
+    }
+    return b.slug.localeCompare(a.slug)
+  })
 }
 
 export async function getPostBySlug(slug: string): Promise<BlogPost | null> {

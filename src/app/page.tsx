@@ -5,19 +5,11 @@ import HomeRecentPosts from '@/components/HomeRecentPosts'
 import Newsletter from '@/components/Newsletter'
 import { allApps } from '@/data/apps'
 import { openSourceProjects } from '@/data/projects'
-import { getAllPosts, getFeaturedPosts } from '@/lib/blog'
+import { getAllPosts } from '@/lib/blog'
 
 export default async function HomePage() {
-  const [allPosts, featuredPosts] = await Promise.all([
-    getAllPosts(),
-    getFeaturedPosts(),
-  ])
-
-  const recentPosts = allPosts
-    .filter(
-      post => !featuredPosts.some(featured => featured.slug === post.slug)
-    )
-    .slice(0, 4)
+  const allPosts = await getAllPosts()
+  const recentPosts = allPosts.slice(0, 5)
 
   return (
     <div className='mx-auto max-w-5xl px-6 pb-20 sm:px-8'>
@@ -263,9 +255,7 @@ export default async function HomePage() {
           </Link>
         </div>
 
-        <HomeRecentPosts
-          posts={[...featuredPosts, ...recentPosts].slice(0, 5)}
-        />
+        <HomeRecentPosts posts={recentPosts} />
       </section>
 
       <section className='border-t border-stone-300/70 pt-14 dark:border-white/10'>
