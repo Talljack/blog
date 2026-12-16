@@ -34,16 +34,17 @@ export default function Header() {
       <div className='mx-auto max-w-5xl px-6 py-3.5 sm:px-8'>
         <div className='flex items-center justify-between gap-4'>
           <div className='flex items-center space-x-7'>
-            {/* Logo组件 - 点击回到主页 */}
-            <div className='flex items-center gap-2.5'>
+            {/* 品牌 Logo + 名称（统一可点击热区） */}
+            <Link
+              href='/'
+              aria-label='Talljack 首页'
+              className='group inline-flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 focus-visible:ring-offset-2 dark:ring-offset-stone-950'
+            >
               <Logo size={28} />
-              <Link
-                href='/'
-                className='code-font hidden text-xs font-bold tracking-[0.12em] text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 dark:text-stone-100 sm:inline'
-              >
+              <span className='code-font hidden text-xs font-bold tracking-[0.14em] text-stone-900 transition-colors group-hover:text-stone-700 dark:text-stone-100 dark:group-hover:text-white sm:inline'>
                 TALLJACK
-              </Link>
-            </div>
+              </span>
+            </Link>
 
             {/* 桌面导航菜单 */}
             <nav className='hidden sm:block' aria-label='主导航'>
