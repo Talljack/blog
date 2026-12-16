@@ -42,6 +42,7 @@ export default function Header() {
                     <li key={nav.href}>
                       <Link
                         href={nav.href}
+                        prefetch={true}
                         className={`transition-colors ${
                           isActive
                             ? 'text-gray-900 dark:text-gray-100 font-medium'
@@ -133,6 +134,7 @@ export default function Header() {
                   <li key={`mobile-${nav.href}`}>
                     <Link
                       href={nav.href}
+                      prefetch={true}
                       className={`transition-colors ${
                         isActive
                           ? 'text-gray-900 dark:text-gray-100 font-medium'

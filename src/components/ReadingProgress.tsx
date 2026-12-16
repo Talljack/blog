@@ -42,7 +42,7 @@ export default function ReadingProgress({
       timeoutId = setTimeout(calculateProgress, 10)
     }
 
-    window.addEventListener('scroll', handleScroll)
+    window.addEventListener('scroll', handleScroll, { passive: true })
     calculateProgress() // 初始计算
 
     return () => {
@@ -130,7 +130,7 @@ export function CircularReadingProgress({
       timeoutId = setTimeout(calculateProgress, 16) // 60fps
     }
 
-    window.addEventListener('scroll', handleScroll)
+    window.addEventListener('scroll', handleScroll, { passive: true })
     calculateProgress()
 
     return () => {
