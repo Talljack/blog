@@ -38,14 +38,6 @@ export default function Footer() {
             </div>
           )}
 
-          {/* 技术栈信息 */}
-          <div className='text-xs text-stone-400 dark:text-stone-500'>
-            <p>
-              使用 <span className='font-medium'>Next.js</span> 构建，部署在{' '}
-              <span className='font-medium'>Vercel</span>
-            </p>
-          </div>
-
           {/* 优雅的装饰 */}
           <div className='flex justify-center pt-1'>
             <div className='w-12 h-px bg-gradient-to-r from-transparent via-stone-300 dark:via-stone-700 to-transparent' />
