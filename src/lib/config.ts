@@ -17,10 +17,9 @@ export const siteConfig = {
     },
   },
   navigation: [
-    { name: '应用', href: '/apps' },
+    { name: '工具', href: '/tools' },
     { name: '博客', href: '/blog' },
     { name: '此刻', href: '/now' },
-    { name: '工具', href: '/uses' },
     { name: '关于', href: '/about' },
   ],
   seo: {
