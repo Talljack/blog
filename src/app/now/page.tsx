@@ -5,7 +5,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: '此刻 · Now',
   description:
-    'Talljack 最近正在做什么：AI 底层与 Agent 系列写作、原生 iOS / macOS 应用打磨与工程实践。',
+    'Talljack 最近正在做什么：原生 iOS / macOS App 开发、《从零到 AI Agent》系列连载与 AI 工程工作流实践。',
   alternates: {
     canonical: 'https://talljack.me/now',
   },
@@ -14,49 +14,55 @@ export const metadata: Metadata = {
 const currentTracks = [
   {
     index: '01',
-    title: '连载《从零到 AI Agent》博客系列',
-    status: '进行中',
+    title: '原生 iOS / macOS 独立 App 开发与打磨',
+    status: '当前重心',
     description:
-      '把自己在动手复现 MiniGPT、Transformer、LoRA 微调、RAG、Tool Calling 到多 Agent 编排过程中的真实代码与踩坑记录整理成系列长文，让想从“调 API”过渡到“吃透原理”的开发者少走弯路。',
+      '这段时间核心精力放在独立 App 研发与产品化打磨上：围绕本地优先、原生 Swift 6 手感与低成本边缘 AI，持续推进 KeyBox 密钥盒、拾票 Pino、毛豆漫行 RoveDrive、日迹 DayMark 与回声英语 EchoWeave 的功能迭代与上架体验。',
+    href: '/tools',
+    linkLabel: '查看全部应用与工具',
+  },
+  {
+    index: '02',
+    title: '连载《从零到 AI Agent》博客系列（已更至 EP03）',
+    status: '持续更新',
+    description:
+      '已写完 EP01（T4 手搓 MiniGPT）、EP02（故意训崩看懂 Loss 曲线）与 EP03（4.59 GB 显存把 1.5B 小模型训成严格 JSON 解析器）；下一步准备拆解 EP04：野生脏票据、跷跷板回归与 GGUF 本地部署。',
     href: '/blog?series=%E4%BB%8E%E9%9B%B6%E5%88%B0%20AI%20Agent',
     linkLabel: '阅读系列专栏',
   },
   {
-    index: '02',
-    title: '持续迭代独立 App 矩阵',
-    status: '持续交付',
-    description:
-      '重点打磨 KeyBox 密钥盒、拾票 Pino、毛豆漫行 RoveDrive、日迹 DayMark 与回声英语 EchoWeave 的真实使用体验，围绕本地优先、原生手感与极低成本的边缘 AI 能力做长期迭代。',
-    href: '/apps',
-    linkLabel: '查看全部应用',
-  },
-  {
     index: '03',
-    title: '沉淀个人 AI 工程工作流',
+    title: '用 Gemini Neon + my-skills 打磨单人研发流水线',
     status: '日常实践',
     description:
-      '把反复验证过的开发、测试、安全审计、写作与发布流程沉淀成可复用的 Agent Skills 与 MCP 工具，让一个人也能维持稳定、高质量的产品交付节奏。',
-    href: 'https://github.com/Talljack/skills',
-    linkLabel: 'GitHub / skills',
+      '主力编码协作工具切换到了 Gemini Neon，配合自研并开源的 20 个 Agent Skills（如 product-readme-writer、blog-adversarial-council、product-adversarial-council）和 KeyBox 零明文密钥，把一个人做产品、审代码、写文档的闭环跑顺。',
+    href: 'https://github.com/Talljack/my-skills',
+    linkLabel: 'GitHub / my-skills',
     external: true,
   },
 ]
 
+const notDoingList = [
+  '不为了追热点做无护城河的套壳新 App，优先把已上线的几款核心产品打透。',
+  '能靠受限解码（Constrained Decoding）或简单确定性规则解决的问题，绝不盲目上微调。',
+  '不写没有跑过真实代码、没有一手日志与数据的纯概念搬运文章。',
+]
+
 const focusNotes = [
   {
-    label: '写作节奏',
+    label: '当前工具',
     content:
-      '长文沉淀在 talljack.me，短复盘和工具实测同步分享在 X (@Talljackcv)。',
+      '主力使用 Gemini Neon 配合 T3 Code / Xcode / Swift 6 做 App 开发，辅以 Cloudflare Workers 与 Upstash Redis 承担轻量后端与边缘 AI 网关。',
   },
   {
-    label: '技术关注',
+    label: '写作与分享',
     content:
-      'Swift 6 / SwiftUI 原生性能、Next.js App Router、Cloudflare Workers 边缘 AI 与本地优先存储架构。',
+      '深度长文与完整实验记录沉淀在 talljack.me，日常开发切片与工具实测同步发在 X（@Talljackcv）。',
   },
   {
-    label: '原则提醒',
+    label: '欢迎交流',
     content:
-      '少做宏大叙事，多交付能解决具体摩擦的小而美软件；先跑通闭环，再从真实反馈里生长。',
+      '如果你也在做独立 iOS/macOS App、本地优先工具，或者正在从零动手学微调与 AI Agent，欢迎直接在博客文章底部免登录留言，或在 X 找我聊。',
   },
 ]
 
@@ -73,7 +79,10 @@ export default function NowPage() {
           </h1>
         </div>
         <div className='space-y-4 text-pretty text-base leading-8 text-stone-600 dark:text-stone-300 md:self-end'>
-          <p>记录最近正在写的系列、持续打磨的产品，以及当下关注的工程方向。</p>
+          <p>
+            记录最近正在写的系列、持续打磨的独立
+            App，以及当下真正在用的工具与取舍。
+          </p>
           <p className='code-font text-xs text-stone-500 dark:text-stone-400'>
             最后更新：2026 年 12 月 · 中国
           </p>
@@ -133,6 +142,26 @@ export default function NowPage() {
             </div>
           ))}
         </div>
+      </section>
+
+      <section className='grid gap-10 border-b border-stone-300/70 py-14 dark:border-white/10 md:grid-cols-[0.7fr_1.3fr]'>
+        <div>
+          <p className='code-font text-xs tracking-[0.16em] text-stone-500 dark:text-stone-400'>
+            NOT DOING
+          </p>
+          <h2 className='heading-font mt-3 text-2xl font-semibold text-stone-950 dark:text-stone-100'>
+            刻意不做
+          </h2>
+        </div>
+
+        <ul className='space-y-3.5 text-sm leading-7 text-stone-600 dark:text-stone-300'>
+          {notDoingList.map(item => (
+            <li key={item} className='flex items-start gap-2.5'>
+              <span className='mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-stone-400 dark:bg-stone-500' />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className='grid gap-10 py-14 md:grid-cols-[0.7fr_1.3fr]'>
