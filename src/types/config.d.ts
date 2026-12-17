@@ -9,7 +9,6 @@ export interface SiteConfig {
   navigation: NavigationItem[]
   seo: SEOConfig
   rss: RSSConfig
-  giscus: GiscusConfig
   analytics: AnalyticsConfig
   features: FeaturesConfig
   settings: SettingsConfig

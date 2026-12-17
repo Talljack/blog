@@ -131,7 +131,8 @@ export default async function PostPage({ params }: PostPageProps) {
     notFound()
   }
 
-  const [seriesPosts, relatedPosts] = await Promise.all([
+  const [allPosts, seriesPosts, relatedPosts] = await Promise.all([
+    getAllPosts(),
     post.series ? getSeriesPosts(post.series) : Promise.resolve([]),
     getRelatedPosts(post.slug, 3),
   ])
@@ -141,6 +142,14 @@ export default async function PostPage({ params }: PostPageProps) {
   const nextSeriesPost =
     currentSeriesIndex >= 0 && currentSeriesIndex < seriesPosts.length - 1
       ? seriesPosts[currentSeriesIndex + 1]
+      : null
+
+  const currentGlobalIndex = allPosts.findIndex(p => p.slug === post.slug)
+  const newerPost =
+    currentGlobalIndex > 0 ? allPosts[currentGlobalIndex - 1] : null
+  const olderPost =
+    currentGlobalIndex >= 0 && currentGlobalIndex < allPosts.length - 1
+      ? allPosts[currentGlobalIndex + 1]
       : null
 
   return (
@@ -347,6 +356,46 @@ export default async function PostPage({ params }: PostPageProps) {
                 )}
               </section>
             )}
+
+            {/* 非系列文章的按时间上一篇 / 下一篇导航 */}
+            {(!post.series || seriesPosts.length <= 1) &&
+              (olderPost || newerPost) && (
+                <nav
+                  aria-label='文章上下篇导航'
+                  className='mt-10 grid gap-3 sm:grid-cols-2'
+                >
+                  {olderPost ? (
+                    <Link
+                      href={`/blog/${olderPost.slug}`}
+                      className='group flex flex-col rounded-xl border border-stone-200/80 bg-stone-50/70 p-4 transition-colors hover:border-stone-300 hover:bg-white dark:border-white/10 dark:bg-white/[0.025] dark:hover:border-white/20 dark:hover:bg-white/[0.05]'
+                    >
+                      <span className='inline-flex items-center gap-1 text-xs text-stone-500 dark:text-stone-400'>
+                        <ArrowLeft className='h-3.5 w-3.5' />
+                        上一篇
+                      </span>
+                      <span className='mt-1.5 line-clamp-1 text-sm font-medium text-stone-900 transition-colors group-hover:text-lime-700 dark:text-stone-100 dark:group-hover:text-lime-300'>
+                        {olderPost.title}
+                      </span>
+                    </Link>
+                  ) : (
+                    <div />
+                  )}
+                  {newerPost ? (
+                    <Link
+                      href={`/blog/${newerPost.slug}`}
+                      className='group flex flex-col items-end rounded-xl border border-stone-200/80 bg-stone-50/70 p-4 text-right transition-colors hover:border-stone-300 hover:bg-white dark:border-white/10 dark:bg-white/[0.025] dark:hover:border-white/20 dark:hover:bg-white/[0.05]'
+                    >
+                      <span className='inline-flex items-center gap-1 text-xs text-stone-500 dark:text-stone-400'>
+                        下一篇
+                        <ArrowRight className='h-3.5 w-3.5' />
+                      </span>
+                      <span className='mt-1.5 line-clamp-1 text-sm font-medium text-stone-900 transition-colors group-hover:text-lime-700 dark:text-stone-100 dark:group-hover:text-lime-300'>
+                        {newerPost.title}
+                      </span>
+                    </Link>
+                  ) : null}
+                </nav>
+              )}
 
             {/* 文章底部信息 */}
             <footer className='mt-12 pt-8 border-t border-gray-200 dark:border-gray-800'>

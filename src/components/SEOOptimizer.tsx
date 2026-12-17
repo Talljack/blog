@@ -37,7 +37,6 @@ export default function SEOOptimizer({
       const resourceHints = [
         { rel: 'dns-prefetch', href: 'https://cdn.jsdelivr.net' },
         { rel: 'dns-prefetch', href: 'https://unpkg.com' },
-        { rel: 'preconnect', href: 'https://giscus.app' },
       ]
 
       resourceHints.forEach(({ rel, href }) => {

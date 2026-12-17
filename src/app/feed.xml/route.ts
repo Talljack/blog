@@ -1,14 +1,28 @@
-import { getAllPosts } from '@/lib/blog'
+import { getAllPosts, getPostBySlug } from '@/lib/blog'
 import { siteConfig } from '@/lib/config'
 import { NextRequest } from 'next/server'
 
+function toAbsoluteHtml(html: string, siteUrl: string): string {
+  const base = siteUrl.replace(/\/$/, '')
+  return html
+    .replace(/(src|href)="(\/[^"]*)"/g, `$1="${base}$2"`)
+    .replace(/]]>/g, ']]]]><![CDATA[>')
+}
+
 export async function GET(_request: NextRequest) {
   try {
-    const posts = await getAllPosts()
-    const siteUrl = process.env.SITE_URL || siteConfig.url
+    const postsMeta = await getAllPosts()
+    const siteUrl = (process.env.SITE_URL || siteConfig.url).replace(/\/$/, '')
+
+    const fullPosts = await Promise.all(
+      postsMeta.slice(0, 30).map(async meta => {
+        const full = await getPostBySlug(meta.slug)
+        return full ?? { ...meta, content: '' }
+      })
+    )
 
     const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" 
+<rss version="2.0"
      xmlns:atom="http://www.w3.org/2005/Atom"
      xmlns:content="http://purl.org/rss/1.0/modules/content/"
      xmlns:dc="http://purl.org/dc/elements/1.1/"
@@ -20,13 +34,13 @@ export async function GET(_request: NextRequest) {
     <language>zh-cn</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <atom:link href="${siteUrl}/feed.xml" rel="self" type="application/rss+xml"/>
-    <generator>Next.js RSS Generator v1.0</generator>
+    <generator>Next.js Full-Text RSS Generator</generator>
     <webMaster>${siteConfig.author.social?.email || 'hi@talljack.me'} (${siteConfig.author.name})</webMaster>
     <managingEditor>${siteConfig.author.social?.email || 'hi@talljack.me'} (${siteConfig.author.name})</managingEditor>
     <copyright>Copyright © ${new Date().getFullYear()} ${siteConfig.author.name}. All rights reserved.</copyright>
     <category>Technology</category>
-    <category>Programming</category>
-    <category>Web Development</category>
+    <category>AI</category>
+    <category>Indie Dev</category>
     <ttl>60</ttl>
     <sy:updatePeriod>hourly</sy:updatePeriod>
     <sy:updateFrequency>1</sy:updateFrequency>
@@ -38,14 +52,16 @@ export async function GET(_request: NextRequest) {
       <height>630</height>
       <description>${siteConfig.description}</description>
     </image>
-    ${posts
-      .slice(0, 50) // 限制RSS条目数量以提高性能
-      .map((post, _index) => {
+    ${fullPosts
+      .map(post => {
         const postUrl = `${siteUrl}/blog/${post.slug}`
         const pubDate = new Date(post.date).toUTCString()
         const lastMod = post.lastModified
           ? new Date(post.lastModified).toUTCString()
           : pubDate
+        const bodyHtml = post.content
+          ? toAbsoluteHtml(post.content, siteUrl)
+          : `<p>${post.description || ''}</p>`
 
         return `
     <item>
@@ -56,18 +72,12 @@ export async function GET(_request: NextRequest) {
       <pubDate>${pubDate}</pubDate>
       <dc:creator><![CDATA[${post.author || siteConfig.author.name}]]></dc:creator>
       <dc:date>${lastMod}</dc:date>
-      <category>Technology</category>
+      ${post.category ? `<category><![CDATA[${post.category}]]></category>` : '<category>Technology</category>'}
       ${post.tags?.map(tag => `      <category><![CDATA[${tag}]]></category>`).join('\n') || ''}
-      ${post.featured ? '      <category><![CDATA[Featured]]></category>' : ''}
       <content:encoded><![CDATA[
-        <div>
-          <p>${post.description || ''}</p>
-          <p><strong>标签:</strong> ${post.tags?.join(', ') || '无'}</p>
-          <p><strong>阅读时间:</strong> ${post.readTime || 5} 分钟</p>
-          <p><strong>作者:</strong> ${post.author || siteConfig.author.name}</p>
-          ${post.featured ? '<p><strong>⭐ 精选文章</strong></p>' : ''}
-          <p><a href="${postUrl}" target="_blank" rel="noopener noreferrer">阅读全文 →</a></p>
-        </div>
+        ${bodyHtml}
+        <hr />
+        <p><a href="${postUrl}" target="_blank" rel="noopener noreferrer">在 talljack.me 阅读原文并参与免登录讨论 →</a></p>
       ]]></content:encoded>
     </item>`
       })
@@ -81,7 +91,7 @@ export async function GET(_request: NextRequest) {
         'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
         'CDN-Cache-Control': 'public, s-maxage=3600',
         'Vercel-CDN-Cache-Control': 'public, s-maxage=3600',
-        'X-Robots-Tag': 'noindex', // RSS feeds shouldn't be indexed
+        'X-Robots-Tag': 'noindex',
       },
     })
   } catch (error) {
@@ -90,4 +100,4 @@ export async function GET(_request: NextRequest) {
   }
 }
 
-export const revalidate = 3600 // 1 hour
+export const revalidate = 3600
