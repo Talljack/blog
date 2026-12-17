@@ -108,7 +108,6 @@ export default function RootLayout({
           crossOrigin='anonymous'
         />
         <link rel='preconnect' href='https://www.googletagmanager.com' />
-        <link rel='preconnect' href='https://giscus.app' />
 
         {/* DNS预取 */}
         <link rel='dns-prefetch' href='https://cdn.jsdelivr.net' />
@@ -144,8 +143,7 @@ export default function RootLayout({
         <meta name='apple-mobile-web-app-title' content={siteConfig.name} />
 
         {/* Microsoft Tiles */}
-        <meta name='msapplication-TileColor' content='#bef264' />
-        <meta name='msapplication-TileImage' content='/ms-icon-144x144.png' />
+        <meta name='msapplication-TileColor' content='#1c1917' />
       </head>
       <body>
         <GoogleAnalytics />

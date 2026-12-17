@@ -38,12 +38,6 @@ export const siteConfig = {
     title: `${process.env.NEXT_PUBLIC_SITE_NAME || '我的博客'} RSS`,
     description: '订阅获取最新文章',
   },
-  giscus: {
-    repo: process.env.NEXT_PUBLIC_GISCUS_REPO || '',
-    repoId: process.env.NEXT_PUBLIC_GISCUS_REPO_ID || '',
-    category: process.env.NEXT_PUBLIC_GISCUS_CATEGORY || 'Announcements',
-    categoryId: process.env.NEXT_PUBLIC_GISCUS_CATEGORY_ID || '',
-  },
   analytics: {
     googleAnalyticsId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || '',
   },
