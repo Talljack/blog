@@ -23,10 +23,10 @@ const currentTracks = [
   },
   {
     index: '02',
-    title: '连载《从零到 AI Agent》博客系列（已更至 EP03）',
-    status: '持续更新',
+    title: '系统学习「从大模型到 AI Agent」完整链路（连载至 EP03）',
+    status: '深度实践',
     description:
-      '已写完 EP01（T4 手搓 MiniGPT）、EP02（故意训崩看懂 Loss 曲线）与 EP03（4.59 GB 显存把 1.5B 小模型训成严格 JSON 解析器）；下一步准备拆解 EP04：野生脏票据、跷跷板回归与 GGUF 本地部署。',
+      '坚持不靠黑盒框架，一条线亲手跑通：手搓 MiniGPT（EP01）→ 故意训崩读懂 Loss（EP02）→ 4.59 GB 显存 QLoRA 微调 1.5B（EP03）→ 野生脏票据与 GGUF 本地部署（EP04），再往后推进透明 RAG、Agent while 循环、MCP 协议与确定性 Eval。',
     href: '/blog?series=%E4%BB%8E%E9%9B%B6%E5%88%B0%20AI%20Agent',
     linkLabel: '阅读系列专栏',
   },
@@ -52,7 +52,7 @@ const focusNotes = [
   {
     label: '当前工具',
     content:
-      '主力使用 Gemini Neon 配合 T3 Code / Xcode / Swift 6 做 App 开发，辅以 Cloudflare Workers 与 Upstash Redis 承担轻量后端与边缘 AI 网关。',
+      'App 开发主力使用 Gemini Neon 配合 T3 Code / Xcode / Swift 6；大模型与 Agent 实验用 PyTorch、PEFT、Colab T4 与 Ollama/GGUF，后端采用 Cloudflare Workers 与 Upstash Redis。',
   },
   {
     label: '写作与分享',

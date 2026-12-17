@@ -102,11 +102,19 @@ const skillsAndMcpItems: ToolkitItem[] = [
 
 const dailyStackGroups = [
   {
-    label: 'AI Coding 与模型',
+    label: 'AI Coding 与 Agent 编排',
     items: [
       'Gemini Neon（主力推理与编码协作）',
-      'T3 Code / Claude Code / Codex / Antigravity',
+      'T3 Code · Claude Code · Codex · Antigravity',
       '自研 my-skills（20 个工作流技能）+ KeyBox MCP 零明文密钥',
+    ],
+  },
+  {
+    label: '大模型训练与 AI Agent 实验',
+    items: [
+      'PyTorch · Transformers · PEFT · bitsandbytes（手搓模型与 QLoRA 微调）',
+      'Google Colab (T4) · llama.cpp · Ollama · GGUF 本地量化推理',
+      '手写透明 RAG · Tool Calling · 确定性 Eval 与 Ratchet 自迭代评测',
     ],
   },
   {
@@ -118,19 +126,11 @@ const dailyStackGroups = [
     ],
   },
   {
-    label: 'Web 与边缘基础设施',
+    label: 'Web、边缘服务与本地优先',
     items: [
-      'Next.js 16 (App Router) · TypeScript · Tailwind CSS',
-      'Vercel · Cloudflare Workers + Durable Objects',
-      'Upstash Redis · Supabase · Resend',
-    ],
-  },
-  {
-    label: '日常效率与本地优先',
-    items: [
-      'KeyBox 密钥盒（密码、2FA 与 Agent 密钥隔离）',
-      'Menu Hub（macOS 菜单栏快速检索）',
-      '拾票 Pino（2 秒截图轻记账）· Markdown 本地笔记',
+      'Next.js 16 (App Router) · TypeScript · Tailwind CSS · Vercel',
+      'Cloudflare Workers + Durable Objects · Upstash Redis · Supabase · Resend',
+      '自研日常工具：KeyBox 密钥盒 · Menu Hub · 拾票 Pino',
     ],
   },
 ]
