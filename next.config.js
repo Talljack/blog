@@ -156,12 +156,6 @@ const nextConfig = {
     // 类型检查在构建时运行
     ignoreBuildErrors: false,
   },
-
-  // === ESLint 配置 ===
-  eslint: {
-    // ESLint 在构建时运行
-    ignoreDuringBuilds: false,
-  },
 }
 
 module.exports = nextConfig

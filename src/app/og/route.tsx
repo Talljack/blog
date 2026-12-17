@@ -16,10 +16,9 @@ export async function GET(request: NextRequest) {
     const author = searchParams.get('author') || siteConfig.author.name
     const date = searchParams.get('date')
 
-    // 根据类型选择不同的模板
+    // 根据类型选择不同的标签
     const isArticle = type === 'article'
-    const isCourse = type === 'course'
-    const isTemplate = type === 'template'
+    const isTools = type === 'tools'
 
     return new ImageResponse(
       <div
@@ -52,21 +51,42 @@ export async function GET(request: NextRequest) {
               gap: '20px',
             }}
           >
-            {/* Monogram */}
+            {/* Brand Icon >_ */}
             <div
               style={{
                 width: '60px',
                 height: '60px',
-                backgroundColor: '#bef264',
-                color: '#1c1917',
-                borderRadius: '8px',
+                backgroundColor: '#22201e',
+                border: '2px solid rgba(255,255,255,0.16)',
+                borderRadius: '14px',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontSize: '24px',
               }}
             >
-              TJ/
+              <svg
+                width='38'
+                height='38'
+                viewBox='0 0 32 32'
+                fill='none'
+                xmlns='http://www.w3.org/2000/svg'
+              >
+                <path
+                  d='M8.5 10.5L15.2 16L8.5 21.5'
+                  stroke='#FAFAF9'
+                  strokeWidth='3'
+                  strokeLinecap='round'
+                  strokeLinejoin='round'
+                />
+                <rect
+                  x='16.5'
+                  y='19.5'
+                  width='7.5'
+                  height='3'
+                  rx='1.5'
+                  fill='#BEF264'
+                />
+              </svg>
             </div>
 
             {/* Site Name */}
@@ -94,13 +114,7 @@ export async function GET(request: NextRequest) {
               letterSpacing: '1px',
             }}
           >
-            {isArticle
-              ? 'Article'
-              : isCourse
-                ? 'Course'
-                : isTemplate
-                  ? 'Template'
-                  : 'Page'}
+            {isArticle ? 'Article' : isTools ? 'Tools' : 'Talljack'}
           </div>
         </div>
 

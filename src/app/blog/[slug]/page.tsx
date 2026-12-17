@@ -15,6 +15,7 @@ import Comments from '@/components/Comments'
 import CopyLinkButton from '@/components/CopyLinkButton'
 import CopyMarkdownButton from '@/components/CopyMarkdownButton'
 import LikeButton from '@/components/LikeButton'
+import Newsletter from '@/components/Newsletter'
 import StructuredData from '@/components/StructuredData'
 import ViewCounter from '@/components/ViewCounter'
 import TableOfContents, {
@@ -26,6 +27,7 @@ import {
   getSeriesPosts,
   getRelatedPosts,
 } from '@/lib/blog'
+import { siteConfig } from '@/lib/config'
 import { formatDateChinese } from '@/lib/utils'
 
 interface PostPageProps {
@@ -360,14 +362,14 @@ export default async function PostPage({ params }: PostPageProps) {
                   </p>
                 </div>
 
-                {/* 返回链接 */}
-                <div className='flex justify-between items-center'>
+                {/* 返回链接与互动操作栏（移动端自动折行） */}
+                <div className='flex flex-wrap items-center justify-between gap-3'>
                   <Link href='/blog' className='elegant-button'>
                     <ArrowLeft className='w-4 h-4 mr-2' />
                     更多博客
                   </Link>
 
-                  <div className='flex items-center gap-2'>
+                  <div className='flex flex-wrap items-center gap-2'>
                     <LikeButton slug={post.slug} />
                     {post.rawContent && (
                       <CopyMarkdownButton
@@ -377,10 +379,36 @@ export default async function PostPage({ params }: PostPageProps) {
                       />
                     )}
                     <CopyLinkButton />
+                    <a
+                      href={`https://x.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(`${siteConfig.url}/blog/${post.slug}`)}&via=Talljackcv`}
+                      target='_blank'
+                      rel='noopener noreferrer'
+                      aria-label='分享到 X'
+                      title='分享到 X'
+                      className='inline-flex items-center justify-center rounded-lg border border-stone-200/80 bg-white/70 p-2 text-stone-600 transition-colors hover:border-stone-300 hover:text-stone-950 dark:border-white/10 dark:bg-white/[0.04] dark:text-stone-300 dark:hover:border-white/25 dark:hover:text-white'
+                    >
+                      <svg
+                        className='h-4 w-4'
+                        viewBox='0 0 24 24'
+                        fill='currentColor'
+                        aria-hidden='true'
+                      >
+                        <path d='M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z' />
+                      </svg>
+                    </a>
                   </div>
                 </div>
               </div>
             </footer>
+
+            {/* 文章底部紧凑订阅栏 */}
+            <div className='mt-10'>
+              <Newsletter
+                variant='minimal'
+                title='喜欢这篇？订阅后续更新'
+                description='新文章发布时发一封干净的邮件，不发垃圾内容，随时可退订。'
+              />
+            </div>
 
             {/* 相关文章推荐 */}
             {relatedPosts.length > 0 && (
