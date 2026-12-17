@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { siteConfig } from '@/lib/config'
 import { getRedisClient } from '@/lib/redis'
 
 export async function GET(request: NextRequest) {
@@ -84,53 +85,66 @@ export async function GET(request: NextRequest) {
     await redis.srem('newsletter:emails', userEmail)
     await redis.decr('newsletter:count')
 
+    const siteUrl = (
+      process.env.NEXT_PUBLIC_SITE_URL || siteConfig.url
+    ).replace(/\/$/, '')
+
     return new Response(
       `
       <html>
         <head>
-          <title>取消订阅成功</title>
+          <title>取消订阅成功 · Talljack</title>
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
           <style>
-            body { 
-              font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
-              max-width: 600px; 
-              margin: 100px auto; 
-              padding: 20px; 
-              text-align: center; 
-              line-height: 1.6;
-              background: #f8f9fa;
+            body {
+              font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+              max-width: 560px;
+              margin: 80px auto;
+              padding: 20px;
+              text-align: center;
+              line-height: 1.65;
+              background: #faf9f5;
+              color: #1c1917;
             }
-            .container { 
-              background: white; 
-              padding: 40px; 
-              border-radius: 8px; 
-              box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
+            .container {
+              background: #ffffff;
+              padding: 36px 28px;
+              border-radius: 14px;
+              border: 1px solid #e7e5e4;
             }
-            .success { color: #28a745; }
-            .btn { 
-              display: inline-block; 
-              padding: 12px 24px; 
-              margin: 20px 10px 0; 
-              text-decoration: none; 
-              border-radius: 6px; 
+            .eyebrow {
+              font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+              font-size: 12px;
+              letter-spacing: 0.14em;
+              color: #78716c;
+              margin-bottom: 12px;
+            }
+            h1 { margin: 0 0 12px; font-size: 22px; color: #1c1917; }
+            p { color: #57534e; font-size: 14px; margin: 8px 0; }
+            .btn {
+              display: inline-block;
+              padding: 10px 20px;
+              margin: 18px 6px 0;
+              text-decoration: none;
+              border-radius: 8px;
               font-weight: 500;
+              font-size: 14px;
             }
-            .btn-primary { background: #007bff; color: white; }
-            .btn-secondary { background: #6c757d; color: white; }
-            .btn:hover { opacity: 0.9; }
-            .email { color: #666; font-size: 14px; margin-top: 20px; }
+            .btn-primary { background: #1c1917; color: #bef264; }
+            .btn-secondary { background: #f5f5f4; color: #1c1917; border: 1px solid #e7e5e4; }
+            .email { color: #78716c; font-size: 12px; margin-top: 22px; }
           </style>
         </head>
         <body>
           <div class="container">
-            <h1 class="success">✅ 取消订阅成功</h1>
-            <p>您已成功取消博客邮件订阅。我们很遗憾看到您离开，但完全理解您的决定。</p>
-            <p>如果您改变主意，随时欢迎重新订阅。</p>
-            
-            <a href="${process.env.NEXT_PUBLIC_SITE_URL}" class="btn btn-primary">返回主页</a>
-            <a href="${process.env.NEXT_PUBLIC_SITE_URL}/blog" class="btn btn-secondary">查看文章</a>
-            
-            <p class="email">已为 <strong>${userEmail}</strong> 取消订阅</p>
+            <div class="eyebrow">&gt;_ TALLJACK / NEWSLETTER</div>
+            <h1>已取消订阅</h1>
+            <p>不会再向你发送新文章邮件。之后如果想重新订阅，随时可以在博客底部重新填写邮箱。</p>
+
+            <a href="${siteUrl}" class="btn btn-primary">返回主页</a>
+            <a href="${siteUrl}/blog" class="btn btn-secondary">查看文章</a>
+
+            <p class="email">已为 <strong>${userEmail}</strong> 退订</p>
           </div>
         </body>
       </html>

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { z } from 'zod'
 import { getPostBySlug } from '@/lib/blog'
+import { siteConfig } from '@/lib/config'
 import { getRedisClient } from '@/lib/redis'
 
 // Resend client for sending emails
@@ -26,6 +27,13 @@ export async function POST(request: NextRequest) {
         { status: 503 }
       )
     }
+    if (!process.env.RESEND_API_KEY) {
+      return NextResponse.json(
+        { success: false, message: '邮件发送服务 RESEND_API_KEY 暂未配置' },
+        { status: 503 }
+      )
+    }
+
     const body = await request.json()
 
     // 验证请求数据
@@ -60,19 +68,12 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    if (!post.newsletter) {
-      return NextResponse.json(
-        { success: false, message: `文章 "${slug}" 未标记为发送Newsletter` },
-        { status: 400 }
-      )
-    }
-
-    // 使用文章信息
-    const finalTitle = title || post.title
-    const finalDescription = description || post.description
+    // 使用文章真实信息（仅当显式传入非空值时才覆盖）
+    const finalTitle = title?.trim() || post.title
+    const finalDescription = description?.trim() || post.description
     const finalContent =
-      content || post.content.substring(0, 300).replace(/<[^>]*>/g, '') // 移除HTML标签
-    const finalTags = tags || post.tags
+      content?.trim() || post.content.replace(/<[^>]*>/g, '').slice(0, 260)
+    const finalTags = tags && tags.length > 0 ? tags : post.tags
 
     // 获取所有活跃订阅者
     const allEmails = await redis.smembers('newsletter:emails')
@@ -111,11 +112,14 @@ export async function POST(request: NextRequest) {
       })
     }
 
-    const postUrl = `${process.env.NEXT_PUBLIC_SITE_URL}/blog/${slug}`
+    const siteUrl = (
+      process.env.NEXT_PUBLIC_SITE_URL || siteConfig.url
+    ).replace(/\/$/, '')
+    const postUrl = `${siteUrl}/blog/${slug}`
     const tagsHtml =
       finalTags && finalTags.length > 0
-        ? `<div style="margin: 20px 0;">
-           ${finalTags.map(tag => `<span style="background: #e3f2fd; color: #1976d2; padding: 4px 12px; border-radius: 20px; font-size: 12px; margin-right: 8px; display: inline-block;">${tag}</span>`).join('')}
+        ? `<div style="margin: 18px 0;">
+           ${finalTags.map(tag => `<span style="background: #f5f5f4; color: #44403c; border: 1px solid #e7e5e4; padding: 3px 10px; border-radius: 6px; font-size: 12px; margin-right: 6px; display: inline-block;">${tag}</span>`).join('')}
          </div>`
         : ''
 
@@ -142,97 +146,81 @@ export async function POST(request: NextRequest) {
         }
 
         const { data, error } = await resend.emails.send({
-          from: process.env.EMAIL_FROM || 'noreply@talljack.me',
+          from: process.env.EMAIL_FROM || 'Talljack <noreply@talljack.me>',
           to: email,
-          subject: `🎉 来自 Talljack 的新文章：${finalTitle}`,
+          subject: `新文章：${finalTitle}`,
           html: `
-            <div style="max-width: 600px; margin: 0 auto; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8f9fa; padding: 20px;">
+            <div style="max-width: 600px; margin: 0 auto; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #faf9f5; padding: 28px 16px; color: #1c1917;">
               <!-- Header -->
-              <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 40px 20px; text-align: center; border-radius: 12px 12px 0 0;">
-                <h1 style="color: white; margin: 0 0 8px 0; font-size: 28px; font-weight: 700;">📝 新文章发布</h1>
-                <p style="color: rgba(255,255,255,0.9); margin: 0; font-size: 16px;">来自 Talljack 技术博客</p>
+              <div style="background: #1c1917; padding: 28px 28px 24px; border-radius: 14px 14px 0 0;">
+                <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #bef264; margin-bottom: 10px;">
+                  &gt;_ TALLJACK / WRITING
+                </div>
+                <h1 style="color: #faf9f5; margin: 0; font-size: 22px; line-height: 1.35; font-weight: 600;">${finalTitle}</h1>
               </div>
-              
+
               <!-- Content -->
-              <div style="background: white; padding: 40px 30px; border-radius: 0 0 12px 12px; box-shadow: 0 8px 25px rgba(0,0,0,0.1);">
-                <!-- Article Title -->
-                <h2 style="color: #1a202c; margin: 0 0 20px 0; font-size: 24px; line-height: 1.3; font-weight: 600;">${finalTitle}</h2>
-                
+              <div style="background: #ffffff; padding: 28px; border-radius: 0 0 14px 14px; border: 1px solid #e7e5e4; border-top: none;">
                 <!-- Description -->
                 ${
                   finalDescription
                     ? `
-                  <div style="background: linear-gradient(90deg, #667eea08 0%, #764ba208 100%); padding: 20px; border-radius: 8px; margin-bottom: 24px; border-left: 3px solid #667eea;">
-                    <p style="color: #4a5568; line-height: 1.6; margin: 0; font-size: 16px; font-weight: 500;">${finalDescription}</p>
+                  <div style="background: #faf9f5; padding: 16px 18px; border-radius: 8px; margin-bottom: 20px; border-left: 3px solid #1c1917;">
+                    <p style="color: #44403c; line-height: 1.65; margin: 0; font-size: 15px;">${finalDescription}</p>
                   </div>
                 `
                     : ''
                 }
-                
+
                 <!-- Tags -->
-                ${
-                  tagsHtml
-                    ? `
-                  <div style="margin: 24px 0;">
-                    <p style="color: #718096; font-size: 13px; margin: 0 0 8px 0; text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px;">文章标签</p>
-                    ${tagsHtml}
-                  </div>
-                `
-                    : ''
-                }
-                
+                ${tagsHtml}
+
                 <!-- Content Preview -->
                 ${
                   finalContent
                     ? `
-                  <div style="background: #f7fafc; padding: 24px; border-radius: 8px; margin: 24px 0; border: 1px solid #e2e8f0;">
-                    <p style="color: #718096; font-size: 13px; margin: 0 0 12px 0; text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px;">内容预览</p>
-                    <p style="color: #4a5568; line-height: 1.7; margin: 0; font-size: 15px;">${finalContent.substring(0, 180)}${finalContent.length > 180 ? '...' : ''}</p>
+                  <div style="background: #faf9f5; padding: 18px 20px; border-radius: 8px; margin: 20px 0; border: 1px solid #e7e5e4;">
+                    <p style="color: #78716c; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; margin: 0 0 8px 0; text-transform: uppercase; letter-spacing: 0.12em;">EXCERPT</p>
+                    <p style="color: #44403c; line-height: 1.75; margin: 0; font-size: 14px;">${finalContent.substring(0, 220)}${finalContent.length > 220 ? '...' : ''}</p>
                   </div>
                 `
                     : ''
                 }
-                
+
                 <!-- CTA Button -->
-                <div style="text-align: center; margin: 36px 0;">
-                  <a href="${postUrl}" 
-                     style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 16px 40px; text-decoration: none; border-radius: 8px; display: inline-block; font-weight: 600; font-size: 16px; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3); transition: all 0.3s ease;">
-                    🔗 立即阅读完整文章
+                <div style="text-align: center; margin: 28px 0 24px;">
+                  <a href="${postUrl}"
+                     style="background: #1c1917; color: #bef264; padding: 13px 28px; text-decoration: none; border-radius: 8px; display: inline-block; font-weight: 600; font-size: 14px;">
+                    阅读全文 →
                   </a>
                 </div>
-                
+
                 <!-- Divider -->
-                <div style="background: linear-gradient(90deg, transparent 0%, #e2e8f0 50%, transparent 100%); height: 1px; margin: 32px 0;"></div>
-                
+                <div style="height: 1px; background: #e7e5e4; margin: 24px 0 20px;"></div>
+
                 <!-- Footer Info -->
-                <div style="text-align: center; margin-bottom: 24px;">
-                  <p style="color: #4a5568; margin: 0 0 12px 0; font-size: 15px; font-weight: 500;">感谢您的订阅 ❤️</p>
-                  <div style="margin: 16px 0;">
-                    <a href="${process.env.NEXT_PUBLIC_SITE_URL}/blog" style="color: #667eea; text-decoration: none; font-size: 14px; margin: 0 12px; font-weight: 500;">📚 查看所有文章</a>
-                    <span style="color: #cbd5e0;">•</span>
-                    <a href="${process.env.NEXT_PUBLIC_SITE_URL}" style="color: #667eea; text-decoration: none; font-size: 14px; margin: 0 12px; font-weight: 500;">🏠 访问主页</a>
+                <div style="text-align: center;">
+                  <div style="margin-bottom: 14px;">
+                    <a href="${siteUrl}/blog" style="color: #1c1917; text-decoration: underline; font-size: 13px; margin: 0 10px;">所有文章</a>
+                    <span style="color: #d6d3d1;">·</span>
+                    <a href="${siteUrl}" style="color: #1c1917; text-decoration: underline; font-size: 13px; margin: 0 10px;">访问主页</a>
                   </div>
-                </div>
-                
-                <!-- Unsubscribe -->
-                ${
-                  unsubscribeToken
-                    ? `
-                  <div style="background: #f7fafc; padding: 16px; border-radius: 6px; text-align: center;">
-                    <p style="color: #718096; font-size: 12px; margin: 0; line-height: 1.5;">
-                      不想再接收邮件？<a href="${process.env.NEXT_PUBLIC_SITE_URL}/api/newsletter/unsubscribe?token=${unsubscribeToken}" 
-                      style="color: #667eea; text-decoration: none; font-weight: 500;">点击取消订阅</a>
+                  ${
+                    unsubscribeToken
+                      ? `
+                    <p style="color: #78716c; font-size: 12px; margin: 0; line-height: 1.6;">
+                      不想再收到更新邮件？<a href="${siteUrl}/api/newsletter/unsubscribe?token=${unsubscribeToken}" style="color: #57534e; text-decoration: underline;">一键取消订阅</a>
                     </p>
-                  </div>
-                `
-                    : ''
-                }
+                  `
+                      : ''
+                  }
+                </div>
               </div>
-              
+
               <!-- Brand Footer -->
-              <div style="text-align: center; margin-top: 20px;">
-                <p style="color: #718096; font-size: 12px; margin: 0;">
-                  📧 此邮件由 <strong style="color: #4a5568;">Talljack 技术博客</strong> 发送
+              <div style="text-align: center; margin-top: 16px;">
+                <p style="color: #a8a29e; font-size: 11px; margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">
+                  talljack.me · 构建笔记
                 </p>
               </div>
             </div>
