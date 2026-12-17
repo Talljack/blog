@@ -30,16 +30,51 @@ interface ToolkitItem {
 
 const skillsAndMcpItems: ToolkitItem[] = [
   {
-    id: 'agent-skills',
-    name: 'Agent Skills 集合',
+    id: 'my-skills',
+    name: 'my-skills（20 个实战技能合集）',
     tagline:
-      '面向 Claude Code、Codex、Gemini CLI、OpenCode 的可复用工程与写作工作流。',
+      '面向 Claude Code、Codex、Cursor、Antigravity 与 OpenCode 的跨平台 Agent Skills 合集，支持 npx skills add Talljack/my-skills 一键安装。',
     description:
-      '沉淀自真实独立开发与 AI 实战的一整套 Skills：包含安全审计、Stripe 支付闭环、iOS 上架流水线、多角色产品评审与博客/X 内容创作流程。',
-    tags: ['Skills', 'Claude Code', 'Codex', 'Gemini CLI'],
-    href: 'https://github.com/Talljack/skills',
+      '涵盖独立 iOS / SaaS 全生命周期、AI Prompt 棘轮评测、多角色对抗评审、零明文密钥与双语文档写作。',
+    tags: ['20 Skills', 'npx skills add', 'Multi-Platform'],
+    href: 'https://github.com/Talljack/my-skills',
     category: 'skills',
-    badge: 'SKILLS',
+    badge: '20 SKILLS',
+  },
+  {
+    id: 'product-readme-writer',
+    name: 'product-readme-writer',
+    tagline:
+      '基于真实代码库的高转化双语产品 README 写作与审计技能，内置 7 类产品原型蓝图与零依赖 audit-readme.mjs 自动打分脚本。',
+    description:
+      '支持 Whole-README / Asset-Only / Read-Only Audit 三种模式与亮暗双主题 SVG。',
+    tags: ['README', '7 Archetypes', 'Auditor'],
+    href: 'https://github.com/Talljack/my-skills/tree/main/skills/product-readme-writer',
+    category: 'skills',
+    badge: 'SKILL',
+  },
+  {
+    id: 'blog-adversarial-council',
+    name: 'blog-adversarial-council',
+    tagline:
+      '技术大拿 × 想学习的普通开发者 × 逻辑与可读性编辑三角色博客对抗审稿，2 轮交叉反驳输出带精确段落定位的 P0/P1/P2 改稿判决书。',
+    description:
+      '发布重要技术长文前的质量防线，专治技术硬伤、逻辑跳步与隐性 AI 味。',
+    tags: ['Blog Review', '3-Role Debate', 'Verdict'],
+    href: 'https://github.com/Talljack/my-skills/tree/main/skills/blog-adversarial-council',
+    category: 'skills',
+    badge: 'SKILL',
+  },
+  {
+    id: 'product-adversarial-council',
+    name: 'product-adversarial-council',
+    tagline:
+      '基于真实代码盘点的多角色产品与架构对抗评审委员会，排查 Bug、安全漏洞、UX 断点与变现漏斗，输出可执行裁决清单。',
+    description: '配合 council-verdict-executor 闭环执行与真机/线上验证。',
+    tags: ['Product Audit', 'Council', 'iOS & SaaS'],
+    href: 'https://github.com/Talljack/my-skills/tree/main/skills/product-adversarial-council',
+    category: 'skills',
+    badge: 'SKILL',
   },
   {
     id: 'content-manager-mcp',
@@ -58,15 +93,55 @@ const skillsAndMcpItems: ToolkitItem[] = [
     tagline: '独立开发者 Swift 6 + SwiftUI + StoreKit 2 快速启动模板。',
     description:
       '内置零 FOUC 主题、StoreKit 2 订阅与免费试用付费墙、JSON 备份恢复、中英双语本地化与 App Store 上架清单。',
-    tags: ['Swift 6', 'SwiftUI', 'StoreKit 2', 'Starter'],
+    tags: ['Swift 6', 'SwiftUI', 'StoreKit 2'],
     href: 'https://github.com/Talljack/ios-indie-starter',
     category: 'skills',
     badge: 'STARTER',
   },
 ]
 
+const dailyStackGroups = [
+  {
+    label: 'AI Coding 与模型',
+    items: [
+      'Gemini Neon（主力推理与编码协作）',
+      'T3 Code / Claude Code / Codex / Antigravity',
+      '自研 my-skills（20 个工作流技能）+ KeyBox MCP 零明文密钥',
+    ],
+  },
+  {
+    label: '原生 App 开发',
+    items: [
+      'Xcode · Swift 6 · SwiftUI · SwiftData + CloudKit',
+      'StoreKit 2 · WidgetKit · App Intents · Apple Vision OCR',
+      'XcodeGen 声明式工程管理与真机自动化验收',
+    ],
+  },
+  {
+    label: 'Web 与边缘基础设施',
+    items: [
+      'Next.js 16 (App Router) · TypeScript · Tailwind CSS',
+      'Vercel · Cloudflare Workers + Durable Objects',
+      'Upstash Redis · Supabase · Resend',
+    ],
+  },
+  {
+    label: '日常效率与本地优先',
+    items: [
+      'KeyBox 密钥盒（密码、2FA 与 Agent 密钥隔离）',
+      'Menu Hub（macOS 菜单栏快速检索）',
+      '拾票 Pino（2 秒截图轻记账）· Markdown 本地笔记',
+    ],
+  },
+]
+
 const openSourceItems: ToolkitItem[] = openSourceProjects
-  .filter(p => p.name !== 'Agent Skills' && p.name !== 'content-manager-mcp')
+  .filter(
+    p =>
+      p.name !== 'Agent Skills' &&
+      p.name !== 'my-skills' &&
+      p.name !== 'content-manager-mcp'
+  )
   .map(p => ({
     id: p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
     name: p.name,
@@ -356,6 +431,46 @@ export default function ToolsDirectoryClient() {
                   </span>
                 </div>
               </a>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Daily Stack / Uses Section */}
+      {activeFilter === 'all' && (
+        <section className='mt-16 border-t border-stone-300/70 pt-12 dark:border-white/10'>
+          <div className='mb-6 flex flex-wrap items-end justify-between gap-3'>
+            <div>
+              <p className='code-font text-xs tracking-[0.16em] text-stone-500 dark:text-stone-400'>
+                USES / DAILY STACK
+              </p>
+              <h2 className='heading-font mt-2 text-lg font-semibold text-stone-950 dark:text-stone-100'>
+                我日常在用的工具栈
+              </h2>
+            </div>
+            <code className='code-font rounded-lg border border-stone-200/80 bg-stone-100/80 px-3 py-1.5 text-xs text-stone-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-stone-300'>
+              npx skills add Talljack/my-skills
+            </code>
+          </div>
+
+          <div className='grid gap-4 sm:grid-cols-2'>
+            {dailyStackGroups.map(group => (
+              <div
+                key={group.label}
+                className='rounded-2xl border border-stone-200/80 bg-stone-50/70 p-5 dark:border-white/10 dark:bg-white/[0.025]'
+              >
+                <h3 className='heading-font text-sm font-semibold text-stone-950 dark:text-stone-100'>
+                  {group.label}
+                </h3>
+                <ul className='mt-3 space-y-2 text-sm leading-6 text-stone-600 dark:text-stone-400'>
+                  {group.items.map(item => (
+                    <li key={item} className='flex items-start gap-2'>
+                      <span className='mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-lime-500 dark:bg-lime-300' />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
         </section>

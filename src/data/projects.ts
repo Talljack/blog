@@ -51,11 +51,11 @@ export const featuredProjects: Project[] = [
 
 export const openSourceProjects = [
   {
-    name: 'Agent Skills',
+    name: 'my-skills',
     description:
-      '面向 Codex、Claude Code、OpenCode、Gemini CLI 等工具的可复用工作流。',
-    href: 'https://github.com/Talljack/skills',
-    meta: 'AGENTS',
+      '20 个独立开发与 AI 实战 Agent Skills，兼容 Claude Code、Codex、Cursor、Antigravity 等。',
+    href: 'https://github.com/Talljack/my-skills',
+    meta: '20 SKILLS',
   },
   {
     name: 'content-manager-mcp',
