@@ -68,13 +68,13 @@ export default function Newsletter({
             value={email}
             onChange={e => setEmail(e.target.value)}
             placeholder='输入邮箱订阅'
-            className='px-3 py-1.5 text-sm border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400'
+            className='rounded-lg border border-stone-300/80 bg-white px-3 py-1.5 text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-lime-500 dark:border-white/15 dark:bg-stone-900 dark:text-stone-100'
             disabled={status === 'loading'}
           />
           <button
             type='submit'
             disabled={status === 'loading' || status === 'success'}
-            className='p-1.5 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white rounded-md transition-colors flex items-center justify-center'
+            className='flex items-center justify-center rounded-lg bg-stone-950 p-2 text-white transition-colors hover:bg-stone-800 disabled:opacity-50 dark:bg-lime-300 dark:text-stone-950 dark:hover:bg-lime-200'
           >
             {status === 'loading' ? (
               <Loader2 className='w-4 h-4 animate-spin' />
