@@ -401,10 +401,10 @@ export default async function PostPage({ params }: PostPageProps) {
               </div>
             </footer>
 
-            {/* 文章底部紧凑订阅栏 */}
+            {/* 文章底部订阅卡 */}
             <div className='mt-10'>
               <Newsletter
-                variant='minimal'
+                variant='card'
                 title='喜欢这篇？订阅后续更新'
                 description='新文章发布时发一封干净的邮件，不发垃圾内容，随时可退订。'
               />
