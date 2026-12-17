@@ -1,161 +1,135 @@
-# 我的博客
+<div align="center">
+  <h1>talljack.me</h1>
+  <p><strong>Personal editorial blog, indie apps showcase, and zero-login Upstash Redis interactive platform built with Next.js 16 and React 19.</strong></p>
 
-一个使用 Next.js 15、TypeScript 和 Tailwind CSS 构建的现代化博客系统。
+  <p>
+    <strong>English</strong> | <a href="./README_zh.md">简体中文</a>
+  </p>
 
-## 功能特性
+  <p>
+    <a href="https://www.talljack.me"><img src="https://img.shields.io/badge/Live-talljack.me-bef264?labelColor=1c1917" alt="Live Site"></a>
+    <img src="https://img.shields.io/badge/Next.js-16.1-111110?logo=nextdotjs&logoColor=white" alt="Next.js 16">
+    <img src="https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white" alt="React 19">
+    <img src="https://img.shields.io/badge/Upstash-Redis-00e9a3?labelColor=1c1917" alt="Upstash Redis">
+    <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-22c55e" alt="MIT License"></a>
+  </p>
+</div>
 
-- ✅ 基于 Next.js 15 和 App Router
-- ✅ 完整的 TypeScript 支持
-- ✅ Tailwind CSS 样式系统
-- ✅ Markdown/MDX 文章支持
-- ✅ 响应式设计
-- ✅ 暗色模式切换
-- ✅ SEO 优化
-- ✅ 静态生成 (SSG)
-- ✅ 文章标签系统
-- ✅ 阅读时间估算
+<p align="center">
+  <a href="https://www.talljack.me">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./docs/readme-hero-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./docs/readme-hero-light.svg">
+      <img alt="talljack.me — Editorial Blog & Indie Builder Studio" src="./docs/readme-hero-light.svg" width="100%">
+    </picture>
+  </a>
+</p>
 
-## 技术栈
+---
 
-- **Framework**: Next.js 15
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **Content**: Markdown with Gray Matter
-- **Icons**: Lucide React
-- **Fonts**: Inter & JetBrains Mono
+## Key Capabilities
 
-## 快速开始
+- **Editorial Markdown / MDX Blog**: Series (`series` + `seriesOrder`), topic categories, tag pages, auto-generated Table of Contents, reading-time estimates, related posts, and 1-click **Copy Markdown** for AI readers.
+- **Popular Ranking & Global Command Palette**: Live **Top 5 Most Read** module, `Latest / Popular` sort toggle, and `⌘K` instant search across posts, tools, and pages.
+- **Zero-Login Upstash Redis Interactions**: Real-time page views (`/api/views`), anonymous likes (`/api/likes`), and no-login comments (`/api/comments`) with honeypot + IP rate-limit protection.
+- **Indie Builder Portfolio (`/tools` & `/now`)**: Dedicated landing, privacy, support, and terms pages for 9 shipped iOS/macOS/Web apps, plus curated Agent Skills, MCP servers, and a live `/now` snapshot.
+- **SEO, RSS & AI-Native Endpoints**: Dynamic OG image route (`/og`), RSS (`/feed.xml`), XML sitemap (`/sitemap.xml`), and `/llms.txt` index for LLM crawlers.
 
-### 安装依赖
+---
 
-```bash
-npm install
+## Architecture
+
+```mermaid
+flowchart LR
+  A["Markdown / MDX Posts (src/content/blog)"] --> B["Next.js 16 App Router (SSG + API Routes)"]
+  B --> C["Upstash Redis (Views · Likes · Comments · Newsletter)"]
+  B --> D["Resend API (Newsletter Delivery)"]
+  B --> E["Vercel Edge / CDN (talljack.me)"]
 ```
 
-### 启动开发服务器
+---
+
+## Quick Start
+
+**Requirements**: Node.js `22.x` (`package.json` `engines.node`)
 
 ```bash
+git clone https://github.com/Talljack/blog.git
+cd blog
+npm install
+cp .env.example .env.local
 npm run dev
 ```
 
-打开 [http://localhost:3000](http://localhost:3000) 查看结果。
-
-### 构建生产版本
+Open [http://localhost:3000](http://localhost:3000) to preview locally.
 
 ```bash
+# Type-check & production build
+npm run type-check
 npm run build
-npm start
+
+# End-to-end tests (Playwright)
+npm test
 ```
 
-## 项目结构
+---
 
-```
-├── src/
-│   ├── app/                 # App Router 页面
-│   │   ├── blog/           # 博客相关页面
-│   │   ├── about/          # 关于页面
-│   │   ├── globals.css     # 全局样式
-│   │   ├── layout.tsx      # 根布局
-│   │   └── page.tsx        # 首页
-│   ├── components/         # React 组件
-│   │   ├── Header.tsx      # 导航栏
-│   │   ├── Footer.tsx      # 页脚
-│   │   ├── BlogCard.tsx    # 博客卡片
-│   │   └── ThemeProvider.tsx # 主题提供者
-│   ├── content/           # 内容文件
-│   │   └── blog/          # 博客文章 (Markdown)
-│   └── lib/               # 工具库
-│       ├── blog.ts        # 博客数据处理
-│       ├── config.ts      # 站点配置
-│       └── utils.ts       # 工具函数
-├── public/                # 静态资源
-├── tailwind.config.ts     # Tailwind 配置
-├── tsconfig.json         # TypeScript 配置
-└── next.config.js        # Next.js 配置
-```
+## Environment Variables & Publishing
 
-## 创建新文章
+<details>
+<summary>Expand environment variables, frontmatter schema &amp; Vercel deployment</summary>
 
-在 `src/content/blog/` 目录下创建新的 Markdown 文件：
+### Environment Variables (`.env.local`)
+
+| Variable                                         | Required | Purpose                                                                       |
+| :----------------------------------------------- | :------: | :---------------------------------------------------------------------------- |
+| `KV_REST_API_URL` / `UPSTASH_REDIS_REST_URL`     | Optional | Upstash Redis endpoint for views, likes, comments, and newsletter subscribers |
+| `KV_REST_API_TOKEN` / `UPSTASH_REDIS_REST_TOKEN` | Optional | Upstash Redis REST token                                                      |
+| `RESEND_API_KEY`                                 | Optional | Resend API key for newsletter delivery (`npm run newsletter:send`)            |
+| `SITE_URL`                                       | Optional | Canonical production URL (defaults to `https://talljack.me`)                  |
+| `NEXT_PUBLIC_ENABLE_RSS`                         | Optional | Set `true` to display RSS icon in header                                      |
+
+### Creating a New Post
+
+Add a `.md` or `.mdx` file under `src/content/blog/`:
 
 ```markdown
 ---
-title: '文章标题'
-description: '文章描述'
-date: '2024-01-01'
-tags: ['标签1', '标签2']
-featured: true
-author: '作者'
+title: 'Post Title'
+description: 'Concise summary for cards and SEO'
+date: '2026-12-16'
+category: 'AI 实践'
+series: '从零到 AI Agent'
+seriesOrder: 1
+tags: ['AI', 'Engineering']
+featured: false
+author: 'Talljack'
 ---
-
-# 文章内容
-
-这里写文章的正文内容...
 ```
 
-## 自定义配置
+### Deploy on Vercel
 
-编辑 `src/lib/config.ts` 文件来自定义站点信息：
+1. Import this repository in [Vercel](https://vercel.com/new).
+2. Connect an **Upstash Redis** integration (auto-injects `KV_REST_API_URL` & `KV_REST_API_TOKEN`).
+3. Deploy — `next build` pre-renders all static blog, tag, and app landing routes automatically.
 
-```typescript
-export const siteConfig = {
-  name: '你的博客名称',
-  description: '博客描述',
-  url: 'https://your-domain.com',
-  author: {
-    name: '你的名字',
-    bio: '你的简介',
-    social: {
-      twitter: 'https://twitter.com/username',
-      github: 'https://github.com/username',
-      email: 'your-email@example.com',
-    },
-  },
-  // ... 更多配置
-}
-```
-
-## 部署
-
-### Vercel 部署
-
-这个项目针对 Vercel 部署进行了优化：
-
-1. 将代码推送到 GitHub
-2. 在 [Vercel](https://vercel.com) 上导入项目
-3. 配置自定义域名（可选）
-
-### 其他平台
-
-也可以部署到其他支持 Next.js 的平台：
-
-- **Netlify**: 使用 `@netlify/plugin-nextjs`
-- **Railway**: 支持零配置部署
-- **Heroku**: 需要配置 Node.js 环境
-
-## 开发指南
-
-### 代码规范
-
-- 使用 ESLint 和 Prettier 保持代码风格一致
-- 遵循 TypeScript 严格模式
-- 使用语义化的提交信息
-
-### 添加新功能
-
-1. 创建对应的组件或页面
-2. 更新类型定义
-3. 添加相应的测试
-4. 更新文档
-
-## 许可证
-
-MIT License - 详见 [LICENSE](LICENSE) 文件。
-
-## 贡献
-
-欢迎提交 Issue 和 Pull Request！
+</details>
 
 ---
 
-如果这个项目对你有帮助，请考虑给它一个 ⭐️
+## Project Structure
+
+```text
+src/
+├── app/                # App Router pages (/blog, /tools, /now, /about, app routes, /api/*)
+├── components/         # Header, CommandPalette, BlogExplorer, Comments, LikeButton, TOC
+├── content/blog/       # Markdown / MDX blog posts
+├── data/               # apps.ts (9 indie apps) & projects.ts (open-source tools)
+└── lib/                # blog.ts (parser & sorting), config.ts, redis.ts
+```
+
+---
+
+## License
+
+[MIT](./LICENSE) © 2026 [Talljack](https://github.com/Talljack)
