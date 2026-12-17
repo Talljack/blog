@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" fill="none">
+  <rect width="960" height="360" rx="20" fill="#F8F7F2" stroke="#E7E5E4" stroke-width="1.5"/>
+
+  <!-- Top Browser / Header Bar -->
+  <rect x="28" y="24" width="904" height="52" rx="12" fill="#FFFFFF" stroke="#E7E5E4"/>
+  <!-- Brand icon >_ -->
+  <rect x="44" y="36" width="28" height="28" rx="7" fill="#1C1917"/>
+  <path d="M51.5 45.2L57.2 50L51.5 54.8" stroke="#FAFAF9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="58.5" y="53.1" width="6.5" height="2.6" rx="1.3" fill="#BEF264"/>
+  <text x="84" y="54" fill="#1C1917" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="2">TALLJACK</text>
+
+  <!-- Nav Tabs -->
+  <text x="206" y="54" fill="#1C1917" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="600">Blog</text>
+  <rect x="206" y="61" width="28" height="2.5" rx="1.25" fill="#84CC16"/>
+  <text x="258" y="54" fill="#78716C" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13">Tools</text>
+  <text x="314" y="54" fill="#78716C" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13">Now</text>
+  <text x="364" y="54" fill="#78716C" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13">About</text>
+
+  <!-- Cmd+K Search Pill -->
+  <rect x="758" y="37" width="154" height="26" rx="7" fill="#F5F5F4" stroke="#E7E5E4"/>
+  <text x="772" y="54" fill="#78716C" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5">Search posts...</text>
+  <rect x="876" y="42" width="28" height="16" rx="4" fill="#FFFFFF" stroke="#D6D3D1"/>
+  <text x="882" y="53.5" fill="#57534E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">⌘K</text>
+
+  <!-- Left Hero Editorial Column -->
+  <text x="44" y="122" fill="#78716C" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="2">INDEPENDENT BUILDER · DIGITAL STUDIO</text>
+  <text x="44" y="168" fill="#1C1917" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="34" font-weight="700">talljack.me</text>
+  <text x="44" y="202" fill="#57534E" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="15">Editorial blog, indie apps showcase, and zero-login</text>
+  <text x="44" y="224" fill="#57534E" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="15">Upstash Redis interactions built on Next.js 16.</text>
+
+  <!-- Primary CTA Pill -->
+  <rect x="44" y="252" width="166" height="38" rx="9" fill="#BEF264"/>
+  <text x="64" y="276" fill="#1C1917" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13.5" font-weight="700">talljack.me  ↗</text>
+
+  <!-- Tech Stack Micro Pills -->
+  <rect x="224" y="258" width="90" height="26" rx="6" fill="#FFFFFF" stroke="#E7E5E4"/>
+  <text x="237" y="275" fill="#44403C" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Next.js 16</text>
+  <rect x="322" y="258" width="106" height="26" rx="6" fill="#FFFFFF" stroke="#E7E5E4"/>
+  <text x="334" y="275" fill="#44403C" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Upstash Redis</text>
+  <rect x="436" y="258" width="84" height="26" rx="6" fill="#FFFFFF" stroke="#E7E5E4"/>
+  <text x="448" y="275" fill="#44403C" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">/llms.txt</text>
+
+  <!-- Right Feature Bento Cards -->
+  <rect x="556" y="102" width="180" height="106" rx="12" fill="#FFFFFF" stroke="#E7E5E4"/>
+  <text x="572" y="128" fill="#84CC16" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">01 / WRITING</text>
+  <text x="572" y="152" fill="#1C1917" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="700">Series &amp; Top 5</text>
+  <text x="572" y="174" fill="#78716C" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5">Categories, TOC, Copy MD</text>
+  <text x="572" y="191" fill="#78716C" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5">&amp; Latest / Popular sort</text>
+
+  <rect x="752" y="102" width="180" height="106" rx="12" fill="#FFFFFF" stroke="#E7E5E4"/>
+  <text x="768" y="128" fill="#84CC16" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">02 / INTERACTIVE</text>
+  <text x="768" y="152" fill="#1C1917" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="700">Zero-Login Redis</text>
+  <text x="768" y="174" fill="#78716C" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5">Views, Likes &amp; Comments</text>
+  <text x="768" y="191" fill="#78716C" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5">with IP rate-limit guard</text>
+
+  <rect x="556" y="224" width="376" height="106" rx="12" fill="#FFFFFF" stroke="#E7E5E4"/>
+  <text x="572" y="250" fill="#84CC16" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">03 / TOOLS &amp; INDIE APPS</text>
+  <text x="572" y="274" fill="#1C1917" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="700">9 Indie Apps · Agent Skills · MCP · /now</text>
+  <text x="572" y="296" fill="#78716C" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5">Dedicated app landing pages, RSS feed, Sitemap, dynamic OG</text>
+  <text x="572" y="313" fill="#78716C" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5">images, and Resend newsletter — Light &amp; Dark native.</text>
+</svg>
