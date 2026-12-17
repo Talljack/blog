@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { Resend } from 'resend'
+import { siteConfig } from '@/lib/config'
 import { getRedisClient } from '@/lib/redis'
 
 // 订阅请求验证
@@ -71,47 +72,49 @@ export async function POST(request: NextRequest) {
     await redis.sadd('newsletter:emails', normalizedEmail)
     await redis.incr('newsletter:count')
 
-    // 发送欢迎邮件
-    try {
-      const { data, error } = await resend.emails.send({
-        from: process.env.EMAIL_FROM || 'noreply@talljack.me',
-        to: email,
-        subject: '🎉 欢迎订阅我的博客！',
-        html: `
-          <div style="max-width: 600px; margin: 0 auto; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 40px 20px; text-align: center; border-radius: 8px 8px 0 0;">
-              <h1 style="color: white; margin: 0; font-size: 28px; font-weight: 600;">🎉 欢迎订阅！</h1>
-            </div>
-            
-            <div style="background: white; padding: 40px 30px; border-radius: 0 0 8px 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-              <h2 style="color: #333; margin-bottom: 20px; font-size: 20px;">感谢您的订阅！</h2>
-              
-              <p style="color: #666; line-height: 1.6; margin-bottom: 20px;">您已成功订阅我的博客。我将定期分享关于技术、开发和编程的精彩内容。</p>
-              
-              <p style="color: #666; line-height: 1.6; margin-bottom: 30px;">承诺：我们绝不会发送垃圾邮件，您的邮箱信息将被严格保护。</p>
-              
-              <div style="text-align: center; margin: 30px 0;">
-                <a href="${process.env.NEXT_PUBLIC_SITE_URL}/blog" 
-                   style="background: #667eea; color: white; padding: 12px 30px; text-decoration: none; border-radius: 6px; display: inline-block; font-weight: 500;">查看最新文章</a>
-              </div>
-              
-              <hr style="border: none; height: 1px; background: #eee; margin: 30px 0;" />
-              
-              <p style="color: #999; font-size: 12px; text-align: center; margin: 0;">
-                如果您不想再接收邮件，可以 <a href="${process.env.NEXT_PUBLIC_SITE_URL}/api/newsletter/unsubscribe?token=${unsubscribeToken}" 
-                style="color: #667eea; text-decoration: none;">取消订阅</a>
-              </p>
-            </div>
-          </div>
-        `,
-      })
+    const siteUrl = (
+      process.env.NEXT_PUBLIC_SITE_URL || siteConfig.url
+    ).replace(/\/$/, '')
 
-      if (error) {
-        console.error('Failed to send welcome email:', error)
-        // 即使邮件发送失败，订阅仍然有效
+    // 发送欢迎邮件
+    if (process.env.RESEND_API_KEY) {
+      try {
+        const { error } = await resend.emails.send({
+          from: process.env.EMAIL_FROM || 'Talljack <noreply@talljack.me>',
+          to: email,
+          subject: '欢迎订阅 Talljack 的构建日志',
+          html: `
+            <div style="max-width: 600px; margin: 0 auto; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif; background: #faf9f5; padding: 24px;">
+              <div style="background: #1c1917; padding: 32px 28px; border-radius: 12px 12px 0 0;">
+                <p style="color: #bef264; font-family: ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 0.14em; margin: 0 0 10px 0;">TALLJACK.ME · NEWSLETTER</p>
+                <h1 style="color: #fafaf9; margin: 0; font-size: 24px; font-weight: 600;">欢迎订阅构建日志</h1>
+              </div>
+
+              <div style="background: #ffffff; padding: 32px 28px; border-radius: 0 0 12px 12px; border: 1px solid #e7e5e4; border-top: none;">
+                <p style="color: #44403c; line-height: 1.75; margin: 0 0 16px 0; font-size: 15px;">感谢你的订阅！这里主要记录独立 App 开发、开源工具，以及《从零到 AI Agent》的真实动手实验。</p>
+                <p style="color: #57534e; line-height: 1.75; margin: 0 0 28px 0; font-size: 14px;">不定期更新，只发写透了的长文或重要产品发布，绝不发垃圾邮件。</p>
+
+                <div style="margin: 28px 0;">
+                  <a href="${siteUrl}/blog"
+                     style="background: #bef264; color: #1c1917; padding: 12px 24px; text-decoration: none; border-radius: 8px; display: inline-block; font-weight: 600; font-size: 14px;">浏览最新文章 →</a>
+                </div>
+
+                <hr style="border: none; height: 1px; background: #e7e5e4; margin: 28px 0;" />
+
+                <p style="color: #78716c; font-size: 12px; margin: 0;">
+                  随时可以 <a href="${siteUrl}/api/newsletter/unsubscribe?token=${unsubscribeToken}" style="color: #44403c; text-decoration: underline;">一键退订</a> · <a href="${siteUrl}" style="color: #44403c; text-decoration: underline;">talljack.me</a>
+                </p>
+              </div>
+            </div>
+          `,
+        })
+
+        if (error) {
+          console.error('Failed to send welcome email:', error)
+        }
+      } catch (emailError) {
+        console.error('Welcome email sending error:', emailError)
       }
-    } catch (emailError) {
-      console.error('Welcome email sending error:', emailError)
     }
 
     return NextResponse.json({

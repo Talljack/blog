@@ -18,7 +18,9 @@ const path = require('path')
 // Load environment variables
 config({ path: path.resolve(process.cwd(), '.env.local') })
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3004'
+const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://www.talljack.me'
+).replace(/\/$/, '')
 const AUTH_KEY = process.env.NEWSLETTER_AUTH_KEY
 
 async function sendNewsletter(slug, preview) {
@@ -44,10 +46,7 @@ async function sendNewsletter(slug, preview) {
       },
       body: JSON.stringify({
         slug,
-        title: `Newsletter for ${slug}`, // 临时标题，API会从文章中获取
-        description: preview || '',
-        content: preview || '',
-        tags: [],
+        ...(preview ? { description: preview, content: preview } : {}),
         authorKey: AUTH_KEY,
       }),
     })
