@@ -19,7 +19,7 @@ export const featuredProjects: Project[] = [
     href: 'https://github.com/Talljack/echo-type',
     productHref: 'https://echo-type.app',
     productLabel: '立即体验',
-    signal: '200+ GitHub Stars',
+    signal: '350+ GitHub Stars',
     stack: ['Next.js', 'Tauri', 'AI SDK', 'Supabase'],
     accent: 'lime',
   },
@@ -51,11 +51,11 @@ export const featuredProjects: Project[] = [
 
 export const openSourceProjects = [
   {
-    name: 'my-skills',
+    name: 'skills',
     description:
-      '20 个独立开发与 AI 实战 Agent Skills，兼容 Claude Code、Codex、Cursor、Antigravity 等。',
-    href: 'https://github.com/Talljack/my-skills',
-    meta: '20 SKILLS',
+      '可复用的 Codex / Agent 工作流技能集合，聚焦日常工程自动化与高效工作流。',
+    href: 'https://github.com/Talljack/skills',
+    meta: 'SKILLS',
   },
   {
     name: 'content-manager-mcp',

@@ -23,21 +23,21 @@ const currentTracks = [
   },
   {
     index: '02',
-    title: '系统学习「从大模型到 AI Agent」完整链路（连载至 EP03）',
+    title: '系统学习「从大模型到 AI Agent」完整链路（连载至 EP05）',
     status: '深度实践',
     description:
-      '坚持不靠黑盒框架，一条线亲手跑通：手搓 MiniGPT（EP01）→ 故意训崩读懂 Loss（EP02）→ 4.59 GB 显存 QLoRA 微调 1.5B（EP03）→ 野生脏票据与 GGUF 本地部署（EP04），再往后推进透明 RAG、Agent while 循环、MCP 协议与确定性 Eval。',
+      '坚持不靠黑盒框架，一条线亲手跑通：手搓 MiniGPT（EP01）→ 故意训崩读懂 Loss（EP02）→ 4.59 GB 显存 QLoRA 微调 1.5B（EP03）→ 野生脏票据与 GGUF 本地部署（EP04）→ 227 行手写透明 RAG（EP05），接下来继续推进 Agent while 循环、MCP 协议与确定性 Eval。',
     href: '/blog?series=%E4%BB%8E%E9%9B%B6%E5%88%B0%20AI%20Agent',
     linkLabel: '阅读系列专栏',
   },
   {
     index: '03',
-    title: '用 Gemini Neon + my-skills 打磨单人研发流水线',
+    title: '用 Gemini Neon + Agent Skills 打磨单人研发流水线',
     status: '日常实践',
     description:
-      '主力编码协作工具切换到了 Gemini Neon，配合自研并开源的 20 个 Agent Skills（如 product-readme-writer、blog-adversarial-council、product-adversarial-council）和 KeyBox 零明文密钥，把一个人做产品、审代码、写文档的闭环跑顺。',
-    href: 'https://github.com/Talljack/my-skills',
-    linkLabel: 'GitHub / my-skills',
+      '主力编码协作工具切换到了 Gemini Neon，配合自研的 Agent Skills 工作流、KeyBox 零明文密钥与本地 QA Agent，把一个人做产品、审代码、写文档的闭环跑顺。',
+    href: 'https://github.com/Talljack/skills',
+    linkLabel: 'GitHub / skills',
     external: true,
   },
 ]
