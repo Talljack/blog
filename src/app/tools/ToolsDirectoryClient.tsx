@@ -31,15 +31,84 @@ interface ToolkitItem {
 const skillsAndMcpItems: ToolkitItem[] = [
   {
     id: 'skills',
-    name: 'skills（开源 Agent Skills）',
+    name: 'skills（13 个开源 Agent Skills 合集）',
     tagline:
-      '可复用的 Codex / Agent 工作流技能集合，聚焦日常工程自动化与高效工作流。',
+      '面向 Claude Code、Codex、Cursor、Antigravity 与 OpenCode 的开源 Agent Skills 合集，支持 npx skills add Talljack/skills 一键安装。',
     description:
-      '开箱即用的开源 Agent Skills 仓库，持续沉淀独立开发与日常编码中的高频工作流。',
-    tags: ['Agent Skills', 'Codex', 'Workflow'],
+      '涵盖产品 README 写作与审计、多角色对抗评审、AI Agent 棘轮自迭代、SaaS 安全与支付闭环、独立 iOS 全生命周期工作流。',
+    tags: ['13 Skills', 'npx skills add', 'MIT'],
     href: 'https://github.com/Talljack/skills',
     category: 'skills',
-    badge: 'SKILLS',
+    badge: '13 SKILLS',
+  },
+  {
+    id: 'product-readme-writer',
+    name: 'product-readme-writer',
+    tagline:
+      '基于真实代码库的高转化双语产品 README 写作与审计技能，内置 7 类产品原型蓝图与零依赖 audit-readme.mjs 自动打分脚本。',
+    description:
+      '支持 Whole-README / Asset-Only / Read-Only Audit 三种模式与亮暗双主题 SVG。',
+    tags: ['README', '7 Archetypes', 'Auditor'],
+    href: 'https://github.com/Talljack/skills/tree/main/skills/product-readme-writer',
+    category: 'skills',
+    badge: 'SKILL',
+  },
+  {
+    id: 'product-adversarial-council',
+    name: 'product-adversarial-council',
+    tagline:
+      '基于真实代码盘点的多角色产品与架构对抗评审委员会，2 轮独立开火与交叉反驳排查 Bug、安全漏洞、UX 断点与变现漏斗。',
+    description: '配合 council-verdict-executor 闭环执行与真机/线上验证。',
+    tags: ['Product Audit', 'Adversarial', 'iOS & SaaS'],
+    href: 'https://github.com/Talljack/skills/tree/main/skills/product-adversarial-council',
+    category: 'skills',
+    badge: 'SKILL',
+  },
+  {
+    id: 'blog-adversarial-council',
+    name: 'blog-adversarial-council',
+    tagline:
+      '技术大拿 × 想学习的普通开发者 × 逻辑与可读性编辑三角色博客对抗审稿，输出带精确段落定位的 P0/P1/P2 改稿判决书。',
+    description:
+      '发布深度技术长文前的质量防线，专治技术硬伤、逻辑跳步与隐性 AI 味。',
+    tags: ['Blog Review', '3-Role Debate', 'Verdict'],
+    href: 'https://github.com/Talljack/skills/tree/main/skills/blog-adversarial-council',
+    category: 'skills',
+    badge: 'SKILL',
+  },
+  {
+    id: 'ai-agent-feature-playbook',
+    name: 'ai-agent-feature-playbook',
+    tagline:
+      'Web SaaS 与 iOS 应用中 Multi-Turn AI Chat / Agent 功能的工程架构、成本护栏与 6 步棘轮自迭代评测手册。',
+    description:
+      '包含并发评测、20 条确定性自动裁判与基于线上反馈的动态评测集扩展。',
+    tags: ['AI Agent', 'Ratchet Eval', 'Cost Control'],
+    href: 'https://github.com/Talljack/skills/tree/main/skills/ai-agent-feature-playbook',
+    category: 'skills',
+    badge: 'SKILL',
+  },
+  {
+    id: 'saas-security-audit',
+    name: 'saas-security-audit',
+    tagline:
+      'Next.js + Supabase + Vercel Web SaaS 上线前安全、支付、数据完整性、AI 成本与 390px 移动端红线体检清单。',
+    description: '与 saas-stripe-billing-loop、saas-og-viral-assets 配套使用。',
+    tags: ['Security', 'Next.js', 'Supabase'],
+    href: 'https://github.com/Talljack/skills/tree/main/skills/saas-security-audit',
+    category: 'skills',
+    badge: 'SKILL',
+  },
+  {
+    id: 'ios-indie-app-workflow',
+    name: 'ios-indie-app-workflow',
+    tagline:
+      '独立 iOS App 从选题设计、Swift 6 + StoreKit 2 研发、4 层真机验收到 App Store 截屏上架的 8 阶段全链路手册。',
+    description: '配套 ios-indie-growth-playbook 覆盖变现、ASO 与冷启动。',
+    tags: ['iOS', 'Swift 6', 'StoreKit 2'],
+    href: 'https://github.com/Talljack/skills/tree/main/skills/ios-indie-app-workflow',
+    category: 'skills',
+    badge: 'SKILL',
   },
   {
     id: 'content-manager-mcp',
@@ -58,7 +127,7 @@ const skillsAndMcpItems: ToolkitItem[] = [
     tagline:
       '本地优先的 iOS Simulator AI QA Agent，自动适配 UI 变化并输出带截图证据链的验收结论。',
     description:
-      '专为独立 iOS 开发者设计的自动化真机/模拟器巡检助手，自动发现界面回归与交互异常。',
+      '专为独立 iOS 开发者设计的自动化模拟器巡检助手，自动发现界面回归与交互异常。',
     tags: ['iOS QA', 'AI Agent', 'Local-First'],
     href: 'https://github.com/Talljack/ios-qa-agent',
     category: 'skills',
@@ -74,28 +143,6 @@ const skillsAndMcpItems: ToolkitItem[] = [
     href: 'https://github.com/Talljack/mcp_server_trending',
     category: 'skills',
     badge: 'MCP',
-  },
-  {
-    id: 'cc-statistics',
-    name: 'cc-statistics',
-    tagline: '统计 Claude / OpenAI / Gemini / OpenClaw 的用量与编码投入时间。',
-    description:
-      '本地轻量统计工具，看清每天花在各个 AI Coding 工具上的 Token 与时间账单。',
-    tags: ['AI Coding', 'Analytics', 'CLI'],
-    href: 'https://github.com/Talljack/cc-statistics',
-    category: 'skills',
-    badge: 'AI CLI',
-  },
-  {
-    id: 'x-follow-radar',
-    name: 'x-follow-radar',
-    tagline:
-      'X 关注雷达：本地优先的 Chrome 扩展，集中阅读关注博主的更新、已读不重复。',
-    description: '告别信息流算法干扰，只看自己真正关注的创作者最新动态。',
-    tags: ['Chrome Ext', 'Local-First', 'X'],
-    href: 'https://github.com/Talljack/x-follow-radar',
-    category: 'skills',
-    badge: 'CHROME',
   },
 ]
 
@@ -447,6 +494,9 @@ export default function ToolsDirectoryClient() {
                 我日常在用的工具栈
               </h2>
             </div>
+            <code className='code-font rounded-lg border border-stone-200/80 bg-stone-100/80 px-3 py-1.5 text-xs text-stone-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-stone-300'>
+              npx skills add Talljack/skills
+            </code>
           </div>
 
           <div className='grid gap-4 sm:grid-cols-2'>
