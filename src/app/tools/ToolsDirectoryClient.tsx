@@ -203,6 +203,73 @@ const dailyStackGroups = [
   },
 ]
 
+const communitySkillsPicks = [
+  {
+    name: 'taste-skill',
+    author: 'Leonxlnx',
+    description:
+      '反「AI 模板味」的前端设计技能，自带真实浏览器视觉验收门禁，做官网与 Landing Page 质感提升非常明显。',
+    href: 'https://github.com/Leonxlnx/taste-skill',
+    tag: 'FRONTEND',
+  },
+  {
+    name: 'superpowers',
+    author: 'obra',
+    description:
+      '系统化开发工作流（brainstorming、systematic-debugging、verification-before-completion），防止 AI 写代码跳过思考和验证。',
+    href: 'https://github.com/obra/superpowers',
+    tag: 'WORKFLOW',
+  },
+  {
+    name: 'agent-browser',
+    author: 'vercel-labs',
+    description:
+      '专为 AI Agent 设计的浏览器自动化 CLI，网页巡检、表单交互与线上验收比裸写脚本稳得多。',
+    href: 'https://github.com/vercel-labs/agent-browser',
+    tag: 'BROWSER',
+  },
+  {
+    name: 'baoyu-skills',
+    author: 'jimliu',
+    description:
+      '宝玉开源的内容生产技能全家桶：文章配图、封面图、信息图、Markdown 转公众号与 X 发布。',
+    href: 'https://github.com/jimliu/baoyu-skills',
+    tag: 'CONTENT',
+  },
+  {
+    name: 'Waza',
+    author: 'tw93',
+    description:
+      'Tw93 开源的日常工程技能组（design / check / health / hunt），轻量实用。',
+    href: 'https://github.com/tw93/Waza',
+    tag: 'ENGINEERING',
+  },
+  {
+    name: 'ui-ux-pro-max',
+    author: 'nextlevelbuilder',
+    description:
+      '内置 50+ 视觉风格、161 套配色与字体搭配的 UI/UX 设计智库，跨 Web 与 SwiftUI 都好用。',
+    href: 'https://github.com/nextlevelbuilder/ui-ux-pro-max-skill',
+    tag: 'UI / UX',
+  },
+  {
+    name: 'Humanizer-zh',
+    author: 'op7418',
+    description:
+      '专门清理中文文章里的 AI 腔、空话与模板句（英文版配合 blader/humanizer），写完长文必过一遍。',
+    href: 'https://github.com/op7418/Humanizer-zh',
+    tag: 'WRITING',
+  },
+  {
+    name: 'hyperframes',
+    author: 'heygen-com',
+    description:
+      '用 HTML/CSS/GSAP 确定性渲染产品发布片与动效视频，适合独立开发者低成本做 App 宣传片。',
+    href: 'https://github.com/heygen-com/hyperframes',
+    tag: 'VIDEO',
+  },
+]
+
 const openSourceItems: ToolkitItem[] = openSourceProjects
   .filter(
     p =>
@@ -540,6 +607,59 @@ export default function ToolsDirectoryClient() {
                 </ul>
               </div>
             ))}
+          </div>
+
+          {/* Community Skills Recommendations */}
+          <div className='mt-12'>
+            <div className='mb-5 flex flex-wrap items-end justify-between gap-2'>
+              <div>
+                <p className='code-font text-xs tracking-[0.16em] text-stone-500 dark:text-stone-400'>
+                  COMMUNITY PICKS · SKILLS I USE DAILY
+                </p>
+                <h3 className='heading-font mt-1.5 text-base font-semibold text-stone-950 dark:text-stone-100'>
+                  我日常在用的社区开源 Skills（非本人作品，直链原作者）
+                </h3>
+              </div>
+              <span className='code-font text-xs text-stone-400'>
+                {communitySkillsPicks.length} PICKS
+              </span>
+            </div>
+
+            <div className='grid gap-3.5 sm:grid-cols-2'>
+              {communitySkillsPicks.map(skill => (
+                <a
+                  key={skill.name}
+                  href={skill.href}
+                  target='_blank'
+                  rel='noreferrer'
+                  className='group flex flex-col justify-between rounded-xl border border-stone-200/80 bg-white/80 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-stone-300 dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-white/20'
+                >
+                  <div>
+                    <div className='flex items-center justify-between gap-2'>
+                      <div className='flex items-center gap-2'>
+                        <span className='heading-font text-sm font-semibold text-stone-950 transition-colors group-hover:text-lime-700 dark:text-stone-100 dark:group-hover:text-lime-300'>
+                          {skill.name}
+                        </span>
+                        <span className='code-font text-[11px] text-stone-400'>
+                          by {skill.author}
+                        </span>
+                      </div>
+                      <span className='code-font rounded bg-stone-100 px-1.5 py-0.5 text-[10px] text-stone-500 dark:bg-white/[0.08] dark:text-stone-400'>
+                        {skill.tag}
+                      </span>
+                    </div>
+                    <p className='mt-2 text-xs leading-5 text-stone-600 dark:text-stone-400'>
+                      {skill.description}
+                    </p>
+                  </div>
+                  <div className='mt-3 flex items-center justify-end gap-1 text-[11px] font-medium text-stone-400 group-hover:text-stone-900 dark:group-hover:text-stone-100'>
+                    <Github className='h-3 w-3' />
+                    原作者仓库
+                    <ArrowUpRight className='h-3 w-3' />
+                  </div>
+                </a>
+              ))}
+            </div>
           </div>
         </section>
       )}
