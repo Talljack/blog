@@ -31,15 +31,15 @@ interface ToolkitItem {
 const skillsAndMcpItems: ToolkitItem[] = [
   {
     id: 'skills',
-    name: 'skills（13 个开源 Agent Skills 合集）',
+    name: 'skills（18 个开源 Agent Skills 合集）',
     tagline:
       '面向 Claude Code、Codex、Cursor、Antigravity 与 OpenCode 的开源 Agent Skills 合集，支持 npx skills add Talljack/skills 一键安装。',
     description:
-      '涵盖产品 README 写作与审计、多角色对抗评审、AI Agent 棘轮自迭代、SaaS 安全与支付闭环、独立 iOS 全生命周期工作流。',
-    tags: ['13 Skills', 'npx skills add', 'MIT'],
+      '涵盖产品 README 写作与审计、多角色对抗评审、AI Agent 棘轮自迭代、零明文密钥、SaaS 安全与支付闭环、独立 iOS 全生命周期与多平台分发。',
+    tags: ['18 Skills', 'npx skills add', 'MIT'],
     href: 'https://github.com/Talljack/skills',
     category: 'skills',
-    badge: '13 SKILLS',
+    badge: '18 SKILLS',
   },
   {
     id: 'product-readme-writer',
@@ -107,6 +107,28 @@ const skillsAndMcpItems: ToolkitItem[] = [
     description: '配套 ios-indie-growth-playbook 覆盖变现、ASO 与冷启动。',
     tags: ['iOS', 'Swift 6', 'StoreKit 2'],
     href: 'https://github.com/Talljack/skills/tree/main/skills/ios-indie-app-workflow',
+    category: 'skills',
+    badge: 'SKILL',
+  },
+  {
+    id: 'keybox-secrets',
+    name: 'keybox-secrets',
+    tagline:
+      '配合 KeyBox MCP 与 kb CLI 的零明文密钥工作流，确保 API Key、Token 与账号凭据绝不进入模型上下文或 .env。',
+    description: '与 macOS/iOS 端 KeyBox 密钥盒联动，Touch ID 审批后内存注入。',
+    tags: ['Zero-Leak', 'KeyBox MCP', 'Secrets'],
+    href: 'https://github.com/Talljack/skills/tree/main/skills/keybox-secrets',
+    category: 'skills',
+    badge: 'SKILL',
+  },
+  {
+    id: 'indie-content-repurposer',
+    name: 'indie-content-repurposer',
+    tagline:
+      '一鱼四吃：把产品发布、里程碑或精选工具改写为 X、小红书、即刻、V2EX 原生去 AI 味文案。',
+    description: '配套 indie-story-curator 与 indie-toolkit-curator 使用。',
+    tags: ['Distribution', 'X / XHS / V2EX', 'Launch'],
+    href: 'https://github.com/Talljack/skills/tree/main/skills/indie-content-repurposer',
     category: 'skills',
     badge: 'SKILL',
   },
