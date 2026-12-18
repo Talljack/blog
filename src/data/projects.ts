@@ -53,9 +53,9 @@ export const openSourceProjects = [
   {
     name: 'skills',
     description:
-      '13 个开源 Agent Skills 合集（README 写作审计、多角色对抗评审、AI Agent 棘轮评测、SaaS/iOS 独立开发手册），支持 npx skills add Talljack/skills。',
+      '18 个开源 Agent Skills 合集（README 写作审计、多角色对抗评审、AI Agent 棘轮评测、零明文密钥、SaaS/iOS 独立开发手册），支持 npx skills add Talljack/skills。',
     href: 'https://github.com/Talljack/skills',
-    meta: '13 SKILLS',
+    meta: '18 SKILLS',
   },
   {
     name: 'content-manager-mcp',
