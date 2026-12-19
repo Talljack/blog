@@ -23,10 +23,10 @@ const currentTracks = [
   },
   {
     index: '02',
-    title: '系统学习「从大模型到 AI Agent」完整链路（连载至 EP05）',
+    title: '系统学习「从大模型到 AI Agent」完整链路（连载至 EP06）',
     status: '深度实践',
     description:
-      '坚持不靠黑盒框架，一条线亲手跑通：手搓 MiniGPT（EP01）→ 故意训崩读懂 Loss（EP02）→ 4.59 GB 显存 QLoRA 微调 1.5B（EP03）→ 野生脏票据与 GGUF 本地部署（EP04）→ 227 行手写透明 RAG（EP05），接下来继续推进 Agent while 循环、MCP 协议与确定性 Eval。',
+      '坚持不靠黑盒框架，一条线亲手跑通：手搓 MiniGPT（EP01）→ 故意训崩读懂 Loss（EP02）→ 4.59 GB 显存 QLoRA 微调 1.5B（EP03）→ 野生脏票据与 GGUF 本地部署（EP04）→ 227 行透明 RAG（EP05）→ 266 行带熔断的 ReAct Agent 循环（EP06），接下来推进确定性 Eval 与 MCP 零明文密钥隔离。',
     href: '/blog?series=%E4%BB%8E%E9%9B%B6%E5%88%B0%20AI%20Agent',
     linkLabel: '阅读系列专栏',
   },
