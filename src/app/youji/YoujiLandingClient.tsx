@@ -16,7 +16,8 @@ import {
   Target,
 } from 'lucide-react'
 
-const APP_STORE_URL = 'https://apps.apple.com/cn/app/id6785554921'
+const APP_STORE_URL_CN = 'https://apps.apple.com/cn/app/id6785554921'
+const APP_STORE_URL_US = 'https://apps.apple.com/us/app/id6785554921'
 
 const SAMPLE_HABITS = [
   {
@@ -116,6 +117,7 @@ export default function YoujiLandingClient() {
     () => new Set(['read', 'sleep'])
   )
   const isZh = lang === 'zh'
+  const appStoreUrl = isZh ? APP_STORE_URL_CN : APP_STORE_URL_US
 
   const toggleHabit = (id: string) => {
     setCheckedIds(prev => {
@@ -186,7 +188,7 @@ export default function YoujiLandingClient() {
 
         <div className='mt-8 flex flex-wrap items-center justify-center gap-3'>
           <a
-            href={APP_STORE_URL}
+            href={appStoreUrl}
             target='_blank'
             rel='noreferrer'
             className='inline-flex min-h-12 items-center gap-2 rounded-full bg-rose-600 px-7 py-3 text-sm font-bold text-white shadow-lg shadow-rose-600/25 transition-all hover:bg-rose-500 active:scale-95 dark:bg-rose-400 dark:text-stone-950 dark:hover:bg-rose-300'
@@ -312,7 +314,7 @@ export default function YoujiLandingClient() {
             </h2>
           </div>
           <a
-            href={APP_STORE_URL}
+            href={appStoreUrl}
             target='_blank'
             rel='noreferrer'
             className='inline-flex shrink-0 items-center gap-2 rounded-full bg-rose-400 px-6 py-3 text-sm font-bold text-stone-950 transition-all hover:bg-rose-300 active:scale-95'
