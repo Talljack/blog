@@ -21,12 +21,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly',
       priority: 0.95,
     },
-    {
-      url: `${baseUrl}/apps`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
     ...allApps.map(app => ({
       url: `${baseUrl}${app.route}`,
       lastModified: new Date(),
@@ -76,14 +70,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   })
 
-  // 标签页面
-  const allTags = Array.from(new Set(posts.flatMap(post => post.tags)))
-  const tagRoutes: MetadataRoute.Sitemap = allTags.map(tag => ({
-    url: `${baseUrl}/tag/${encodeURIComponent(tag)}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority: 0.6,
-  }))
+  // 标签页面（仅收录至少包含 2 篇文章的标签，避免薄页膨胀）
+  const tagCounts = new Map<string, number>()
+  posts.forEach(post => {
+    post.tags.forEach(tag => {
+      tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1)
+    })
+  })
+  const tagRoutes: MetadataRoute.Sitemap = Array.from(tagCounts.entries())
+    .filter(([, count]) => count >= 2)
+    .map(([tag]) => ({
+      url: `${baseUrl}/tag/${encodeURIComponent(tag)}`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly' as const,
+      priority: 0.6,
+    }))
 
   return [...staticRoutes, ...postRoutes, ...tagRoutes]
 }

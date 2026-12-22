@@ -99,11 +99,17 @@ export async function GET(request: NextRequest) {
   try {
     const totalViews = await getTotalViews()
 
-    const response = createSuccessResponse({
-      totalViews,
-      storage: isRedisAvailable() ? 'redis' : 'file',
-      timestamp: new Date().toISOString(),
-    })
+    const response = createSuccessResponse(
+      {
+        totalViews,
+        storage: isRedisAvailable() ? 'redis' : 'file',
+        timestamp: new Date().toISOString(),
+      },
+      200,
+      {
+        'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=3600',
+      }
+    )
 
     return setCorsHeaders(response, request.headers.get('origin'))
   } catch (error) {

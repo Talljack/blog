@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { Heart } from 'lucide-react'
+import { fetchPostStats } from '@/lib/post-stats-client'
 
 const MAX_CLAPS_PER_USER = 5
 
@@ -18,26 +19,23 @@ export default function LikeButton({ slug, className = '' }: LikeButtonProps) {
   useEffect(() => {
     let active = true
 
-    fetch(`/api/likes?slug=${encodeURIComponent(slug)}`)
-      .then(res => (res.ok ? res.json() : null))
-      .then(json => {
-        if (!active) return
-        if (typeof json?.data?.likes === 'number') {
-          setLikes(json.data.likes)
+    fetchPostStats(slug).then(stats => {
+      if (!active) return
+      if (stats && typeof stats.likes === 'number') {
+        setLikes(stats.likes)
+      }
+      try {
+        const saved = parseInt(
+          localStorage.getItem(`post:claps:${slug}`) || '0',
+          10
+        )
+        if (!Number.isNaN(saved) && saved > 0) {
+          setUserClaps(Math.min(saved, MAX_CLAPS_PER_USER))
         }
-        try {
-          const saved = parseInt(
-            localStorage.getItem(`post:claps:${slug}`) || '0',
-            10
-          )
-          if (!Number.isNaN(saved) && saved > 0) {
-            setUserClaps(Math.min(saved, MAX_CLAPS_PER_USER))
-          }
-        } catch {
-          // ignore storage errors
-        }
-      })
-      .catch(() => {})
+      } catch {
+        // ignore storage errors
+      }
+    })
 
     return () => {
       active = false

@@ -183,11 +183,17 @@ export async function GET(request: NextRequest) {
       const sanitizedSlug = sanitizeInput(slug)
       const views = (await getViews(sanitizedSlug)) as number
 
-      const response = createSuccessResponse({
-        slug: sanitizedSlug,
-        views,
-        storage: isRedisAvailable() ? 'redis' : 'file',
-      })
+      const response = createSuccessResponse(
+        {
+          slug: sanitizedSlug,
+          views,
+          storage: isRedisAvailable() ? 'redis' : 'file',
+        },
+        200,
+        {
+          'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
+        }
+      )
 
       return setCorsHeaders(response, request.headers.get('origin'))
     } else {
@@ -196,10 +202,16 @@ export async function GET(request: NextRequest) {
         Object.entries(allViews).slice(0, 100)
       )
 
-      const response = createSuccessResponse({
-        ...limitedData,
-        storage: isRedisAvailable() ? 'redis' : 'file',
-      })
+      const response = createSuccessResponse(
+        {
+          ...limitedData,
+          storage: isRedisAvailable() ? 'redis' : 'file',
+        },
+        200,
+        {
+          'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
+        }
+      )
       return setCorsHeaders(response, request.headers.get('origin'))
     }
   } catch (_error) {

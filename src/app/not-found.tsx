@@ -4,10 +4,6 @@ import { ArrowLeft, ArrowUpRight, BookOpen, Wrench } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: '页面未找到',
-  robots: {
-    index: false,
-    follow: false,
-  },
 }
 
 export default function NotFound() {

@@ -40,7 +40,7 @@ export default function HomeRecentPosts({ posts }: HomeRecentPostsProps) {
           key={post.slug}
           post={post}
           showDescription
-          initialViews={viewsMap ? (viewsMap[post.slug] ?? 0) : undefined}
+          initialViews={viewsMap ? (viewsMap[post.slug] ?? 0) : null}
         />
       ))}
     </div>

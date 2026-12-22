@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { Loader2, MessageCircle, Send } from 'lucide-react'
+import { fetchPostStats } from '@/lib/post-stats-client'
 
 interface BlogComment {
   id: string
@@ -40,12 +41,11 @@ export default function Comments({ slug }: CommentsProps) {
   useEffect(() => {
     let active = true
 
-    fetch(`/api/comments?slug=${encodeURIComponent(slug)}`)
-      .then(res => (res.ok ? res.json() : null))
-      .then(json => {
+    fetchPostStats(slug)
+      .then(stats => {
         if (!active) return
-        if (Array.isArray(json?.data?.comments)) {
-          setComments(json.data.comments)
+        if (stats && Array.isArray(stats.comments)) {
+          setComments(stats.comments)
         }
         try {
           const savedAuthor = localStorage.getItem('blog:comment:author')
@@ -54,7 +54,6 @@ export default function Comments({ slug }: CommentsProps) {
           // ignore storage errors
         }
       })
-      .catch(() => {})
       .finally(() => {
         if (active) setIsLoading(false)
       })

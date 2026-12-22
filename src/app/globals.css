@@ -709,14 +709,14 @@ body {
   cursor: pointer;
 }
 
-/* 移动端 TOC 按钮样式 */
+/* 移动端 TOC 按钮样式（贴右侧避开正文左侧） */
 .mobile-toc-button {
   position: fixed;
-  bottom: 5rem;
-  left: 1rem;
+  bottom: 4.5rem;
+  right: 1rem;
   z-index: 40;
-  width: 3rem;
-  height: 3rem;
+  width: 2.75rem;
+  height: 2.75rem;
   background: rgb(190, 242, 100);
   color: rgb(28, 25, 23);
   border-radius: 50%;
