@@ -17,7 +17,8 @@ import {
   TrendingUp,
 } from 'lucide-react'
 
-const APP_STORE_URL = 'https://apps.apple.com/cn/app/id6840533594'
+const APP_STORE_URL_CN = 'https://apps.apple.com/cn/app/id6840533594'
+const APP_STORE_URL_US = 'https://apps.apple.com/us/app/id6840533594'
 
 const FEATURES = [
   {
@@ -79,6 +80,7 @@ const FEATURES = [
 export default function EchoLearnLandingClient() {
   const [lang, setLang] = useState<'zh' | 'en'>('zh')
   const isZh = lang === 'zh'
+  const appStoreUrl = isZh ? APP_STORE_URL_CN : APP_STORE_URL_US
   const imgPrefix = isZh ? '/echo-learn/zh' : '/echo-learn/en'
 
   return (
@@ -141,7 +143,7 @@ export default function EchoLearnLandingClient() {
 
         <div className='mt-8 flex flex-wrap items-center justify-center gap-3'>
           <a
-            href={APP_STORE_URL}
+            href={appStoreUrl}
             target='_blank'
             rel='noreferrer'
             className='inline-flex min-h-12 items-center gap-2 rounded-full bg-orange-600 px-7 py-3 text-sm font-bold text-white shadow-lg shadow-orange-600/25 transition-all hover:bg-orange-500 active:scale-95 dark:bg-orange-400 dark:text-stone-950 dark:hover:bg-orange-300'
@@ -294,7 +296,7 @@ export default function EchoLearnLandingClient() {
 
             <div className='flex flex-col gap-3 md:items-end'>
               <a
-                href={APP_STORE_URL}
+                href={appStoreUrl}
                 target='_blank'
                 rel='noreferrer'
                 className='inline-flex w-full items-center justify-center gap-2 rounded-full bg-orange-400 px-6 py-3.5 text-sm font-bold text-stone-950 transition-all hover:bg-orange-300 active:scale-95 md:w-auto'

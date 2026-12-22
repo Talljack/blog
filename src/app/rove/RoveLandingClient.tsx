@@ -3,7 +3,8 @@
 import Image from 'next/image'
 import { useState } from 'react'
 
-const APP_STORE_URL = 'https://apps.apple.com/cn/app/id6812572524'
+const APP_STORE_URL_CN = 'https://apps.apple.com/cn/app/id6812572524'
+const APP_STORE_URL_US = 'https://apps.apple.com/us/app/id6812572524'
 
 const FEATURES = [
   {
@@ -117,6 +118,7 @@ const COMPARE_ROWS = [
 export default function RoveLandingClient() {
   const [lang, setLang] = useState<'zh' | 'en'>('zh')
   const isZh = lang === 'zh'
+  const appStoreUrl = isZh ? APP_STORE_URL_CN : APP_STORE_URL_US
 
   return (
     <div
@@ -146,7 +148,7 @@ export default function RoveLandingClient() {
             {isZh ? 'EN' : '中文'}
           </button>
           <a
-            href={APP_STORE_URL}
+            href={appStoreUrl}
             target='_blank'
             rel='noopener noreferrer'
             className='px-4 py-1.5 rounded-full text-xs font-bold bg-white text-slate-950 hover:opacity-90 transition'
@@ -183,7 +185,7 @@ export default function RoveLandingClient() {
         </p>
         <div className='flex flex-wrap justify-center gap-3 mb-12'>
           <a
-            href={APP_STORE_URL}
+            href={appStoreUrl}
             target='_blank'
             rel='noopener noreferrer'
             className='px-7 py-3.5 rounded-full font-bold text-sm bg-white text-slate-950 shadow-lg hover:-translate-y-0.5 transition'
@@ -321,7 +323,7 @@ export default function RoveLandingClient() {
               : 'Powered by official Tesla OAuth 2.0 and virtual key signing. We never see your Tesla password, and you can export or wipe your history anytime.'}
           </p>
           <a
-            href={APP_STORE_URL}
+            href={appStoreUrl}
             target='_blank'
             rel='noopener noreferrer'
             className='inline-block px-7 py-3 rounded-full font-bold text-sm bg-white text-slate-950 hover:opacity-90 transition'
