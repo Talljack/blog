@@ -17,7 +17,7 @@ import {
   Zap,
 } from 'lucide-react'
 
-const APP_STORE_URL = 'https://apps.apple.com/app/id6840207236'
+const X_RELEASE_URL = 'https://x.com/Talljackcv'
 
 const FEATURES = [
   {
@@ -168,14 +168,23 @@ export default function PinoLandingClient() {
 
         {/* Primary CTAs */}
         <div className='mt-8 flex flex-wrap items-center justify-center gap-3'>
-          <a
-            href={APP_STORE_URL}
-            target='_blank'
-            rel='noreferrer'
-            className='inline-flex min-h-12 items-center gap-2 rounded-full bg-emerald-700 px-7 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-700/25 transition-all hover:bg-emerald-600 active:scale-95 dark:bg-emerald-400 dark:text-stone-950 dark:hover:bg-emerald-300'
+          <span
+            aria-disabled='true'
+            className='inline-flex min-h-12 items-center gap-2 rounded-full bg-emerald-700/90 px-7 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-700/20 dark:bg-emerald-400/90 dark:text-stone-950 cursor-default'
           >
             <Download aria-hidden='true' className='h-4 w-4' />
-            {isZh ? 'App Store 免费下载' : 'Download on the App Store'}
+            {isZh
+              ? 'App Store 审核中 · 即将上架'
+              : 'App Store Review · Coming Soon'}
+          </span>
+
+          <a
+            href={X_RELEASE_URL}
+            target='_blank'
+            rel='noreferrer'
+            className='inline-flex min-h-12 items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-6 py-3 text-sm font-semibold text-emerald-900 transition-colors hover:bg-emerald-100 dark:border-emerald-400/30 dark:bg-emerald-950/50 dark:text-emerald-200 dark:hover:bg-emerald-950'
+          >
+            {isZh ? '关注上架动态 (X)' : 'Follow Launch on X'}
             <ArrowUpRight aria-hidden='true' className='h-4 w-4' />
           </a>
 
@@ -377,13 +386,15 @@ export default function PinoLandingClient() {
 
             <div className='flex flex-col gap-3 md:items-end'>
               <a
-                href={APP_STORE_URL}
+                href={X_RELEASE_URL}
                 target='_blank'
                 rel='noreferrer'
                 className='inline-flex w-full items-center justify-center gap-2 rounded-full bg-emerald-400 px-6 py-3.5 text-sm font-bold text-stone-950 transition-all hover:bg-emerald-300 active:scale-95 md:w-auto'
               >
                 <Download aria-hidden='true' className='h-4 w-4' />
-                {isZh ? '前往 App Store 下载拾票' : 'Get Pino on App Store'}
+                {isZh
+                  ? 'App Store 审核中 · 关注上架动态'
+                  : 'In Review · Follow Launch on X'}
                 <ArrowUpRight aria-hidden='true' className='h-4 w-4' />
               </a>
               <div className='flex flex-wrap justify-center gap-4 pt-2 text-xs text-emerald-200/80 md:justify-end'>

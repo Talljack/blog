@@ -11,6 +11,9 @@ import {
 export const metadata = {
   title: '博客',
   description: '所有博客文章、主题分类与系列专栏',
+  alternates: {
+    canonical: 'https://www.talljack.me/blog',
+  },
 }
 
 export default async function BlogPage() {

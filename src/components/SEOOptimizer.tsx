@@ -12,43 +12,6 @@ export default function SEOOptimizer({
   description,
 }: SEOOptimizerProps) {
   useEffect(() => {
-    // Core Web Vitals 优化
-    const optimizeCoreWebVitals = () => {
-      // 预连接重要资源
-      const preconnectLinks = [
-        'https://fonts.googleapis.com',
-        'https://fonts.gstatic.com',
-        'https://www.googletagmanager.com',
-      ]
-
-      preconnectLinks.forEach(href => {
-        if (!document.querySelector(`link[href="${href}"]`)) {
-          const link = document.createElement('link')
-          link.rel = 'preconnect'
-          link.href = href
-          if (href.includes('gstatic')) {
-            link.crossOrigin = 'anonymous'
-          }
-          document.head.appendChild(link)
-        }
-      })
-
-      // 添加资源提示
-      const resourceHints = [
-        { rel: 'dns-prefetch', href: 'https://cdn.jsdelivr.net' },
-        { rel: 'dns-prefetch', href: 'https://unpkg.com' },
-      ]
-
-      resourceHints.forEach(({ rel, href }) => {
-        if (!document.querySelector(`link[href="${href}"]`)) {
-          const link = document.createElement('link')
-          link.rel = rel
-          link.href = href
-          document.head.appendChild(link)
-        }
-      })
-    }
-
     // 页面加载性能优化
     const optimizePageLoad = () => {
       // 延迟加载非关键资源
@@ -149,7 +112,6 @@ export default function SEOOptimizer({
 
     // 执行优化
     const runOptimizations = () => {
-      optimizeCoreWebVitals()
       optimizePageLoad()
       validateStructuredData()
       enhanceAccessibility()

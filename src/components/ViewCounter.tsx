@@ -9,6 +9,8 @@ interface ViewCounterProps {
   increment?: boolean // 是否增加浏览量
   initialViews?: number | null // number: 已有值; null: 父组件正在批量加载，勿重复发请求; undefined: 自行拉取
   className?: string
+  minVisible?: number // 低于该阈值时不公开展示阅读数（仍在后台统计）
+  showLeadingDot?: boolean
 }
 
 export default function ViewCounter({
@@ -16,6 +18,8 @@ export default function ViewCounter({
   increment = false,
   initialViews,
   className = '',
+  minVisible = 100,
+  showLeadingDot = false,
 }: ViewCounterProps) {
   const [views, setViews] = useState<number | null>(
     typeof initialViews === 'number' ? initialViews : null
@@ -137,23 +141,23 @@ export default function ViewCounter({
     fetchAndTrackViews()
   }, [slug, increment, initialViews])
 
-  if (isLoading) {
-    return (
+  if (isLoading || views === null || views < minVisible) {
+    return null
+  }
+
+  return (
+    <>
+      {showLeadingDot && (
+        <span className='text-stone-300 dark:text-stone-600' aria-hidden='true'>
+          ·
+        </span>
+      )}
       <span
         className={`flex items-center text-gray-500 dark:text-gray-500 ${className}`}
       >
         <Eye className='w-4 h-4 mr-1' />
-        <span className='animate-pulse'>--</span>
+        <span>{views.toLocaleString()} 次阅读</span>
       </span>
-    )
-  }
-
-  return (
-    <span
-      className={`flex items-center text-gray-500 dark:text-gray-500 ${className}`}
-    >
-      <Eye className='w-4 h-4 mr-1' />
-      <span>{views ?? 0} 次阅读</span>
-    </span>
+    </>
   )
 }

@@ -83,7 +83,7 @@ e u ticy. te
 
 AdamW 虽然能拉平不同参数之间的梯度量级，但管不了你把步长上限 `lr` 本身设得离谱。步子迈太大，模型每次快落进谷底就被自己甩出去，收敛效率断崖恶化。
 
-![学习率下山找谷底类比图](/images/from-zero-to-ai-agent-02-training-failure/01-lr-valley-analogy.png)
+![学习率下山找谷底类比图](/images/from-zero-to-ai-agent-02-training-failure/01-lr-valley-analogy.webp)
 _图 1：三组学习率（3e-4 / 1e-2 / 1e-1）在 183 万参数 MiniGPT 上的下山轨迹类比；实测折线见下一节图 3 左侧。_
 
 ## 实验 B：砍掉 97% 语料 + 关掉 Dropout，看一条“过拟合剪刀差”张开
@@ -107,7 +107,7 @@ res_b = run_experiment("Exp B: Overfitting", full_data[:30000], cfg_b)
 
 需要诚实说明的是，这组实验同时动了两个变量，**主因是数据量被砍掉 97% 后与 183 万参数严重倒挂**，关掉 Dropout 只是撤掉了最后一道防死记硬背的护栏。
 
-![过拟合与 Dropout 生活类比图](/images/from-zero-to-ai-agent-02-training-failure/02-overfitting-dropout-analogy.png)
+![过拟合与 Dropout 生活类比图](/images/from-zero-to-ai-agent-02-training-failure/02-overfitting-dropout-analogy.webp)
 _图 2：过拟合是考前把 3 套模拟卷死背 437 遍，Dropout 则是训练时随机让 20% 神经元“请假”防背题。_
 
 按代码里的配置，每跑 1 步（`Step`）模型要看 `64 × 128 = 8,192` 个字符。跑满 1600 步一共看过 `1,310` 万字符，除以 3 万字语料，相当于把这本薄册子从头到尾硬背了 **约 437 遍（Epoch）**——哪怕在 Step 600，它其实都已经背了 **164 遍**。
@@ -141,7 +141,7 @@ Met'TI standerG the shapes o
 
 把实验 A 和实验 B 的 T4 真实日志画在一起，两条不同死法的曲线对比非常直观：
 
-![T4 实测双联 Loss 曲线图](/images/from-zero-to-ai-agent-02-training-failure/02-exp-a-b-curves.png)
+![T4 实测双联 Loss 曲线图](/images/from-zero-to-ai-agent-02-training-failure/02-exp-a-b-curves.webp)
 _图 3：左图为实验 A 三组学习率 Val Loss 对照；右图为实验 B 过拟合剪刀差，Step 600 之后多训的 1000 步都在倒退。_
 
 ## 这次故意训崩，给我后面微调大模型留下的 3 条底线
@@ -156,7 +156,7 @@ _图 3：左图为实验 A 三组学习率 Val Loss 对照；右图为实验 B �
 
 我把最常见的 4 种曲线画成了一张速查卡，对应正常收敛、步长过大、过拟合剪刀差和欠拟合爬行，后面跑微调时基本扫一眼就能定位方向：
 
-![4 种常见训练 Loss 曲线一眼诊断卡](/images/from-zero-to-ai-agent-02-training-failure/03-loss-diagnosis-cheatsheet.png)
+![4 种常见训练 Loss 曲线一眼诊断卡](/images/from-zero-to-ai-agent-02-training-failure/03-loss-diagnosis-cheatsheet.webp)
 _图 4：后续微调真实大模型时，盯着 Train / Val 两条线的相对走势就能快速定位问题。_
 
 ## 写在最后

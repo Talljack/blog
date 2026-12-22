@@ -55,7 +55,7 @@ newsletter: false
 
 不到三分钟后，验证集 Loss 掉到了 `1.75`，这个 183 万参数的小东西已经能按剧本格式自己换行，写出 `ROMEO:`、`AUTOLYCUS:` 这样的角色对话。
 
-![MiniGPT 在 Tesla T4 上 2000 步 Loss 收敛实测图](/images/from-zero-to-ai-agent-01-minigpt/00-training-loss-curve.png)
+![MiniGPT 在 Tesla T4 上 2000 步 Loss 收敛实测图](/images/from-zero-to-ai-agent-01-minigpt/00-training-loss-curve.webp)
 _实测 2000 步 Loss 收敛过程：Train Loss 与 Val Loss 同步下降，没有过拟合迹象，167.8 秒后模型就能写出剧本对话。_
 
 ## 400 行代码拆完，其实就这 5 行
@@ -108,7 +108,7 @@ wei = F.softmax(wei, dim=-1)
 
 `self.tril` 是一个下三角矩阵，右上角（也就是排在当前字后面的未来位置）全是 `0`。第二行代码把这些未来位置统统涂成负无穷 `-∞`，过完 `softmax` 之后权重正好归零。一句话：给模型戴上眼罩，只准往左看，不准往右偷看。
 
-![Tokenizer 密码本中英对比与 Self-Attention 因果遮罩类比图](/images/from-zero-to-ai-agent-01-minigpt/01-tokenizer-attention-analogy.png)
+![Tokenizer 密码本中英对比与 Self-Attention 因果遮罩类比图](/images/from-zero-to-ai-agent-01-minigpt/01-tokenizer-attention-analogy.webp)
 _前两步的核心直觉：主流词表让中文更费 Token；Causal Mask 遮住右上角未来位置，防止模型训练时抄答案。_
 
 ### 3. Loss：怎么判断模型是真的学会了，还是在死记硬背？
@@ -168,7 +168,7 @@ idx_next = torch.multinomial(probs, num_samples=1)
 
 看到 `tunghat` 的那一刻，我突然彻底明白了为什么写 AI Agent 调工具时，大家都在反复强调把 `temperature` 压到 `0` 到 `0.2`。
 
-![Temperature 0.3、0.8、1.5 概率分布与 MiniGPT 实测对比图](/images/from-zero-to-ai-agent-01-minigpt/02-temperature-sampling-comparison.png)
+![Temperature 0.3、0.8、1.5 概率分布与 MiniGPT 实测对比图](/images/from-zero-to-ai-agent-01-minigpt/02-temperature-sampling-comparison.webp)
 _温度越低，概率分布越陡峭、头部越垄断；温度越高，分布被拍平、冷门词和错字越容易中签。_
 
 你让模型写故事，偶尔抽中排名第 4 的词叫「有创意」；但你让 Agent 吐出一段调用本地函数的 JSON 参数，哪怕它一时兴起把某个字段名拼错一个字母，或者多抽中了一个不该出现的引号，下游代码 `json.loads()` 就会直接报错崩掉。调工具要的是确定、可复现，不是文采。
@@ -177,7 +177,7 @@ _温度越低，概率分布越陡峭、头部越垄断；温度越高，分布�
 
 我之前看很多新手（包括刚起步时的我自己），容易把「训练」和「推理」混在一起。把上面 5 行代码放进一张架构图里，界限一眼就清了：
 
-![MiniGPT 训练阶段与推理阶段全流程架构图](/images/from-zero-to-ai-agent-01-minigpt/03-train-vs-inference-arch.png)
+![MiniGPT 训练阶段与推理阶段全流程架构图](/images/from-zero-to-ai-agent-01-minigpt/03-train-vs-inference-arch.webp)
 _日常调 OpenAI / DeepSeek API 只跑下半条推理链路（权重冻住）；到后面做微调时，才会重新打开上半条训练链路。_
 
 日常调用大模型 API 时，模型那几十亿、几千亿个权重是完全冻住不动的。你传过去的 `temperature`、`max_tokens`，动的全是下半条路里的抽签规则。只有到后面我们做微调（Fine-Tuning）时，才会重新打开上半条路。

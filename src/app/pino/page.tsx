@@ -25,7 +25,6 @@ const softwareSchema = {
   applicationCategory: 'FinanceApplication',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'CNY' },
   url: 'https://www.talljack.me/pino',
-  downloadUrl: 'https://apps.apple.com/app/id6840207236',
 }
 
 export default function PinoPage() {

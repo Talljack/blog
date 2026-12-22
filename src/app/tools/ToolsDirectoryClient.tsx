@@ -31,15 +31,15 @@ interface ToolkitItem {
 const skillsAndMcpItems: ToolkitItem[] = [
   {
     id: 'skills',
-    name: 'skills（18 个开源 Agent Skills 合集）',
+    name: 'skills（19 个开源 Agent Skills 合集）',
     tagline:
       '面向 Claude Code、Codex、Cursor、Antigravity 与 OpenCode 的开源 Agent Skills 合集，支持 npx skills add Talljack/skills 一键安装。',
     description:
       '涵盖产品 README 写作与审计、多角色对抗评审、AI Agent 棘轮自迭代、零明文密钥、SaaS 安全与支付闭环、独立 iOS 全生命周期与多平台分发。',
-    tags: ['18 Skills', 'npx skills add', 'MIT'],
+    tags: ['19 Skills', 'npx skills add', 'MIT'],
     href: 'https://github.com/Talljack/skills',
     category: 'skills',
-    badge: '18 SKILLS',
+    badge: '19 SKILLS',
   },
   {
     id: 'product-readme-writer',
@@ -351,7 +351,7 @@ export default function ToolsDirectoryClient() {
       <section className='border-b border-stone-300/70 pb-10 pt-8 dark:border-white/10 md:pt-12'>
         <p className='code-font text-xs font-medium tracking-[0.16em] text-stone-500 dark:text-stone-400'>
           TOOLS &amp; APPS · {allApps.length} APPS · {allToolkitItems.length}{' '}
-          SKILLS &amp; OSS
+          REPOS &amp; TOOLS
         </p>
         <h1 className='heading-font mt-3 text-3xl font-semibold tracking-[-0.02em] text-stone-950 dark:text-stone-100 sm:text-4xl'>
           应用、Skills 与开源工具
@@ -491,6 +491,15 @@ export default function ToolsDirectoryClient() {
                         下载 macOS
                       </a>
                     )}
+
+                    {!app.appStoreUrl &&
+                      !app.webUrl &&
+                      !app.macDownloadUrl &&
+                      app.statusBadge && (
+                        <span className='code-font rounded-lg border border-stone-200/80 bg-stone-100/80 px-2.5 py-1 text-[11px] font-medium text-stone-600 dark:border-white/10 dark:bg-white/[0.06] dark:text-stone-300'>
+                          {app.statusBadge}
+                        </span>
+                      )}
                   </div>
                 </div>
               </article>

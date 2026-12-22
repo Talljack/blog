@@ -1,7 +1,23 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
+import { usePathname } from 'next/navigation'
 import { X, Download, Smartphone } from 'lucide-react'
+
+const DISMISS_COOLDOWN_MS = 14 * 24 * 60 * 60 * 1000 // 14 天冷却期
+const SHOW_DELAY_MS = 20 * 1000 // 首页停留 20 秒后再轻提示
+
+function isDismissedRecently(): boolean {
+  try {
+    const raw = localStorage.getItem('pwa-install-dismissed')
+    if (!raw) return false
+    const ts = parseInt(raw, 10)
+    if (Number.isNaN(ts)) return false
+    return Date.now() - ts < DISMISS_COOLDOWN_MS
+  } catch {
+    return false
+  }
+}
 
 interface BeforeInstallPromptEvent extends Event {
   prompt(): Promise<void>
@@ -9,6 +25,7 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 export default function PWAInstallPrompt() {
+  const pathname = usePathname()
   const [deferredPrompt, setDeferredPrompt] =
     useState<BeforeInstallPromptEvent | null>(null)
   const [showInstallBanner, setShowInstallBanner] = useState(false)
@@ -18,29 +35,11 @@ export default function PWAInstallPrompt() {
   // 使用useCallback来稳定事件处理函数
   const handleBeforeInstallPrompt = useCallback(
     (e: BeforeInstallPromptEvent) => {
-      console.info('✅ 接收到 beforeinstallprompt 事件', e)
-      // 阻止自动显示安装提示
       e.preventDefault()
-      console.info('✅ 已调用 preventDefault()，保存延迟提示事件')
       setDeferredPrompt(e)
-      setPromptUsed(false) // 重置使用状态
-
-      // 检查是否已经显示过安装提示
-      const hasShownPrompt = localStorage.getItem('pwa-install-dismissed')
-      console.info('📋 检查本地存储:', {
-        hasShownPrompt,
-        isInstalled,
-        promptUsed,
-      })
-
-      if (!hasShownPrompt && !isInstalled) {
-        console.info('🎯 显示安装横幅')
-        setShowInstallBanner(true)
-      } else {
-        console.info('❌ 不显示安装横幅 - 已显示过或已安装')
-      }
+      setPromptUsed(false)
     },
-    [isInstalled, promptUsed]
+    []
   )
 
   const handleAppInstalled = useCallback(() => {
@@ -75,24 +74,23 @@ export default function PWAInstallPrompt() {
     }
 
     checkIfInstalled()
-
-    // 开发环境调试：如果没有安装提示事件，延迟显示测试按钮
-    const isDev = process.env.NODE_ENV === 'development'
-    if (isDev) {
-      console.info('开发环境：等待 beforeinstallprompt 事件...')
-      const timer = setTimeout(() => {
-        console.info(
-          '开发环境：5秒后未收到 beforeinstallprompt 事件，显示测试安装提示'
-        )
-        const hasShownPrompt = localStorage.getItem('pwa-install-dismissed')
-        if (!hasShownPrompt) {
-          setShowInstallBanner(true)
-        }
-      }, 5000)
-
-      return () => clearTimeout(timer)
-    }
   }, [])
+
+  // 仅在首页、已捕获安装事件且未处于 14 天冷却期时，延迟 20 秒展示
+  useEffect(() => {
+    if (
+      pathname !== '/' ||
+      isInstalled ||
+      !deferredPrompt ||
+      isDismissedRecently()
+    ) {
+      return
+    }
+    const timer = window.setTimeout(() => {
+      setShowInstallBanner(true)
+    }, SHOW_DELAY_MS)
+    return () => window.clearTimeout(timer)
+  }, [pathname, isInstalled, deferredPrompt])
 
   useEffect(() => {
     window.addEventListener(
@@ -281,26 +279,15 @@ export default function PWAInstallPrompt() {
     localStorage.setItem('pwa-install-dismissed', Date.now().toString())
   }
 
-  // 如果已安装，则不显示
-  if (isInstalled) {
+  // 如果已安装、不在首页或没有可用安装事件，则不显示
+  if (
+    isInstalled ||
+    pathname !== '/' ||
+    !showInstallBanner ||
+    !deferredPrompt
+  ) {
     return null
   }
-
-  // 正常环境：需要有安装提示事件且显示横幅
-  // 开发环境：允许显示测试横幅
-  const isDev = process.env.NODE_ENV === 'development'
-  if (!showInstallBanner || (!isDev && !deferredPrompt)) {
-    return null
-  }
-
-  // 渲染时输出当前状态用于调试
-  console.info('🎨 PWAInstallPrompt 正在渲染', {
-    isInstalled,
-    showInstallBanner,
-    hasDeferredPrompt: !!deferredPrompt,
-    promptUsed,
-    isDev,
-  })
 
   return (
     <div className='fixed bottom-4 left-4 right-4 md:left-auto md:right-4 md:max-w-sm z-50'>

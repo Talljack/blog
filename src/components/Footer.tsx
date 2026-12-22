@@ -13,7 +13,6 @@ export default function Footer() {
           {/* 总访问量和当前日期 */}
           <div className='flex items-center justify-center space-x-3 text-xs text-stone-500 dark:text-stone-400'>
             <TotalViewsCounter />
-            <span>·</span>
             <span>{currentDate}</span>
           </div>
 

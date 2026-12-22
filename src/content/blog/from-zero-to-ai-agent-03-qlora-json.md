@@ -53,7 +53,7 @@ newsletter: false
 
 但如果你顺着原始输出往下看，会发现**就算写了正则剥掉反引号，底座模型依然在 3 类更深层的毛病上反复翻车**：
 
-![微调前后的 4 类真实病灶对照](/images/from-zero-to-ai-agent-03-qlora-json/03-before-after-4-bugs.png)
+![微调前后的 4 类真实病灶对照](/images/from-zero-to-ai-agent-03-qlora-json/03-before-after-4-bugs.webp)
 _图 1：同一批测试票据的原始输出对比——正则只能剥掉 ① 号围栏，②③④ 号结构变异、类型污染和幻觉脑补才是真正的麻烦。_
 
 1. **字段结构自作聪明变异**：深圳市南山区人民医院的退款单，Schema 要求 `items` 是字符串数组 `["普通门诊挂号费"]`，底座自己套成了对象数组 `[{"name": "普通门诊挂号费"}]`。放到 Swift `Codable` 或强类型解析里直接崩溃。
@@ -72,7 +72,7 @@ QLoRA 真正不可替代的价值在另外两件事上：**语义纠偏**（教�
 
 QLoRA 的解法很像修一本已经印好的厚重《百科全书》：
 
-![LoRA 微调原理：冻住原模型，只改极薄外挂补丁](/images/from-zero-to-ai-agent-03-qlora-json/01-lora-analogy.jpg)
+![LoRA 微调原理：冻住原模型，只改极薄外挂补丁](/images/from-zero-to-ai-agent-03-qlora-json/01-lora-analogy.webp)
 _图 2：LoRA 核心机制——原模型权重 W 冻住不动，只在旁边贴一块极薄的低秩矩阵补丁 B·A，前向推理时把两者结果相加。_
 
 不用把整本 15.6 亿参数的原书推倒重印，而是拆成两步：
@@ -82,7 +82,7 @@ _图 2：LoRA 核心机制——原模型权重 W 冻住不动，只在旁边贴
 
 把实测显存账本拉出来看，4 道工程杠杆叠在一起的效果很直观：
 
-![4.59 GB 显存账本：免费 T4 是怎么塞下 15 亿参数微调的](/images/from-zero-to-ai-agent-03-qlora-json/02-vram-budget-qlora.png)
+![4.59 GB 显存账本：免费 T4 是怎么塞下 15 亿参数微调的](/images/from-zero-to-ai-agent-03-qlora-json/02-vram-budget-qlora.webp)
 _图 3：实测显存与体积对比——4-bit NF4 底座仅占 1.07 GB，训练峰值 4.59 GB，最终导出的 LoRA 补丁为 70.49 MB。_
 
 除了 4-bit NF4 和 LoRA（可训练参数仅 `18,464,768 / 1,562,179,072 = 1.18%`），另外两道省显存的开关也很关键：
@@ -160,7 +160,7 @@ labels = [-100] * min(len(prompt_ids), len(full_ids)) + full_ids[len(prompt_ids)
 
 更重要的是，盯着下面这张 39 步实测 Loss 曲线看，其实已经埋着一个让人皱眉的信号：
 
-![Prompt Masking 原理与 39 步真实 Loss 曲线](/images/from-zero-to-ai-agent-03-qlora-json/04-prompt-masking-and-loss.png)
+![Prompt Masking 原理与 39 步真实 Loss 曲线](/images/from-zero-to-ai-agent-03-qlora-json/04-prompt-masking-and-loss.webp)
 _图 4：左为 Prompt Masking（-100）示意，右为 3 Epochs / 39 Steps 实测 Train 与 Val Loss 曲线。_
 
 - **Step 10**：`Train Loss = 0.0076`，`Val Loss = 0.0045`

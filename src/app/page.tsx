@@ -1,11 +1,23 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowUpRight, Download, Github, Globe } from 'lucide-react'
 import { AppIconTile } from '@/components/AppLandingTemplate'
 import HomeRecentPosts from '@/components/HomeRecentPosts'
 import Newsletter from '@/components/Newsletter'
+import StructuredData from '@/components/StructuredData'
 import { allApps } from '@/data/apps'
 import { openSourceProjects } from '@/data/projects'
 import { getAllPosts } from '@/lib/blog'
+import { siteConfig } from '@/lib/config'
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: siteConfig.url,
+    languages: {
+      'zh-CN': siteConfig.url,
+    },
+  },
+}
 
 export default async function HomePage() {
   const allPosts = await getAllPosts()
@@ -13,6 +25,8 @@ export default async function HomePage() {
 
   return (
     <div className='mx-auto max-w-5xl px-6 pb-20 sm:px-8'>
+      <StructuredData type='website' />
+      <StructuredData type='person' />
       <section className='grid gap-12 border-b border-stone-300/70 pb-16 pt-8 dark:border-white/10 md:grid-cols-[minmax(0,1.7fr)_minmax(15rem,0.8fr)] md:items-end md:pt-14'>
         <div className='fade-in'>
           <p className='code-font mb-5 text-xs font-medium tracking-[0.16em] text-stone-500 dark:text-stone-400'>
@@ -55,7 +69,7 @@ export default async function HomePage() {
           <dl className='mt-5 space-y-5'>
             <div>
               <dt className='text-3xl font-semibold tabular-nums text-stone-950 dark:text-stone-100'>
-                200+
+                350+
               </dt>
               <dd className='mt-1 text-sm text-stone-500 dark:text-stone-400'>
                 EchoType GitHub Stars
@@ -66,7 +80,7 @@ export default async function HomePage() {
                 {allApps.length} 款
               </dt>
               <dd className='mt-1 text-sm text-stone-500 dark:text-stone-400'>
-                已上线原生与 Web 应用
+                原生与 Web 独立应用
               </dd>
             </div>
             <div>
@@ -186,6 +200,14 @@ export default async function HomePage() {
                       下载 macOS
                     </a>
                   )}
+                  {!app.appStoreUrl &&
+                    !app.webUrl &&
+                    !app.macDownloadUrl &&
+                    app.statusBadge && (
+                      <span className='code-font rounded-lg border border-stone-200/80 bg-stone-100/80 px-2.5 py-1 text-[11px] font-medium text-stone-600 dark:border-white/10 dark:bg-white/[0.06] dark:text-stone-300'>
+                        {app.statusBadge}
+                      </span>
+                    )}
                 </div>
               </div>
             </article>

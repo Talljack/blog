@@ -67,11 +67,10 @@ export const allApps: AppCatalogItem[] = [
     accent: 'blue',
     icon: 'key',
     featured: true,
-    statusBadge: 'macOS + iOS',
+    statusBadge: 'macOS 已发布 · iOS 审核中',
     pricing: '免费 15 条 · Pro 终身 ¥68 / 年付 ¥28（7 天试用）',
     privacyNote:
       'AES-256-GCM 纯本地加密 + iCloud 端到端同步，零自有服务器、零遥测，支持通用 CSV 随时迁移。',
-    appStoreUrl: 'https://apps.apple.com/app/id6846464778',
     macDownloadUrl:
       'https://www.talljack.me/downloads/keybox/KeyBox-0.4.0-macOS.dmg',
     supportPath: '/keybox/support',
@@ -116,11 +115,10 @@ export const allApps: AppCatalogItem[] = [
     accent: 'emerald',
     icon: 'receipt',
     featured: true,
-    statusBadge: 'App Store',
+    statusBadge: 'App Store 审核中',
     pricing: '基础记账免费 · Pino Pro 解锁 AI 识别与无限同步',
     privacyNote:
       '本地 SwiftData 存储 + 私有 iCloud 同步，支持免费完整 JSON 备份与通用 CSV 导出。',
-    appStoreUrl: 'https://apps.apple.com/app/id6840207236',
     supportPath: '/pino/support',
     privacyPath: '/pino/privacy',
     termsPath: '/pino/terms',
@@ -166,7 +164,7 @@ export const allApps: AppCatalogItem[] = [
     statusBadge: 'App Store',
     pricing: '免费体验 · Pro 解锁完整轨迹视频、能耗归因与报税导出',
     privacyNote: '车辆行程数据本地加密归档，支持私有 iCloud 同步与离线导出。',
-    appStoreUrl: 'https://apps.apple.com/app/id6812572524',
+    appStoreUrl: 'https://apps.apple.com/cn/app/id6812572524',
     stack: ['SwiftUI', 'MapKit', 'watchOS', 'Fleet API'],
     highlights: [
       {
@@ -209,7 +207,7 @@ export const allApps: AppCatalogItem[] = [
     pricing: '免费使用 · Pro 解锁年度足迹、无限历史与高级洞察',
     privacyNote:
       '位置与健康数据严格保留在本机与你的私有 iCloud，绝不上传第三方服务器。',
-    appStoreUrl: 'https://apps.apple.com/app/id6840523622',
+    appStoreUrl: 'https://apps.apple.com/cn/app/id6840523622',
     supportPath: '/daymark/support',
     privacyPath: '/daymark/privacy',
     termsPath: '/daymark/terms',
@@ -254,7 +252,7 @@ export const allApps: AppCatalogItem[] = [
     statusBadge: 'App Store',
     pricing: '免费体验 · Pro 解锁全部语料与 AI 口语反馈',
     privacyNote: '学习记录与生词本本地存储并支持 iCloud 跨设备同步。',
-    appStoreUrl: 'https://apps.apple.com/app/id6840533594',
+    appStoreUrl: 'https://apps.apple.com/cn/app/id6840533594',
     supportPath: '/echo-learn/support',
     privacyPath: '/echo-learn/privacy',
     termsPath: '/echo-learn/terms',
@@ -297,7 +295,7 @@ export const allApps: AppCatalogItem[] = [
     statusBadge: 'App Store',
     pricing: '免费使用 · Pro 解锁无限习惯与高级统计',
     privacyNote: '纯本地与私有 iCloud 存储，无广告、无账号强制登录。',
-    appStoreUrl: 'https://apps.apple.com/app/id6785554921',
+    appStoreUrl: 'https://apps.apple.com/cn/app/id6785554921',
     supportPath: '/youji/support',
     privacyPath: '/youji/privacy',
     termsPath: '/youji/terms',
@@ -371,7 +369,7 @@ export const allApps: AppCatalogItem[] = [
     eyebrow: 'AI × LANGUAGE LEARNING',
     tagline: '把文章、视频与音频变成听、说、读、写一体的 AI 英语练习平台。',
     description:
-      '开源获得 200+ GitHub Stars 的多模态英语学习工具。导入任意英文文章、YouTube 视频或播客音频，自动生成打字听写、跟读发音评分、AI 导师纠错与 CEFR 分级间隔复习，提供 Web 版与 Tauri 轻量桌面端。',
+      '开源获得 350+ GitHub Stars 的多模态英语学习工具。导入任意英文文章、YouTube 视频或播客音频，自动生成打字听写、跟读发音评分、AI 导师纠错与 CEFR 分级间隔复习，提供 Web 版与 Tauri 轻量桌面端。',
     category: 'web',
     platforms: ['Web', 'macOS', 'Windows'],
     accent: 'lime',

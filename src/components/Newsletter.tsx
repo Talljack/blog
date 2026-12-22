@@ -62,7 +62,11 @@ export default function Newsletter({
   if (variant === 'minimal') {
     return (
       <div className={`inline-flex items-center gap-2 ${className}`}>
-        <form onSubmit={handleSubmit} className='flex items-center gap-2'>
+        <form
+          onSubmit={handleSubmit}
+          noValidate
+          className='flex items-center gap-2'
+        >
           <input
             type='email'
             value={email}
@@ -119,7 +123,7 @@ export default function Newsletter({
               {description}
             </p>
 
-            <form onSubmit={handleSubmit} className='space-y-3'>
+            <form onSubmit={handleSubmit} noValidate className='space-y-3'>
               <div className='flex flex-col gap-2 sm:flex-row'>
                 <input
                   type='email'
@@ -181,7 +185,7 @@ export default function Newsletter({
         <p className='text-gray-600 dark:text-gray-400'>{description}</p>
       </div>
 
-      <form onSubmit={handleSubmit} className='space-y-4'>
+      <form onSubmit={handleSubmit} noValidate className='space-y-4'>
         <div>
           <input
             type='email'

@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react'
 
+const MIN_VISIBLE_TOTAL_VIEWS = 100
+
 export default function TotalViewsCounter() {
   const [totalViews, setTotalViews] = useState<number | null>(null)
   const [loading, setLoading] = useState(true)
@@ -33,20 +35,19 @@ export default function TotalViewsCounter() {
     fetchTotalViews()
   }, [])
 
-  if (loading) {
-    return (
-      <span className='text-xs text-stone-500 dark:text-stone-400'>
-        总访问量: <span className='animate-pulse'>...</span>
-      </span>
-    )
+  if (loading || totalViews === null || totalViews < MIN_VISIBLE_TOTAL_VIEWS) {
+    return null
   }
 
   return (
-    <span className='text-xs text-stone-500 dark:text-stone-400'>
-      总访问量:{' '}
-      <span className='font-medium text-stone-700 dark:text-stone-300 tabular-nums'>
-        {totalViews?.toLocaleString() || 0}
+    <>
+      <span className='text-xs text-stone-500 dark:text-stone-400'>
+        总访问量:{' '}
+        <span className='font-medium text-stone-700 dark:text-stone-300 tabular-nums'>
+          {totalViews.toLocaleString()}
+        </span>
       </span>
-    </span>
+      <span>·</span>
+    </>
   )
 }

@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import { useState } from 'react'
 
-const APP_STORE_URL = 'https://apps.apple.com/app/id6812572524'
+const APP_STORE_URL = 'https://apps.apple.com/cn/app/id6812572524'
 
 const FEATURES = [
   {

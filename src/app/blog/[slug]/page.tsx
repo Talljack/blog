@@ -251,12 +251,15 @@ export default async function PostPage({ params }: PostPageProps) {
 
                 {/* 字数统计 */}
                 <div className='flex items-center gap-1'>
-                  <span>约 {Math.ceil(post.readTime * 200)} 字</span>
+                  <span>约 {post.wordCount.toLocaleString()} 字</span>
                 </div>
 
-                {/* 浏览量统计 */}
-                <span className='text-gray-300 dark:text-gray-600'>·</span>
-                <ViewCounter slug={post.slug} increment={true} />
+                {/* 浏览量统计（低于阈值时自动隐藏，仅在后台累计） */}
+                <ViewCounter
+                  slug={post.slug}
+                  increment={true}
+                  showLeadingDot={true}
+                />
               </div>
 
               {/* 标签 */}
