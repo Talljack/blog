@@ -25,7 +25,7 @@ const softwareSchema = {
   applicationCategory: 'LifestyleApplication',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'CNY' },
   url: 'https://www.talljack.me/daymark',
-  downloadUrl: 'https://apps.apple.com/app/id6840523622',
+  downloadUrl: 'https://apps.apple.com/cn/app/id6840523622',
 }
 
 export default function DayMarkPage() {

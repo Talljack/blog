@@ -12,7 +12,7 @@ function toAbsoluteHtml(html: string, siteUrl: string): string {
 export async function GET(_request: NextRequest) {
   try {
     const postsMeta = await getAllPosts()
-    const siteUrl = (process.env.SITE_URL || siteConfig.url).replace(/\/$/, '')
+    const siteUrl = siteConfig.url.replace(/\/$/, '')
 
     const fullPosts = await Promise.all(
       postsMeta.slice(0, 30).map(async meta => {

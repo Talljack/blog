@@ -208,14 +208,12 @@ export default function KeyBoxLandingClient() {
               ? '下载 macOS 安装包 (Apple 公证 DMG) ↓'
               : 'Download for macOS (Notarized DMG) ↓'}
           </a>
-          <a
-            href='https://apps.apple.com/app/id6846464778'
-            target='_blank'
-            rel='noreferrer'
-            className='px-6 py-2.5 rounded-full text-sm font-semibold bg-white/10 hover:bg-white/15 border border-white/15 text-slate-100 transition'
+          <span
+            aria-disabled='true'
+            className='px-6 py-2.5 rounded-full text-sm font-semibold bg-white/5 border border-white/15 text-slate-300 cursor-default'
           >
-            {isZh ? 'App Store 下载 (iOS) →' : 'iOS App Store →'}
-          </a>
+            {isZh ? 'iOS 版 App Store 审核中' : 'iOS App Store · In Review'}
+          </span>
           <Link
             href='/keybox/support'
             className='px-5 py-2.5 rounded-full text-sm font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition'

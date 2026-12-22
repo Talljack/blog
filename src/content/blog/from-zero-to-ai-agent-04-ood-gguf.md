@@ -44,7 +44,7 @@ newsletter: false
 
 但一查语义字段，成绩立刻腰斩：**关键字段（金额、分类、支付方式、退款标记）通过率掉到 `6/10（60%）`，8 字段严格全对率更是只有 `3/10（30%）`**。
 
-![10 条野生 OOD 压力测试：4 个典型翻车现场](/images/from-zero-to-ai-agent-04-ood-gguf/01-ood-stress-test.png)
+![10 条野生 OOD 压力测试：4 个典型翻车现场](/images/from-zero-to-ai-agent-04-ood-gguf/01-ood-stress-test.webp)
 _图 1：同分布测试 100% 的模型，在 10 条野生 OOD 上暴露出 4 类典型语义死穴。_
 
 把这 4 条翻车日志摊开看，每一条都很写实：
@@ -82,7 +82,7 @@ _图 1：同分布测试 100% 的模型，在 10 条野生 OOD 上暴露出 4 �
 
 拿**完全相同的 10 条野生 OOD** 加上 **3 条全新的手机真实账单**（微信零钱通霸王茶姬、支付宝余额宝盒马、工行带 `余额 12,380.50` 干扰的深圳通乘车码短信）重测，结果非常有意思：
 
-![Round 1 vs Round 2：4 个老坑全修好，但出现了 2 处跷跷板回归](/images/from-zero-to-ai-agent-04-ood-gguf/02-seesaw-regression.png)
+![Round 1 vs Round 2：4 个老坑全修好，但出现了 2 处跷跷板回归](/images/from-zero-to-ai-agent-04-ood-gguf/02-seesaw-regression.webp)
 _图 2：Round 2 把 OOD 关键字段通过率从 60% 拉到 80%、8 字段严格全对率从 30% 翻倍到 60%，但 #09 和 #10 出现了典型回退。_
 
 先看进步的部分：
@@ -155,7 +155,7 @@ _图 2：Round 2 把 OOD 关键字段通过率从 60% 拉到 80%、8 字段严�
 
 整条链路拆成 4 步，塞进同一个 Colab 脚本自动跑完：
 
-![从 70 MB LoRA 补丁到本地 Ollama：4 步导出链路](/images/from-zero-to-ai-agent-04-ood-gguf/03-qlora-to-ollama-pipeline.png)
+![从 70 MB LoRA 补丁到本地 Ollama：4 步导出链路](/images/from-zero-to-ai-agent-04-ood-gguf/03-qlora-to-ollama-pipeline.webp)
 _图 3：在 Colab T4 上依次完成训练（416.6s）、合并回 FP16 底座（42.3s）与 Q8_0 GGUF 转换（1570.3 MB）。_
 
 ### 第 1 步：训练并保存 LoRA 补丁（416.6 秒）

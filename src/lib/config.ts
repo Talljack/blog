@@ -2,7 +2,7 @@ export const siteConfig = {
   name: 'Talljack — Independent Builder',
   description:
     'Talljack 的产品、开源项目与构建笔记：AI、开发者工具和原生应用。',
-  url: 'https://talljack.me',
+  url: 'https://www.talljack.me',
   ogImage: '/og-image.png',
   author: {
     name: 'Talljack',

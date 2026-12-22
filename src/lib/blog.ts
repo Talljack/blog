@@ -22,6 +22,7 @@ export interface BlogPost {
   content: string
   rawContent?: string
   readTime: number
+  wordCount: number
   tags: string[]
   category?: string
   series?: string
@@ -39,6 +40,7 @@ export interface BlogPostMeta {
   date: string
   description: string
   readTime: number
+  wordCount: number
   tags: string[]
   category?: string
   series?: string
@@ -67,16 +69,137 @@ function ensurePostsDirectory() {
   }
 }
 
-function calculateReadTime(content: string): number {
-  const plainText = content.replace(/```[\s\S]*?```/g, ' ')
+function calculateReadingStats(content: string): {
+  wordCount: number
+  readTime: number
+} {
+  const codeBlocks = content.match(/```[\s\S]*?```/g) || []
+  const codeLines = codeBlocks.reduce((sum, block) => {
+    const lines = block.split('\n').slice(1, -1)
+    return sum + lines.filter(line => line.trim().length > 0).length
+  }, 0)
+
+  const plainText = content
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/`[^`]*`/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/[#>*_~|]/g, ' ')
+
   const chineseChars = (plainText.match(/[\u4e00-\u9fff]/g) || []).length
-  const englishWords = plainText
-    .replace(/[\u4e00-\u9fff]/g, ' ')
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean).length
-  const minutes = chineseChars / 350 + englishWords / 200
-  return Math.max(1, Math.ceil(minutes))
+  const englishWords = (
+    plainText.replace(/[\u4e00-\u9fff]/g, ' ').match(/[a-zA-Z0-9]+/g) || []
+  ).length
+
+  const wordCount = chineseChars + englishWords
+  const minutes = chineseChars / 400 + englishWords / 220 + codeLines / 45
+  return {
+    wordCount,
+    readTime: Math.max(1, Math.ceil(minutes)),
+  }
+}
+
+function enhanceContentImages(htmlContent: string): string {
+  const dom = new JSDOM(htmlContent)
+  const document = dom.window.document
+  const images = document.querySelectorAll('img')
+
+  images.forEach(img => {
+    if (!img.getAttribute('loading')) {
+      img.setAttribute('loading', 'lazy')
+    }
+    img.setAttribute('decoding', 'async')
+
+    const src = img.getAttribute('src') || ''
+    if (
+      src.startsWith('/') &&
+      !img.getAttribute('width') &&
+      !img.getAttribute('height')
+    ) {
+      const dims = getLocalImageDimensions(src)
+      if (dims) {
+        img.setAttribute('width', String(dims.width))
+        img.setAttribute('height', String(dims.height))
+      }
+    }
+  })
+
+  return document.body.innerHTML
+}
+
+function getLocalImageDimensions(
+  publicSrc: string
+): { width: number; height: number } | null {
+  try {
+    const filePath = path.join(
+      process.cwd(),
+      'public',
+      publicSrc.replace(/^\//, '')
+    )
+    if (!fs.existsSync(filePath)) return null
+    const buf = fs.readFileSync(filePath)
+
+    // PNG header
+    if (
+      buf.length >= 24 &&
+      buf[0] === 0x89 &&
+      buf[1] === 0x50 &&
+      buf[2] === 0x4e &&
+      buf[3] === 0x47
+    ) {
+      return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) }
+    }
+
+    // WebP header (VP8X / VP8 / VP8L)
+    if (
+      buf.length >= 30 &&
+      buf.toString('ascii', 0, 4) === 'RIFF' &&
+      buf.toString('ascii', 8, 12) === 'WEBP'
+    ) {
+      const chunk = buf.toString('ascii', 12, 16)
+      if (chunk === 'VP8X' && buf.length >= 30) {
+        const width = 1 + (buf[24] | (buf[25] << 8) | (buf[26] << 16))
+        const height = 1 + (buf[27] | (buf[28] << 8) | (buf[29] << 16))
+        return { width, height }
+      }
+      if (chunk === 'VP8 ' && buf.length >= 30) {
+        const width = buf.readUInt16LE(26) & 0x3fff
+        const height = buf.readUInt16LE(28) & 0x3fff
+        return { width, height }
+      }
+      if (chunk === 'VP8L' && buf.length >= 25) {
+        const b0 = buf[21]
+        const b1 = buf[22]
+        const b2 = buf[23]
+        const b3 = buf[24]
+        const width = 1 + (((b1 & 0x3f) << 8) | b0)
+        const height =
+          1 + (((b3 & 0x0f) << 10) | (b2 << 2) | ((b1 & 0xc0) >> 6))
+        return { width, height }
+      }
+    }
+
+    // JPEG SOF0/SOF2
+    if (buf.length >= 4 && buf[0] === 0xff && buf[1] === 0xd8) {
+      let offset = 2
+      while (offset + 9 < buf.length) {
+        if (buf[offset] !== 0xff) break
+        const marker = buf[offset + 1]
+        const size = buf.readUInt16BE(offset + 2)
+        if (marker === 0xc0 || marker === 0xc2) {
+          return {
+            height: buf.readUInt16BE(offset + 5),
+            width: buf.readUInt16BE(offset + 7),
+          }
+        }
+        offset += 2 + size
+      }
+    }
+  } catch {
+    return null
+  }
+  return null
 }
 
 function extractTableOfContents(
@@ -143,13 +266,15 @@ export async function getAllPosts(): Promise<BlogPostMeta[]> {
         const fullPath = path.join(postsDirectory, fileName)
         const fileContents = fs.readFileSync(fullPath, 'utf8')
         const { data, content } = matter(fileContents)
+        const { wordCount, readTime } = calculateReadingStats(content)
 
         return {
           slug,
           title: data.title || slug,
           date: data.date || new Date().toISOString(),
           description: data.description || '',
-          readTime: calculateReadTime(content),
+          readTime,
+          wordCount,
           tags: data.tags || [],
           category: data.category,
           series: data.series,
@@ -206,8 +331,9 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
       .use(rehypeStringify)
       .process(content)
 
-    const contentHtml = processedContent.toString()
+    const contentHtml = enhanceContentImages(processedContent.toString())
     const tableOfContents = extractTableOfContents(contentHtml)
+    const { wordCount, readTime } = calculateReadingStats(content)
 
     return {
       slug,
@@ -216,7 +342,8 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
       description: data.description || '',
       content: contentHtml,
       rawContent: content,
-      readTime: calculateReadTime(content),
+      readTime,
+      wordCount,
       tags: data.tags || [],
       category: data.category,
       series: data.series,
@@ -246,13 +373,37 @@ export async function getRelatedPosts(
   const current = allPosts.find(p => p.slug === currentSlug)
   if (!current) return []
 
-  const currentTags = new Set(current.tags || [])
+  const results: BlogPostMeta[] = []
+  const picked = new Set<string>([currentSlug])
 
-  return allPosts
-    .filter(p => p.slug !== currentSlug)
+  // 若属于系列专栏，优先按确定性章节顺序推荐：先下一篇(们)，再就近前序篇
+  if (current.series) {
+    const seriesPeers = allPosts
+      .filter(p => p.series === current.series && p.slug !== currentSlug)
+      .sort((a, b) => (a.seriesOrder ?? 0) - (b.seriesOrder ?? 0))
+
+    const currentOrder = current.seriesOrder ?? 0
+    const nextInSeries = seriesPeers.filter(
+      p => (p.seriesOrder ?? 0) > currentOrder
+    )
+    const prevInSeries = seriesPeers
+      .filter(p => (p.seriesOrder ?? 0) < currentOrder)
+      .reverse()
+
+    for (const post of [...nextInSeries, ...prevInSeries]) {
+      if (results.length >= limit) break
+      results.push(post)
+      picked.add(post.slug)
+    }
+  }
+
+  if (results.length >= limit) return results
+
+  const currentTags = new Set(current.tags || [])
+  const remaining = allPosts
+    .filter(p => !picked.has(p.slug))
     .map(post => {
       let score = 0
-      if (current.series && post.series === current.series) score += 4
       if (current.category && post.category === current.category) score += 3
       for (const tag of post.tags || []) {
         if (currentTags.has(tag)) score += 2
@@ -264,8 +415,10 @@ export async function getRelatedPosts(
       if (b.score !== a.score) return b.score - a.score
       return new Date(b.post.date).getTime() - new Date(a.post.date).getTime()
     })
-    .slice(0, limit)
+    .slice(0, limit - results.length)
     .map(item => item.post)
+
+  return [...results, ...remaining]
 }
 
 export async function getPostsByTag(tag: string): Promise<BlogPostMeta[]> {

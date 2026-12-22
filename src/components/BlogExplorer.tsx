@@ -181,51 +181,57 @@ export default function BlogExplorer({
         </div>
       )}
 
-      {/* 热门阅读 Top 5（未筛选时展示） */}
-      {!activeCategory && !activeSeries && topPopularPosts.length > 0 && (
-        <div className='mb-8 rounded-2xl border border-stone-200/80 bg-stone-50/70 p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.025]'>
-          <div className='mb-3 flex items-center justify-between gap-2'>
-            <div className='flex items-center gap-1.5 text-xs font-semibold text-stone-700 dark:text-stone-200'>
-              <Flame className='h-3.5 w-3.5 text-lime-600 dark:text-lime-400' />
-              <span>热门阅读 Top {topPopularPosts.length}</span>
+      {/* 热门阅读 Top 5（仅当头部文章累计阅读达到阈值后展示，避免冷启动小数字） */}
+      {!activeCategory &&
+        !activeSeries &&
+        topPopularPosts.length > 0 &&
+        viewsMap !== null &&
+        (viewsMap[topPopularPosts[0].slug] ?? 0) >= 100 && (
+          <div className='mb-8 rounded-2xl border border-stone-200/80 bg-stone-50/70 p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.025]'>
+            <div className='mb-3 flex items-center justify-between gap-2'>
+              <div className='flex items-center gap-1.5 text-xs font-semibold text-stone-700 dark:text-stone-200'>
+                <Flame className='h-3.5 w-3.5 text-lime-600 dark:text-lime-400' />
+                <span>热门阅读 Top {topPopularPosts.length}</span>
+              </div>
+              <span className='code-font text-[10px] tracking-[0.12em] text-stone-400 dark:text-stone-500'>
+                MOST READ
+              </span>
             </div>
-            <span className='code-font text-[10px] tracking-[0.12em] text-stone-400 dark:text-stone-500'>
-              MOST READ
-            </span>
+            <ol className='divide-y divide-stone-200/70 dark:divide-white/10'>
+              {topPopularPosts.map((post, idx) => {
+                const views = viewsMap ? (viewsMap[post.slug] ?? 0) : null
+                return (
+                  <li key={post.slug}>
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      className='group flex items-center justify-between gap-3 py-2.5 transition-colors'
+                    >
+                      <div className='flex min-w-0 items-baseline gap-3'>
+                        <span
+                          className={`code-font w-5 shrink-0 text-xs font-semibold tabular-nums ${
+                            idx < 3
+                              ? 'text-lime-700 dark:text-lime-400'
+                              : 'text-stone-400 dark:text-stone-500'
+                          }`}
+                        >
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                        <span className='truncate text-sm font-medium text-stone-800 transition-colors group-hover:text-lime-700 dark:text-stone-200 dark:group-hover:text-lime-300'>
+                          {post.title}
+                        </span>
+                      </div>
+                      <span className='code-font shrink-0 text-[11px] tabular-nums text-stone-400 dark:text-stone-500'>
+                        {views !== null
+                          ? `${views.toLocaleString()} 阅读`
+                          : '—'}
+                      </span>
+                    </Link>
+                  </li>
+                )
+              })}
+            </ol>
           </div>
-          <ol className='divide-y divide-stone-200/70 dark:divide-white/10'>
-            {topPopularPosts.map((post, idx) => {
-              const views = viewsMap ? (viewsMap[post.slug] ?? 0) : null
-              return (
-                <li key={post.slug}>
-                  <Link
-                    href={`/blog/${post.slug}`}
-                    className='group flex items-center justify-between gap-3 py-2.5 transition-colors'
-                  >
-                    <div className='flex min-w-0 items-baseline gap-3'>
-                      <span
-                        className={`code-font w-5 shrink-0 text-xs font-semibold tabular-nums ${
-                          idx < 3
-                            ? 'text-lime-700 dark:text-lime-400'
-                            : 'text-stone-400 dark:text-stone-500'
-                        }`}
-                      >
-                        {String(idx + 1).padStart(2, '0')}
-                      </span>
-                      <span className='truncate text-sm font-medium text-stone-800 transition-colors group-hover:text-lime-700 dark:text-stone-200 dark:group-hover:text-lime-300'>
-                        {post.title}
-                      </span>
-                    </div>
-                    <span className='code-font shrink-0 text-[11px] tabular-nums text-stone-400 dark:text-stone-500'>
-                      {views !== null ? `${views.toLocaleString()} 阅读` : '—'}
-                    </span>
-                  </Link>
-                </li>
-              )
-            })}
-          </ol>
-        </div>
-      )}
+        )}
 
       {/* 当前筛选提示 + 排序切换 */}
       <div className='mb-4 flex flex-wrap items-center justify-between gap-3'>

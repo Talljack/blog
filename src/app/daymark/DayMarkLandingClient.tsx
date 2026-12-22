@@ -17,7 +17,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 
-const APP_STORE_URL = 'https://apps.apple.com/app/id6840523622'
+const APP_STORE_URL = 'https://apps.apple.com/cn/app/id6840523622'
 
 const FEATURES = [
   {

@@ -227,9 +227,7 @@ export function generateMetadata(options: MetadataOptions): Metadata {
         '@id': canonicalUrl,
       },
       keywords: article.tags?.join(', ') || '',
-      wordCount: article.readTime
-        ? Math.ceil(article.readTime * 200)
-        : undefined,
+      wordCount: article.wordCount,
       timeRequired: article.readTime ? `PT${article.readTime}M` : undefined,
       articleSection: 'Technology',
       inLanguage: 'zh-CN',

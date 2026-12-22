@@ -3,7 +3,7 @@ import Link from 'next/link'
 export const metadata = {
   title: '隐私说明 · 团柚泊豆 YouTube 视频制作',
   description: 'YouTube 本地制作工具的数据使用、凭据存储和授权撤销说明。',
-  alternates: { canonical: 'https://talljack.me/youtube-tools/privacy' },
+  alternates: { canonical: 'https://www.talljack.me/youtube-tools/privacy' },
 }
 
 export default function PrivacyPage() {

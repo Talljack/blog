@@ -15,9 +15,12 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 // 使用增强的元数据生成系统
+const { alternates: _defaultAlternates, ...baseDefaultMetadata } =
+  getDefaultMetadata()
+
 export const metadata: Metadata = {
-  ...getDefaultMetadata(),
-  metadataBase: new URL(process.env.SITE_URL || siteConfig.url),
+  ...baseDefaultMetadata,
+  metadataBase: new URL(siteConfig.url),
 
   // 模板设置 - 允许子页面自定义标题
   title: {
@@ -38,17 +41,13 @@ export const metadata: Metadata = {
     },
   },
 
-  // RSS和替代格式
+  // 仅保留全局 RSS 声明，canonical 由各页面自行声明，避免子页误指首页
   alternates: {
-    canonical: process.env.SITE_URL || siteConfig.url,
     ...(siteConfig.features.enableRss && {
       types: {
-        'application/rss+xml': `${process.env.SITE_URL || siteConfig.url}/feed.xml`,
+        'application/rss+xml': `${siteConfig.url}/feed.xml`,
       },
     }),
-    languages: {
-      'zh-CN': process.env.SITE_URL || siteConfig.url,
-    },
   },
 
   // 验证标签
@@ -100,25 +99,6 @@ export default function RootLayout({
   return (
     <html lang='zh-CN' suppressHydrationWarning>
       <head>
-        {/* 预连接重要资源 */}
-        <link rel='preconnect' href='https://fonts.googleapis.com' />
-        <link
-          rel='preconnect'
-          href='https://fonts.gstatic.com'
-          crossOrigin='anonymous'
-        />
-        <link rel='preconnect' href='https://www.googletagmanager.com' />
-
-        {/* DNS预取 */}
-        <link rel='dns-prefetch' href='https://cdn.jsdelivr.net' />
-
-        {/* 关键CSS预加载 */}
-        <link
-          rel='preload'
-          href='https://cdn.jsdelivr.net/npm/lxgw-wenkai-lite-webfont@1.1.0/style.css'
-          as='style'
-        />
-
         {/* 性能优化和主题设置 */}
         <meta
           name='theme-color'

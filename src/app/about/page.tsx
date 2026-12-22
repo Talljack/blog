@@ -7,6 +7,9 @@ export const metadata = {
   title: '关于 Talljack',
   description:
     'Talljack 是一名独立开发者，持续构建 AI 产品、开发者工具与原生应用。',
+  alternates: {
+    canonical: 'https://www.talljack.me/about',
+  },
 }
 
 const principles = [

@@ -28,7 +28,7 @@ const softwareSchema = {
   operatingSystem: 'iOS, watchOS',
   applicationCategory: 'NavigationApplication',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  downloadUrl: 'https://apps.apple.com/app/id6812572524',
+  downloadUrl: 'https://apps.apple.com/cn/app/id6812572524',
 }
 
 export default function RovePage() {

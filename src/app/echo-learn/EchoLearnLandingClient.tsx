@@ -17,7 +17,7 @@ import {
   TrendingUp,
 } from 'lucide-react'
 
-const APP_STORE_URL = 'https://apps.apple.com/app/id6840533594'
+const APP_STORE_URL = 'https://apps.apple.com/cn/app/id6840533594'
 
 const FEATURES = [
   {

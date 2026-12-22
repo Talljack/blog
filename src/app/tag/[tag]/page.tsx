@@ -27,6 +27,9 @@ export async function generateMetadata({
   return {
     title: `标签: ${decodedTag}`,
     description: `查看所有标记为 "${decodedTag}" 的文章`,
+    alternates: {
+      canonical: `https://www.talljack.me/tag/${encodeURIComponent(decodedTag)}`,
+    },
     openGraph: {
       title: `标签: ${decodedTag}`,
       description: `查看所有标记为 "${decodedTag}" 的文章`,

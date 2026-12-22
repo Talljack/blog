@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getRedisClient } from '@/lib/redis'
+import { rateLimit } from '@/lib/security'
 
 const SLUG_REGEX = /^[a-zA-Z0-9_-]{1,120}$/
+const likesRateLimit = rateLimit({ maxRequests: 20, windowMs: 60 * 1000 })
 
 export async function GET(request: NextRequest) {
   const slug = request.nextUrl.searchParams.get('slug')
@@ -46,6 +48,14 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  const limitResult = likesRateLimit(request)
+  if (!limitResult.allowed) {
+    return NextResponse.json(
+      { success: false, error: '请求过于频繁，请稍后再试' },
+      { status: 429 }
+    )
+  }
+
   try {
     const body = await request.json()
     const slug = typeof body?.slug === 'string' ? body.slug : ''

@@ -36,7 +36,7 @@ newsletter: false
 - **你的本地 Python 代码是手脚（后厨）**：拿到这份 JSON 后，由本地代码去 `TOOL_REGISTRY` 里找到对应的真实函数，执行磁盘读写或数据库查询，再把执行结果（Observation）包装成一条 `role: "tool"` 的消息塞回对话历史。
 - **循环（驱动器）**：带着最新执行结果再问一次大模型——「菜上齐了，你还要继续点下一道，还是直接给用户最终回复？」
 
-![剥掉所有框架，AI Agent 的心脏就是一个带熔断的循环](/images/from-zero-to-ai-agent-06-agent-loop/01-agent-while-loop.png)
+![剥掉所有框架，AI Agent 的心脏就是一个带熔断的循环](/images/from-zero-to-ai-agent-06-agent-loop/01-agent-while-loop.webp)
 _图 1：266 行纯标准库 ReAct Agent 核心循环——模型只输出 JSON 点菜单，本地代码真正执行并把结果喂回下一轮。_
 
 先看怎么把「菜单」和本地函数绑定起来（以记账工具 `add_expense` 为例，发送给 DeepSeek / OpenAI 兼容接口的请求体就长这样）：
@@ -142,7 +142,7 @@ def run_agent(api_key: str, user_goal: str, max_steps: int = 6) -> str:
 
 没有任何硬编码的 `if/else` 流程编排，模型自己在循环里发起了 **3 次工具调用（2 轮工具执行 + 1 轮最终汇总）**：先落盘两笔账，拿到 `saved` 确认后再主动调 `get_monthly_summary("2026-12")`，最后输出汇总回答：
 
-![Demo 1 多步工具链执行轨迹与真实落盘的 ledger.json](/images/from-zero-to-ai-agent-06-agent-loop/02-demo1-multistep-trace.png)
+![Demo 1 多步工具链执行轨迹与真实落盘的 ledger.json](/images/from-zero-to-ai-agent-06-agent-loop/02-demo1-multistep-trace.webp)
 _图 2：模型自动拆出 2 次记账写入 + 1 次月度汇总；右侧是本地真实落盘的 ledger.json 文件内容。_
 
 看图 2 右侧落盘的 `ledger.json`，口语规则全部生效：`零钱通` 自动归一成了 `"微信支付"`，`工行短信` 归一成了 `"银行卡"`，分类分别落进 `"餐饮"` 和 `"交通"`，月度汇总精准算出合计 `24.00 元`。
@@ -161,7 +161,7 @@ _图 2：模型自动拆出 2 次记账写入 + 1 次月度汇总；右侧是本
 
 跑通上面两个 Demo，整个 `mini_agent.py` 写下来不到一小时。但直接拿这套代码去上线真实产品，很快会在 4 个地方摔跟头：
 
-![玩具 Agent 到生产可用，绕不开这 4 道工程防线](/images/from-zero-to-ai-agent-06-agent-loop/03-prototype-to-prod-4-guards.png)
+![玩具 Agent 到生产可用，绕不开这 4 道工程防线](/images/from-zero-to-ai-agent-06-agent-loop/03-prototype-to-prod-4-guards.webp)
 _图 3：从本地 266 行原型升级到线上生产 Agent 必须补齐的 4 道工程护栏。_
 
 ### 1. 步数与费用熔断（Circuit Breaker）

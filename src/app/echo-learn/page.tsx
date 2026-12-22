@@ -26,7 +26,7 @@ const softwareSchema = {
   applicationCategory: 'EducationApplication',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'CNY' },
   url: 'https://www.talljack.me/echo-learn',
-  downloadUrl: 'https://apps.apple.com/app/id6840533594',
+  downloadUrl: 'https://apps.apple.com/cn/app/id6840533594',
 }
 
 export default function EchoLearnPage() {

@@ -70,12 +70,12 @@ export default function BlogCard({
             <span>·</span>
           </>
         )}
-        <span>{Math.ceil((post.readTime || 5) * 200)} 字</span>
-        <span>·</span>
+        <span>约 {post.wordCount.toLocaleString()} 字</span>
         <ViewCounter
           slug={post.slug}
           increment={false}
           initialViews={initialViews}
+          showLeadingDot={true}
         />
       </div>
 

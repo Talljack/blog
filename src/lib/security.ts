@@ -104,6 +104,8 @@ export function setCorsHeaders(
 ): Response {
   const allowedOrigins = [
     process.env.NEXT_PUBLIC_SITE_URL,
+    'https://www.talljack.me',
+    'https://talljack.me',
     'http://localhost:3000',
     'http://localhost:3001',
   ].filter(Boolean)

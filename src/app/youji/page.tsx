@@ -17,7 +17,7 @@ const softwareSchema = {
   applicationCategory: 'ProductivityApplication',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'CNY' },
   url: 'https://www.talljack.me/youji',
-  downloadUrl: 'https://apps.apple.com/app/id6785554921',
+  downloadUrl: 'https://apps.apple.com/cn/app/id6785554921',
 }
 
 export default function YoujiPage() {

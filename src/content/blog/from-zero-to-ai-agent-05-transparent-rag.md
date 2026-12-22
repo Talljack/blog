@@ -27,7 +27,7 @@ newsletter: false
 
 把那些吓人的名词翻译成大白话，RAG 干的活跟「开卷考试」一模一样：
 
-![剥掉 LangChain，RAG 的骨架其实就这 3 步](/images/from-zero-to-ai-agent-05-transparent-rag/01-rag-3-step-architecture.png)
+![剥掉 LangChain，RAG 的骨架其实就这 3 步](/images/from-zero-to-ai-agent-05-transparent-rag/01-rag-3-step-architecture.webp)
 _图 1：227 行纯 Python 标准库透明 RAG 架构——切卡片、双路混合检索、带出处开卷作答。_
 
 1. **提前切卡片（Chunking）**：把长文档切成一张张几百字的小卡片，编上号 `[C01]`、`[C02]`……
@@ -105,7 +105,7 @@ def chunk_markdown(text: str, chunk_size: int = 420, overlap_lines: int = 2) -> 
 [C36] score=0.896 (vec=0.164, bm25=88.05) | 【章节：七、Week 2：消费票据解析 QLoRA 微调实战】... has_70.49=True
 ```
 
-![为什么固定 320 字硬切漏掉了 70.49 MB？](/images/from-zero-to-ai-agent-05-transparent-rag/02-chunking-rescue-7049mb.png)
+![为什么固定 320 字硬切漏掉了 70.49 MB？](/images/from-zero-to-ai-agent-05-transparent-rag/02-chunking-rescue-7049mb.webp)
 _图 2：左图固定 320 字硬切把 LoRA 和 70.49 MB 劈成两半，且后半截丢失章节标题跌出 Top-3；右图改用整行切块 + 章节头注入后，[C35]/[C36] 稳居 Top-2。_
 
 注意这两套方案切出来的总卡片数**完全相同（都是 45 张）**——真正救回 `70.49 MB` 的不只是把单卡上限从 320 放宽到 420，更是**按完整行打包 + 每张卡片强行带回父级章节头**。亲手踩过这一脚，你会立刻明白为什么做 RAG 排错时，大家第一件事永远先查切块（Chunking）和召回日志，而不是急着换更贵的大模型。
@@ -116,7 +116,7 @@ _图 2：左图固定 320 字硬切把 LoRA 和 70.49 MB 劈成两半，且后�
 
 我一共在 `mini_rag.py` 里内置了 3 道测试题，分别检验**精准数字召回（Q1）**、**拐点细节召回（Q2）**和**防幻觉拒答（Q3）**：
 
-![3 道实测题与隐藏的归一化陷阱](/images/from-zero-to-ai-agent-05-transparent-rag/03-hybrid-retrieval-and-refusal.png)
+![3 道实测题与隐藏的归一化陷阱](/images/from-zero-to-ai-agent-05-transparent-rag/03-hybrid-retrieval-and-refusal.webp)
 _图 3：Q1、Q2 均精准命中；Q3 是虚构的「Week 4 H100 实验」，虽然靠 Prompt 成功拒答，但日志暴露了「除以最大值归一化」的隐藏坑。_
 
 - **Q1（Week 2 显存与补丁体积）**：`[C35]`（`vec=0.196, bm25=92.23`）和 `[C36]` 稳居前二，完整覆盖 `1.07 GB`、`4.59 GB`、`70.49 MB`。

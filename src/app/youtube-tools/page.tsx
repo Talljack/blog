@@ -3,7 +3,7 @@ import Link from 'next/link'
 export const metadata = {
   title: '团柚泊豆 YouTube 视频制作',
   description: 'Talljack 用于上传和管理自己 YouTube 视频的本地制作工具。',
-  alternates: { canonical: 'https://talljack.me/youtube-tools' },
+  alternates: { canonical: 'https://www.talljack.me/youtube-tools' },
 }
 
 export default function YouTubeToolsPage() {

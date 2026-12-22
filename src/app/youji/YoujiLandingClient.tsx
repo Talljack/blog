@@ -16,7 +16,7 @@ import {
   Target,
 } from 'lucide-react'
 
-const APP_STORE_URL = 'https://apps.apple.com/app/id6785554921'
+const APP_STORE_URL = 'https://apps.apple.com/cn/app/id6785554921'
 
 const SAMPLE_HABITS = [
   {

@@ -3,6 +3,12 @@ import { z } from 'zod'
 import { Resend } from 'resend'
 import { siteConfig } from '@/lib/config'
 import { getRedisClient } from '@/lib/redis'
+import { rateLimit } from '@/lib/security'
+
+const subscribeRateLimit = rateLimit({
+  maxRequests: 5,
+  windowMs: 15 * 60 * 1000,
+})
 
 // 订阅请求验证
 const subscribeSchema = z.object({
@@ -16,6 +22,14 @@ const resend = new Resend(process.env.RESEND_API_KEY || '')
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 export async function POST(request: NextRequest) {
+  const limitResult = subscribeRateLimit(request)
+  if (!limitResult.allowed) {
+    return NextResponse.json(
+      { success: false, message: '操作过于频繁，请稍后再试' },
+      { status: 429 }
+    )
+  }
+
   try {
     const body = await request.json()
 

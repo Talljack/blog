@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     'Talljack 最近正在做什么：原生 iOS / macOS App 开发、《从零到 AI Agent》系列连载与 AI 工程工作流实践。',
   alternates: {
-    canonical: 'https://talljack.me/now',
+    canonical: 'https://www.talljack.me/now',
   },
 }
 
