@@ -1,39 +1,66 @@
 'use client'
 
+import { useEffect } from 'react'
 import { siteConfig } from '@/lib/config'
-import Script from 'next/script'
 
 export default function GoogleAnalytics() {
   const GA_MEASUREMENT_ID = siteConfig.analytics?.googleAnalyticsId
 
-  // 如果没有配置 GA ID，则不渲染
-  if (!GA_MEASUREMENT_ID) {
-    return null
-  }
+  useEffect(() => {
+    if (!GA_MEASUREMENT_ID) return
 
-  return (
-    <>
-      <Script
-        strategy='lazyOnload'
-        src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-      />
-      <Script
-        id='google-analytics'
-        strategy='lazyOnload'
-        dangerouslySetInnerHTML={{
-          __html: `
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${GA_MEASUREMENT_ID}', {
-              page_title: document.title,
-              page_location: window.location.href,
-            });
-          `,
-        }}
-      />
-    </>
-  )
+    let loaded = false
+    const loadGtag = () => {
+      if (loaded) return
+      loaded = true
+
+      const inject = () => {
+        if (document.getElementById('ga-gtag-script')) return
+        window.dataLayer = window.dataLayer || []
+        window.gtag = function gtag(...args: unknown[]) {
+          window.dataLayer?.push(args)
+        }
+        window.gtag('js', new Date())
+        window.gtag('config', GA_MEASUREMENT_ID, {
+          page_title: document.title,
+          page_location: window.location.href,
+        })
+
+        const script = document.createElement('script')
+        script.id = 'ga-gtag-script'
+        script.async = true
+        script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`
+        document.head.appendChild(script)
+      }
+
+      const w = window as Window & {
+        requestIdleCallback?: (
+          cb: () => void,
+          opts?: { timeout: number }
+        ) => number
+      }
+      if (typeof w.requestIdleCallback === 'function') {
+        w.requestIdleCallback(inject, { timeout: 3000 })
+      } else {
+        globalThis.setTimeout(inject, 1000)
+      }
+    }
+
+    const events: (keyof WindowEventMap)[] = [
+      'pointerdown',
+      'keydown',
+      'scroll',
+    ]
+    events.forEach(evt =>
+      window.addEventListener(evt, loadGtag, { once: true, passive: true })
+    )
+
+    return () => {
+      events.forEach(evt => window.removeEventListener(evt, loadGtag))
+    }
+  }, [GA_MEASUREMENT_ID])
+
+  return null
 }
 
 // 用于手动发送页面浏览事件的函数

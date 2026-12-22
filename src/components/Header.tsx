@@ -31,7 +31,7 @@ export default function Header() {
 
   return (
     <header className='sticky top-0 z-40 w-full border-b border-stone-200/70 bg-[var(--canvas)]/85 backdrop-blur-md transition-colors dark:border-white/10'>
-      <div className='mx-auto max-w-5xl px-6 py-3.5 sm:px-8'>
+      <div className='mx-auto max-w-5xl px-6 py-2 sm:px-8 sm:py-3.5'>
         <div className='flex items-center justify-between gap-4'>
           <div className='flex items-center space-x-7'>
             {/* 品牌 Logo + 名称（统一可点击热区） */}
@@ -82,7 +82,7 @@ export default function Header() {
                   href='/feed.xml'
                   target='_blank'
                   rel='noopener noreferrer'
-                  className='rounded-lg p-2 text-stone-500 transition-colors hover:bg-stone-200/60 hover:text-stone-950 dark:text-stone-400 dark:hover:bg-white/[0.08] dark:hover:text-stone-100'
+                  className='inline-flex h-10 w-10 items-center justify-center rounded-lg text-stone-500 transition-colors hover:bg-stone-200/60 hover:text-stone-950 dark:text-stone-400 dark:hover:bg-white/[0.08] dark:hover:text-stone-100 sm:h-8 sm:w-8'
                   title='RSS 订阅'
                   aria-label='RSS 订阅'
                 >
@@ -99,7 +99,7 @@ export default function Header() {
                 href={siteConfig.author.social.github || '#'}
                 target='_blank'
                 rel='noopener noreferrer'
-                className='rounded-lg p-2 text-stone-500 transition-colors hover:bg-stone-200/60 hover:text-stone-950 dark:text-stone-400 dark:hover:bg-white/[0.08] dark:hover:text-stone-100'
+                className='inline-flex h-10 w-10 items-center justify-center rounded-lg text-stone-500 transition-colors hover:bg-stone-200/60 hover:text-stone-950 dark:text-stone-400 dark:hover:bg-white/[0.08] dark:hover:text-stone-100 sm:h-8 sm:w-8'
                 title='GitHub'
                 aria-label='GitHub'
               >
@@ -116,7 +116,7 @@ export default function Header() {
                   href={siteConfig.author.social.twitter}
                   target='_blank'
                   rel='noopener noreferrer'
-                  className='rounded-lg p-2 text-stone-500 transition-colors hover:bg-stone-200/60 hover:text-stone-950 dark:text-stone-400 dark:hover:bg-white/[0.08] dark:hover:text-stone-100'
+                  className='inline-flex h-10 w-10 items-center justify-center rounded-lg text-stone-500 transition-colors hover:bg-stone-200/60 hover:text-stone-950 dark:text-stone-400 dark:hover:bg-white/[0.08] dark:hover:text-stone-100 sm:h-8 sm:w-8'
                   title='X (Twitter)'
                   aria-label='X (Twitter)'
                 >

@@ -15,8 +15,11 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 // 使用增强的元数据生成系统
-const { alternates: _defaultAlternates, ...baseDefaultMetadata } =
-  getDefaultMetadata()
+const {
+  alternates: _defaultAlternates,
+  robots: _defaultRobots,
+  ...baseDefaultMetadata
+} = getDefaultMetadata()
 
 export const metadata: Metadata = {
   ...baseDefaultMetadata,
@@ -26,19 +29,6 @@ export const metadata: Metadata = {
   title: {
     default: siteConfig.name,
     template: `%s | ${siteConfig.name}`,
-  },
-
-  // 增强的robots设置
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
   },
 
   // 仅保留全局 RSS 声明，canonical 由各页面自行声明，避免子页误指首页

@@ -1,4 +1,3 @@
-import { Suspense } from 'react'
 import BlogExplorer from '@/components/BlogExplorer'
 import TagCloud from '@/components/TagCloud'
 import {
@@ -38,19 +37,13 @@ export default async function BlogPage() {
         </p>
       </div>
 
-      {/* 主题分类 + 系列专栏 + 文章列表 */}
+      {/* 主题分类 + 系列专栏 + 文章列表（完整 SSR 输出） */}
       {allPosts.length > 0 ? (
-        <Suspense
-          fallback={
-            <div className='py-8 text-sm text-gray-500'>加载文章列表中...</div>
-          }
-        >
-          <BlogExplorer
-            posts={allPosts}
-            categories={categories}
-            seriesList={seriesList}
-          />
-        </Suspense>
+        <BlogExplorer
+          posts={allPosts}
+          categories={categories}
+          seriesList={seriesList}
+        />
       ) : (
         <section className='text-center py-16'>
           <div className='space-y-4'>

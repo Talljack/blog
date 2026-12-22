@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
-import { useRouter, useSearchParams } from 'next/navigation'
 import { BookOpen, Clock, Flame, FolderOpen, X } from 'lucide-react'
 import BlogCard from '@/components/BlogCard'
 import type { BlogPostMeta, CategorySummary, SeriesSummary } from '@/lib/blog'
@@ -18,13 +17,22 @@ export default function BlogExplorer({
   categories,
   seriesList,
 }: BlogExplorerProps) {
-  const router = useRouter()
-  const searchParams = useSearchParams()
-
-  const activeCategory = searchParams.get('category') || ''
-  const activeSeries = searchParams.get('series') || ''
+  const [activeCategory, setActiveCategory] = useState('')
+  const [activeSeries, setActiveSeries] = useState('')
   const [viewsMap, setViewsMap] = useState<Record<string, number> | null>(null)
   const [sortBy, setSortBy] = useState<'latest' | 'popular'>('latest')
+
+  // 客户端同步 ?category= / ?series= 查询参数（不阻塞 /blog 静态 SSR 首屏输出）
+  useEffect(() => {
+    const syncFromUrl = () => {
+      const params = new URLSearchParams(window.location.search)
+      setActiveCategory(params.get('category') || '')
+      setActiveSeries(params.get('series') || '')
+    }
+    syncFromUrl()
+    window.addEventListener('popstate', syncFromUrl)
+    return () => window.removeEventListener('popstate', syncFromUrl)
+  }, [])
 
   useEffect(() => {
     let cancelled = false
@@ -50,11 +58,15 @@ export default function BlogExplorer({
   }, [])
 
   const updateFilter = (next: { category?: string; series?: string }) => {
+    const nextCategory = next.category || ''
+    const nextSeries = next.series || ''
+    setActiveCategory(nextCategory)
+    setActiveSeries(nextSeries)
     const params = new URLSearchParams()
-    if (next.category) params.set('category', next.category)
-    if (next.series) params.set('series', next.series)
+    if (nextCategory) params.set('category', nextCategory)
+    if (nextSeries) params.set('series', nextSeries)
     const qs = params.toString()
-    router.push(qs ? `/blog?${qs}` : '/blog', { scroll: false })
+    window.history.pushState(null, '', qs ? `/blog?${qs}` : '/blog')
   }
 
   const topPopularPosts = useMemo(() => {

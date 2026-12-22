@@ -93,7 +93,7 @@ function calculateReadingStats(content: string): {
   ).length
 
   const wordCount = chineseChars + englishWords
-  const minutes = chineseChars / 400 + englishWords / 220 + codeLines / 45
+  const minutes = chineseChars / 450 + englishWords / 250 + codeLines / 80
   return {
     wordCount,
     readTime: Math.max(1, Math.ceil(minutes)),
