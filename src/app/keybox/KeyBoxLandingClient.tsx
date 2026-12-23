@@ -115,7 +115,35 @@ const COMPARE_ROWS = [
 
 export default function KeyBoxLandingClient() {
   const [lang, setLang] = useState<'zh' | 'en'>('zh')
+  const [buying, setBuying] = useState(false)
+  const [buyError, setBuyError] = useState<string | null>(null)
   const isZh = lang === 'zh'
+
+  const handleBuyMacLicense = async () => {
+    setBuying(true)
+    setBuyError(null)
+    try {
+      const res = await fetch('/api/keybox/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ locale: lang }),
+      })
+      const json = (await res.json()) as { url?: string; error?: string }
+      if (!res.ok || !json.url) {
+        setBuyError(
+          json.error || (isZh ? '创建支付会话失败' : 'Failed to start checkout')
+        )
+        return
+      }
+      window.location.href = json.url
+    } catch {
+      setBuyError(
+        isZh ? '网络错误，请稍后重试' : 'Network error, please try again'
+      )
+    } finally {
+      setBuying(false)
+    }
+  }
   const imgPrefix = isZh ? '/keybox/zh' : '/keybox/en'
 
   return (
@@ -208,12 +236,14 @@ export default function KeyBoxLandingClient() {
               ? '下载 macOS 安装包 (Apple 公证 DMG) ↓'
               : 'Download for macOS (Notarized DMG) ↓'}
           </a>
-          <span
-            aria-disabled='true'
-            className='px-6 py-2.5 rounded-full text-sm font-semibold bg-white/5 border border-white/15 text-slate-300 cursor-default'
+          <a
+            href='https://apps.apple.com/app/id6846464778'
+            target='_blank'
+            rel='noopener noreferrer'
+            className='px-6 py-2.5 rounded-full text-sm font-semibold bg-white/10 hover:bg-white/15 border border-white/15 text-white transition'
           >
-            {isZh ? 'iOS 版 App Store 审核中' : 'iOS App Store · In Review'}
-          </span>
+            {isZh ? 'App Store 下载 iOS 版 ↗' : 'Download on App Store ↗'}
+          </a>
           <Link
             href='/keybox/support'
             className='px-5 py-2.5 rounded-full text-sm font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition'
@@ -534,10 +564,32 @@ export default function KeyBoxLandingClient() {
               <li>
                 ✓{' '}
                 {isZh
-                  ? '无任何后续续费 · 支持家庭共享'
-                  : 'No recurring fees · Family Sharing'}
+                  ? '无任何后续续费 · 最多 3 台 Mac 离线激活'
+                  : 'No recurring fees · Up to 3 Macs offline'}
               </li>
             </ul>
+            <button
+              type='button'
+              disabled={buying}
+              onClick={handleBuyMacLicense}
+              className='mt-5 w-full py-2.5 rounded-xl text-xs font-bold text-white shadow-md shadow-blue-600/30 hover:opacity-95 disabled:opacity-60 transition'
+              style={{
+                background: 'linear-gradient(135deg, #2563EB, #4F46E5)',
+              }}
+            >
+              {buying
+                ? isZh
+                  ? '正在跳转支付…'
+                  : 'Redirecting to checkout…'
+                : isZh
+                  ? '购买 Mac 终身激活码 · ¥68'
+                  : 'Buy Mac Lifetime License · $9.99'}
+            </button>
+            {buyError && (
+              <p className='mt-2 text-[11px] text-amber-300 text-center'>
+                {buyError}
+              </p>
+            )}
           </div>
 
           <div className='rounded-2xl p-6 bg-white/[0.04] border border-white/10'>
