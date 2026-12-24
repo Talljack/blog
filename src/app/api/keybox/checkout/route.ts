@@ -1,5 +1,23 @@
 import { NextRequest, NextResponse } from 'next/server'
 
+const ALLOWED_ORIGINS = new Set([
+  'https://www.talljack.me',
+  'https://talljack.me',
+  'http://localhost:3000',
+])
+
+function resolveSafeOrigin(req: NextRequest): string {
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '')
+  if (configured && ALLOWED_ORIGINS.has(configured)) {
+    return configured
+  }
+  const headerOrigin = req.headers.get('origin')?.replace(/\/$/, '')
+  if (headerOrigin && ALLOWED_ORIGINS.has(headerOrigin)) {
+    return headerOrigin
+  }
+  return 'https://www.talljack.me'
+}
+
 export async function POST(req: NextRequest) {
   try {
     const body = (await req.json().catch(() => ({}))) as {
@@ -7,7 +25,6 @@ export async function POST(req: NextRequest) {
     }
     const isZh = body.locale === 'zh'
 
-    // Optional external MoR payment link (e.g. Creem / Lemon Squeezy)
     const externalCheckoutUrl = process.env.NEXT_PUBLIC_KEYBOX_CHECKOUT_URL
     if (externalCheckoutUrl) {
       return NextResponse.json({ url: externalCheckoutUrl })
@@ -25,21 +42,19 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    const origin =
-      req.headers.get('origin') ||
-      process.env.NEXT_PUBLIC_SITE_URL ||
-      'https://www.talljack.me'
+    const origin = resolveSafeOrigin(req)
 
     const params = new URLSearchParams()
     params.set('mode', 'payment')
     params.set(
       'success_url',
-      `${origin}/keybox/success?session_id={CHECKOUT_SESSION_ID}`
+      `${origin}/keybox/success?session_id={CHECKOUT_SESSION_ID}&lang=${isZh ? 'zh' : 'en'}`
     )
     params.set('cancel_url', `${origin}/keybox#pricing`)
     params.set('allow_promotion_codes', 'true')
     params.set('metadata[product]', 'keybox_mac_lifetime')
     params.set('metadata[plan]', 'keybox.pro.lifetime')
+    params.set('metadata[lang]', isZh ? 'zh' : 'en')
     params.set('line_items[0][quantity]', '1')
     params.set('line_items[0][price_data][currency]', isZh ? 'cny' : 'usd')
     params.set('line_items[0][price_data][unit_amount]', isZh ? '6800' : '999')
@@ -50,8 +65,8 @@ export async function POST(req: NextRequest) {
     params.set(
       'line_items[0][price_data][product_data][description]',
       isZh
-        ? '一次买断，永久离线激活（支持最多 3 台 Mac · 无限条目与 iCloud 端到端同步）'
-        : 'One-time purchase · Offline Ed25519 license for up to 3 Macs · Unlimited entries & iCloud E2EE sync'
+        ? 'Mac 官网独立终身买断离线激活码（Ed25519 验签，与 iOS App Store 内购分开计费）'
+        : 'Standalone macOS Lifetime Offline Ed25519 License (billed separately from iOS App Store)'
     )
 
     const stripeRes = await fetch(

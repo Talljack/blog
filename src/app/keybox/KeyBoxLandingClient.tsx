@@ -227,8 +227,8 @@ export default function KeyBoxLandingClient() {
 
         <div className='mt-8 flex flex-wrap items-center justify-center gap-3'>
           <a
-            href='/downloads/keybox/KeyBox-0.5.0-macOS.dmg'
-            download='KeyBox-0.5.0-macOS.dmg'
+            href='/downloads/keybox/KeyBox-0.5.1-macOS.dmg'
+            download='KeyBox-0.5.1-macOS.dmg'
             className='px-6 py-2.5 rounded-full text-sm font-bold text-white shadow-lg shadow-blue-600/30 hover:opacity-95 transition'
             style={{ background: 'linear-gradient(135deg, #2563EB, #4F46E5)' }}
           >
@@ -333,11 +333,11 @@ export default function KeyBoxLandingClient() {
               </p>
             </div>
             <a
-              href='/downloads/keybox/KeyBox-0.4.0-macOS.dmg'
-              download='KeyBox-0.4.0-macOS.dmg'
+              href='/downloads/keybox/KeyBox-0.5.1-macOS.dmg'
+              download='KeyBox-0.5.1-macOS.dmg'
               className='px-4 py-2 rounded-full text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white transition'
             >
-              {isZh ? '下载 v0.5.0 DMG ↓' : 'Download v0.5.0 DMG ↓'}
+              {isZh ? '下载 v0.5.1 DMG ↓' : 'Download v0.5.1 DMG ↓'}
             </a>
           </div>
           <div className='grid grid-cols-1 md:grid-cols-3 gap-4 text-xs'>
@@ -564,8 +564,8 @@ export default function KeyBoxLandingClient() {
               <li>
                 ✓{' '}
                 {isZh
-                  ? '无任何后续续费 · 最多 3 台 Mac 离线激活'
-                  : 'No recurring fees · Up to 3 Macs offline'}
+                  ? 'Mac 官网独立离线激活码（与 iOS App Store 分开计费）'
+                  : 'Standalone Mac offline license (separate from iOS App Store)'}
               </li>
             </ul>
             <button
@@ -620,6 +620,16 @@ export default function KeyBoxLandingClient() {
                   : 'Existing data stays readable forever'}
               </li>
             </ul>
+            <a
+              href='https://apps.apple.com/app/id6846464778'
+              target='_blank'
+              rel='noopener noreferrer'
+              className='mt-5 block text-center w-full py-2.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/15 border border-white/15 text-white transition'
+            >
+              {isZh
+                ? '前往 App Store 7 天试用 ↗'
+                : 'Start 7-Day Trial on App Store ↗'}
+            </a>
           </div>
         </div>
       </section>
