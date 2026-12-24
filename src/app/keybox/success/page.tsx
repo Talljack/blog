@@ -103,8 +103,8 @@ function KeyBoxSuccessContent() {
 
         <div className='mt-8 flex items-center gap-3'>
           <a
-            href='/downloads/keybox/KeyBox-0.4.0-macOS.dmg'
-            download='KeyBox-0.4.0-macOS.dmg'
+            href='/downloads/keybox/KeyBox-0.5.0-macOS.dmg'
+            download='KeyBox-0.5.0-macOS.dmg'
             className='px-4 py-2 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/15 text-white transition'
           >
             下载 macOS DMG ↓

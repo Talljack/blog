@@ -227,8 +227,8 @@ export default function KeyBoxLandingClient() {
 
         <div className='mt-8 flex flex-wrap items-center justify-center gap-3'>
           <a
-            href='/downloads/keybox/KeyBox-0.4.0-macOS.dmg'
-            download='KeyBox-0.4.0-macOS.dmg'
+            href='/downloads/keybox/KeyBox-0.5.0-macOS.dmg'
+            download='KeyBox-0.5.0-macOS.dmg'
             className='px-6 py-2.5 rounded-full text-sm font-bold text-white shadow-lg shadow-blue-600/30 hover:opacity-95 transition'
             style={{ background: 'linear-gradient(135deg, #2563EB, #4F46E5)' }}
           >
@@ -337,7 +337,7 @@ export default function KeyBoxLandingClient() {
               download='KeyBox-0.4.0-macOS.dmg'
               className='px-4 py-2 rounded-full text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white transition'
             >
-              {isZh ? '下载 v0.4.0 DMG ↓' : 'Download v0.4.0 DMG ↓'}
+              {isZh ? '下载 v0.5.0 DMG ↓' : 'Download v0.5.0 DMG ↓'}
             </a>
           </div>
           <div className='grid grid-cols-1 md:grid-cols-3 gap-4 text-xs'>
