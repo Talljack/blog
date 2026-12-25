@@ -72,7 +72,7 @@ export const allApps: AppCatalogItem[] = [
     privacyNote:
       'AES-256-GCM 纯本地加密 + iCloud 端到端同步，零自有服务器、零遥测，支持通用 CSV 随时迁移。',
     appStoreUrl: 'https://apps.apple.com/cn/app/id6846464778',
-    macDownloadUrl: '/downloads/keybox/KeyBox-0.5.1-macOS.dmg',
+    macDownloadUrl: '/downloads/keybox/KeyBox-0.5.2-macOS.dmg',
     supportPath: '/keybox/support',
     privacyPath: '/keybox/privacy',
     termsPath: '/keybox/terms',
