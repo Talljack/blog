@@ -53,7 +53,7 @@ export default function Newsletter({
         setStatus('error')
         setMessage(data.message || '订阅失败，请稍后重试。')
       }
-    } catch (error) {
+    } catch {
       setStatus('error')
       setMessage('网络错误，请检查连接后重试。')
     }
@@ -81,11 +81,11 @@ export default function Newsletter({
             className='flex items-center justify-center rounded-lg bg-stone-950 p-2 text-white transition-colors hover:bg-stone-800 disabled:opacity-50 dark:bg-lime-300 dark:text-stone-950 dark:hover:bg-lime-200'
           >
             {status === 'loading' ? (
-              <Loader2 className='w-4 h-4 animate-spin' />
+              <Loader2 className='h-4 w-4 animate-spin' />
             ) : status === 'success' ? (
-              <Check className='w-4 h-4' />
+              <Check className='h-4 w-4' />
             ) : (
-              <Mail className='w-4 h-4' />
+              <Mail className='h-4 w-4' />
             )}
           </button>
         </form>
@@ -94,7 +94,7 @@ export default function Newsletter({
           <span
             className={`text-sm ${
               status === 'success'
-                ? 'text-green-600 dark:text-green-400'
+                ? 'text-lime-700 dark:text-lime-400'
                 : 'text-red-600 dark:text-red-400'
             }`}
           >
@@ -169,20 +169,22 @@ export default function Newsletter({
     )
   }
 
-  // Default variant
+  // Default variant (aligned to warm editorial design system)
   return (
     <div
-      className={`bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 ${className}`}
+      className={`rounded-xl border border-stone-200/80 bg-stone-100/70 p-6 dark:border-white/10 dark:bg-white/[0.03] ${className}`}
     >
-      <div className='text-center mb-6'>
-        <div className='inline-flex items-center justify-center w-12 h-12 bg-blue-100 dark:bg-blue-900/40 rounded-lg mb-4'>
-          <Mail className='w-6 h-6 text-blue-600 dark:text-blue-400' />
+      <div className='mb-6 text-center'>
+        <div className='mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-lime-300/80 text-stone-950 dark:bg-lime-300'>
+          <Mail className='h-6 w-6' />
         </div>
 
-        <h3 className='text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2'>
+        <h3 className='heading-font mb-2 text-xl font-semibold text-stone-950 dark:text-stone-100'>
           {title}
         </h3>
-        <p className='text-gray-600 dark:text-gray-400'>{description}</p>
+        <p className='text-sm text-stone-600 dark:text-stone-400'>
+          {description}
+        </p>
       </div>
 
       <form onSubmit={handleSubmit} noValidate className='space-y-4'>
@@ -192,7 +194,7 @@ export default function Newsletter({
             value={email}
             onChange={e => setEmail(e.target.value)}
             placeholder='输入您的邮箱地址'
-            className='w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 transition-colors'
+            className='w-full rounded-lg border border-stone-300/80 bg-white px-4 py-3 text-sm text-stone-900 placeholder-stone-400 transition-colors focus:outline-none focus:ring-2 focus:ring-lime-500 dark:border-white/15 dark:bg-stone-900 dark:text-stone-100'
             disabled={status === 'loading' || status === 'success'}
           />
         </div>
@@ -200,21 +202,21 @@ export default function Newsletter({
         <button
           type='submit'
           disabled={status === 'loading' || status === 'success'}
-          className='w-full px-4 py-3 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white rounded-lg transition-colors flex items-center justify-center gap-2 font-medium'
+          className='flex w-full items-center justify-center gap-2 rounded-lg bg-stone-950 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-stone-800 disabled:opacity-50 dark:bg-lime-300 dark:text-stone-950 dark:hover:bg-lime-200'
         >
           {status === 'loading' ? (
             <>
-              <Loader2 className='w-4 h-4 animate-spin' />
+              <Loader2 className='h-4 w-4 animate-spin' />
               订阅中...
             </>
           ) : status === 'success' ? (
             <>
-              <Check className='w-4 h-4' />
+              <Check className='h-4 w-4' />
               订阅成功
             </>
           ) : (
             <>
-              <Mail className='w-4 h-4' />
+              <Mail className='h-4 w-4' />
               立即订阅
             </>
           )}
@@ -224,27 +226,26 @@ export default function Newsletter({
           <div
             className={`flex items-center justify-center gap-2 text-sm ${
               status === 'success'
-                ? 'text-green-600 dark:text-green-400'
+                ? 'text-lime-700 dark:text-lime-400'
                 : 'text-red-600 dark:text-red-400'
             }`}
           >
-            {status === 'error' && <AlertCircle className='w-4 h-4' />}
-            {status === 'success' && <Check className='w-4 h-4' />}
+            {status === 'error' && <AlertCircle className='h-4 w-4' />}
+            {status === 'success' && <Check className='h-4 w-4' />}
             {message}
           </div>
         )}
       </form>
 
       <div className='mt-4 text-center'>
-        <p className='text-xs text-gray-500 dark:text-gray-400'>
-          我们承诺保护您的隐私，随时可以取消订阅
+        <p className='text-xs text-stone-500 dark:text-stone-400'>
+          保护隐私，不发垃圾邮件，随时可一键退订
         </p>
       </div>
     </div>
   )
 }
 
-// 侧边栏版本（紧凑型）
 interface SidebarNewsletterProps {
   className?: string
 }
@@ -260,11 +261,10 @@ export function SidebarNewsletter({ className = '' }: SidebarNewsletterProps) {
   )
 }
 
-// Footer版本（最小化）
-export function FooterNewsletter({ className = '' }: FooterNewsletterProps) {
-  return <Newsletter variant='minimal' className={className} />
-}
-
 interface FooterNewsletterProps {
   className?: string
+}
+
+export function FooterNewsletter({ className = '' }: FooterNewsletterProps) {
+  return <Newsletter variant='minimal' className={className} />
 }

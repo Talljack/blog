@@ -67,13 +67,19 @@ export const metadata: Metadata = {
     url: false,
   },
 
+  // PWA Manifest & Apple Web App
+  manifest: '/site.webmanifest',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'black-translucent',
+    title: siteConfig.name,
+  },
+
   // 其他有用的元数据
   other: {
     'mobile-web-app-capable': 'yes',
-    'apple-mobile-web-app-capable': 'yes',
-    'apple-mobile-web-app-status-bar-style': 'black-translucent',
     'format-detection': 'telephone=no',
-    'msapplication-TileColor': '#bef264',
+    'msapplication-TileColor': '#1c1917',
     'msapplication-config': '/browserconfig.xml',
   },
 }
@@ -88,34 +94,13 @@ export default function RootLayout({
 }) {
   return (
     <html lang='zh-CN' suppressHydrationWarning>
-      <head>
-        {/* 性能优化和主题设置 */}
-        <meta
-          name='theme-color'
-          content='#faf9f5'
-          media='(prefers-color-scheme: light)'
-        />
-        <meta
-          name='theme-color'
-          content='#1c1917'
-          media='(prefers-color-scheme: dark)'
-        />
-        <meta name='color-scheme' content='light dark' />
-
-        {/* PWA支持 */}
-        <link rel='manifest' href='/site.webmanifest' />
-        <meta name='mobile-web-app-capable' content='yes' />
-        <meta name='apple-mobile-web-app-capable' content='yes' />
-        <meta
-          name='apple-mobile-web-app-status-bar-style'
-          content='black-translucent'
-        />
-        <meta name='apple-mobile-web-app-title' content={siteConfig.name} />
-
-        {/* Microsoft Tiles */}
-        <meta name='msapplication-TileColor' content='#1c1917' />
-      </head>
-      <body>
+      <body suppressHydrationWarning>
+        <a
+          href='#main-content'
+          className='sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:rounded-lg focus:bg-lime-300 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-stone-950 focus:shadow-lg focus:outline-none'
+        >
+          跳转到主内容
+        </a>
         <GoogleAnalytics />
         <SEOOptimizer />
         <ThemeProvider

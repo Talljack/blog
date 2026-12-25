@@ -113,11 +113,11 @@ export default function PinoLandingClient() {
       {/* Top Bar */}
       <div className='mx-auto flex max-w-6xl items-center justify-between px-6 pt-4 pb-2 sm:px-8'>
         <Link
-          href='/apps'
+          href='/tools'
           className='inline-flex items-center gap-1.5 text-sm text-stone-500 transition-colors hover:text-stone-950 dark:text-stone-400 dark:hover:text-white'
         >
           <ArrowLeft aria-hidden='true' className='h-4 w-4' />
-          {isZh ? '返回全部应用' : 'All Apps'}
+          {isZh ? '返回全部应用与工具' : 'All Apps & Tools'}
         </Link>
 
         <button

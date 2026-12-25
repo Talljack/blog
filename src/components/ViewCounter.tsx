@@ -71,18 +71,11 @@ export default function ViewCounter({
 
             if (postResponse.ok) {
               const postResult = await postResponse.json()
-              console.log('ViewCounter: POST response:', postResult)
               if (postResult.success && postResult.data) {
                 setViews(postResult.data.views || 0)
                 postSucceeded = true
               }
 
-              // 标记为已查看，记录时间戳
-              console.log(
-                'ViewCounter: Setting sessionStorage keys:',
-                viewKey,
-                `${viewKey}-time`
-              )
               sessionStorage.setItem(viewKey, 'true')
               sessionStorage.setItem(`${viewKey}-time`, now.toString())
 
@@ -153,9 +146,9 @@ export default function ViewCounter({
         </span>
       )}
       <span
-        className={`flex items-center text-gray-500 dark:text-gray-500 ${className}`}
+        className={`flex items-center tabular-nums text-stone-500 dark:text-stone-400 ${className}`}
       >
-        <Eye className='w-4 h-4 mr-1' />
+        <Eye className='mr-1 h-3.5 w-3.5' />
         <span>{views.toLocaleString()} 次阅读</span>
       </span>
     </>

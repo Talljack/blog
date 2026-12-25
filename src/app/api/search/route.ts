@@ -13,8 +13,8 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const { getAllPosts } = await import('@/lib/blog')
-    const posts = await getAllPosts()
+    const { getSearchablePosts } = await import('@/lib/blog')
+    const posts = await getSearchablePosts()
 
     const searchTerms = preprocessQuery(query)
     let results: Array<{
@@ -134,14 +134,14 @@ export async function GET(request: NextRequest) {
 
 // ============ 增强搜索算法函数 ============
 
-// 预处理搜索查询
+// 预处理搜索查询（保留点号、连字符与加号，确保 Qwen2.5 / Next.js / llama.cpp / 70.49 等技术词可精确命中）
 function preprocessQuery(query: string): string[] {
   return query
     .toLowerCase()
     .trim()
     .split(/\s+/)
     .filter(term => term.length > 0)
-    .map(term => term.replace(/[^\w\u4e00-\u9fa5]/g, '')) // 保留中英文字符
+    .map(term => term.replace(/[^\w\u4e00-\u9fa5.+\-/]/g, ''))
     .filter(term => term.length > 0)
 }
 
@@ -152,6 +152,8 @@ function calculateEnhancedRelevance(
     description?: string
     content?: string
     tags?: string[]
+    category?: string
+    series?: string
     author?: string
     date: string
     featured?: boolean
@@ -168,6 +170,8 @@ function calculateEnhancedRelevance(
   const description = post.description?.toLowerCase() || ''
   const content = post.content?.toLowerCase() || ''
   const tags = post.tags?.map((tag: string) => tag.toLowerCase()) || []
+  const category = post.category?.toLowerCase() || ''
+  const series = post.series?.toLowerCase() || ''
   const author = post.author?.toLowerCase() || ''
 
   for (const term of searchTerms) {
@@ -201,13 +205,25 @@ function calculateEnhancedRelevance(
       }
     }
 
-    // 4. 标签匹配 (权重: 1.0)
+    // 4. 标签、分类与系列专栏匹配 (权重: 1.1)
     for (const tag of tags) {
       const tagScore = calculateFieldScore(tag, term, fuzzySearch)
       if (tagScore > 0) {
-        termScore += tagScore * 1.0
+        termScore += tagScore * 1.1
         if (!matchedFields.includes('tags')) matchedFields.push('tags')
       }
+    }
+
+    const categoryScore = calculateFieldScore(category, term, fuzzySearch)
+    if (categoryScore > 0) {
+      termScore += categoryScore * 1.1
+      if (!matchedFields.includes('category')) matchedFields.push('category')
+    }
+
+    const seriesScore = calculateFieldScore(series, term, fuzzySearch)
+    if (seriesScore > 0) {
+      termScore += seriesScore * 1.2
+      if (!matchedFields.includes('series')) matchedFields.push('series')
     }
 
     // 5. 作者匹配 (权重: 0.3)

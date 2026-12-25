@@ -125,11 +125,11 @@ export default function AppLandingTemplate({ app }: { app: AppCatalogItem }) {
 
       <div className='pt-4 pb-8'>
         <Link
-          href='/apps'
+          href='/tools'
           className='inline-flex items-center gap-1.5 text-sm text-stone-500 transition-colors hover:text-stone-950 dark:text-stone-400 dark:hover:text-white'
         >
           <ArrowLeft aria-hidden='true' className='h-4 w-4' />
-          返回全部应用
+          返回全部应用与工具
         </Link>
       </div>
 
@@ -333,7 +333,7 @@ export default function AppLandingTemplate({ app }: { app: AppCatalogItem }) {
             </h2>
           </div>
           <Link
-            href='/apps'
+            href='/tools'
             className='inline-flex items-center gap-1 text-sm text-stone-600 hover:text-stone-950 dark:text-stone-300 dark:hover:text-white'
           >
             查看全部 {allApps.length} 款应用

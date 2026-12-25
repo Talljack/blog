@@ -1,3 +1,6 @@
+'use client'
+
+import { useState } from 'react'
 import Link from 'next/link'
 import { BlogPostMeta } from '@/lib/blog'
 import { formatDateChinese } from '@/lib/utils'
@@ -7,70 +10,116 @@ interface BlogCardProps {
   post: BlogPostMeta
   showDescription?: boolean
   initialViews?: number | null
+  onSelectCategory?: (category: string) => void
+  onSelectSeries?: (series: string) => void
 }
 
 export default function BlogCard({
   post,
   showDescription = true,
   initialViews,
+  onSelectCategory,
+  onSelectSeries,
 }: BlogCardProps) {
+  const [showAllTags, setShowAllTags] = useState(false)
+  const visibleTags =
+    showAllTags || !post.tags ? post.tags : post.tags.slice(0, 3)
+  const hiddenTagCount =
+    post.tags && !showAllTags ? Math.max(0, post.tags.length - 3) : 0
+
   return (
-    <article className='py-4 border-b border-gray-100 dark:border-gray-800 last:border-b-0'>
-      {/* 文章标题 - 更小的字体，符合参考网站 */}
-      <div className='flex flex-wrap items-center gap-2 mb-1.5'>
-        {post.category && (
-          <Link
-            href={`/blog?category=${encodeURIComponent(post.category)}`}
-            className='text-[11px] font-medium px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors'
-          >
-            {post.category}
-          </Link>
-        )}
-        {post.series && (
-          <Link
-            href={`/blog?series=${encodeURIComponent(post.series)}`}
-            className='text-[11px] font-medium px-2 py-0.5 rounded-full bg-lime-100/80 dark:bg-lime-950/50 text-lime-800 dark:text-lime-300 border border-lime-200 dark:border-lime-900 hover:bg-lime-200/70 dark:hover:bg-lime-900/60 transition-colors'
-          >
-            {post.series}
-            {post.seriesOrder !== undefined
-              ? ` · ${String(post.seriesOrder).padStart(2, '0')}`
-              : ''}
-          </Link>
-        )}
-      </div>
-      <h2 className='heading-font text-base font-medium leading-tight mb-2'>
+    <article className='group border-b border-stone-200/80 py-6 last:border-b-0 dark:border-white/10'>
+      {(post.category || post.series || post.featured) && (
+        <div className='mb-2 flex flex-wrap items-center gap-2'>
+          {post.category && (
+            <Link
+              href={`/blog?category=${encodeURIComponent(post.category)}`}
+              onClick={e => {
+                if (
+                  onSelectCategory &&
+                  post.category &&
+                  !e.metaKey &&
+                  !e.ctrlKey &&
+                  !e.shiftKey &&
+                  !e.altKey
+                ) {
+                  e.preventDefault()
+                  onSelectCategory(post.category)
+                }
+              }}
+              className='rounded-full border border-stone-200/80 bg-stone-100/80 px-2.5 py-0.5 text-[11px] font-medium text-stone-700 transition-colors hover:border-stone-300 hover:bg-stone-200/70 dark:border-white/10 dark:bg-white/[0.06] dark:text-stone-300 dark:hover:border-white/20 dark:hover:bg-white/[0.12]'
+            >
+              {post.category}
+            </Link>
+          )}
+          {post.series && (
+            <Link
+              href={`/blog?series=${encodeURIComponent(post.series)}`}
+              onClick={e => {
+                if (
+                  onSelectSeries &&
+                  post.series &&
+                  !e.metaKey &&
+                  !e.ctrlKey &&
+                  !e.shiftKey &&
+                  !e.altKey
+                ) {
+                  e.preventDefault()
+                  onSelectSeries(post.series)
+                }
+              }}
+              className='rounded-full border border-lime-300/70 bg-lime-100/75 px-2.5 py-0.5 text-[11px] font-medium text-lime-900 transition-colors hover:bg-lime-200/75 dark:border-lime-500/30 dark:bg-lime-950/50 dark:text-lime-300 dark:hover:bg-lime-900/60'
+            >
+              {post.series}
+              {post.seriesOrder !== undefined
+                ? ` · ${String(post.seriesOrder).padStart(2, '0')}`
+                : ''}
+            </Link>
+          )}
+          {post.featured && (
+            <span className='rounded-full border border-amber-300/70 bg-amber-50/90 px-2.5 py-0.5 text-[11px] font-medium text-amber-800 dark:border-amber-500/30 dark:bg-amber-950/40 dark:text-amber-300'>
+              精选
+            </span>
+          )}
+        </div>
+      )}
+
+      <h2 className='heading-font mb-2 text-lg font-semibold leading-snug tracking-[-0.012em] text-stone-950 dark:text-stone-100 sm:text-[1.15rem]'>
         <Link
           href={`/blog/${post.slug}`}
-          className='elegant-link hover:text-gray-600 dark:hover:text-gray-400 transition-colors'
+          className='transition-colors hover:text-lime-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 dark:hover:text-lime-300'
         >
           {post.title}
         </Link>
       </h2>
 
-      {/* 文章描述 */}
       {showDescription && post.description && (
-        <p className='text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-3 line-clamp-2'>
+        <p className='mb-3.5 line-clamp-2 text-sm leading-relaxed text-stone-600 dark:text-stone-300'>
           {post.description}
         </p>
       )}
 
-      {/* 元信息 - 完全按照参考网站的布局 */}
-      <div className='flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-stone-500 dark:text-stone-400'>
-        <time dateTime={post.date}>{formatDateChinese(post.date)}</time>
-        <span>·</span>
+      <div className='flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-stone-500 dark:text-stone-400'>
+        <time dateTime={post.date} className='tabular-nums'>
+          {formatDateChinese(post.date)}
+        </time>
+        <span aria-hidden='true' className='text-stone-300 dark:text-stone-600'>
+          ·
+        </span>
         {post.readTime && (
           <>
-            <span>{post.readTime} 分钟</span>
-            <span>·</span>
+            <span className='tabular-nums'>{post.readTime} 分钟阅读</span>
+            <span
+              aria-hidden='true'
+              className='text-stone-300 dark:text-stone-600'
+            >
+              ·
+            </span>
           </>
         )}
-        {post.author && (
-          <>
-            <span>{post.author}</span>
-            <span>·</span>
-          </>
-        )}
-        <span>约 {post.wordCount.toLocaleString()} 字</span>
+        <span className='tabular-nums'>
+          约 {post.wordCount.toLocaleString()} 字
+        </span>
         <ViewCounter
           slug={post.slug}
           increment={false}
@@ -79,52 +128,28 @@ export default function BlogCard({
         />
       </div>
 
-      {/* 标签 - 可点击，hover显示剩余标签 */}
-      {post.tags && post.tags.length > 0 && (
-        <div className='flex flex-wrap items-center gap-1 mt-2'>
-          {post.tags.slice(0, 2).map(tag => (
+      {visibleTags && visibleTags.length > 0 && (
+        <div className='mt-2.5 flex flex-wrap items-center gap-1.5'>
+          {visibleTags.map(tag => (
             <Link
               key={tag}
               href={`/tag/${encodeURIComponent(tag)}`}
-              className='inline-flex items-center text-xs px-2 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors'
+              className='inline-flex items-center rounded-md bg-stone-100/90 px-2 py-0.5 text-xs text-stone-600 transition-colors hover:bg-stone-200/80 hover:text-stone-950 dark:bg-white/[0.05] dark:text-stone-400 dark:hover:bg-white/[0.1] dark:hover:text-stone-100'
             >
               {tag}
             </Link>
           ))}
-          {post.tags.length > 2 && (
-            <div className='relative group'>
-              <span className='inline-flex items-center text-xs px-2 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-500 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors cursor-pointer'>
-                +{post.tags.length - 2}
-              </span>
-              {/* 悬浮显示剩余标签 */}
-              <div className='absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none group-hover:pointer-events-auto z-10'>
-                <div className='bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg p-2 min-w-max'>
-                  <div className='flex flex-wrap gap-1 justify-center'>
-                    {post.tags.slice(2).map(tag => (
-                      <Link
-                        key={tag}
-                        href={`/tag/${encodeURIComponent(tag)}`}
-                        className='inline-flex items-center text-xs px-2 py-0.5 rounded bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors whitespace-nowrap'
-                      >
-                        {tag}
-                      </Link>
-                    ))}
-                  </div>
-                  {/* 小三角箭头 - 居中显示 */}
-                  <div className='absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-l-transparent border-r-4 border-r-transparent border-t-4 border-t-gray-200 dark:border-t-gray-700' />
-                </div>
-              </div>
-            </div>
+          {hiddenTagCount > 0 && (
+            <button
+              type='button'
+              onClick={() => setShowAllTags(true)}
+              aria-expanded={showAllTags}
+              aria-label={`展开其余 ${hiddenTagCount} 个标签`}
+              className='code-font inline-flex items-center rounded-md border border-stone-200/80 bg-transparent px-2 py-0.5 text-[11px] text-stone-500 transition-colors hover:border-stone-300 hover:bg-stone-100 hover:text-stone-900 dark:border-white/10 dark:text-stone-400 dark:hover:border-white/20 dark:hover:bg-white/[0.06] dark:hover:text-stone-200'
+            >
+              +{hiddenTagCount}
+            </button>
           )}
-        </div>
-      )}
-
-      {/* 推荐标识 - 更简洁 */}
-      {post.featured && (
-        <div className='mt-2'>
-          <span className='inline-block text-xs px-2 py-1 rounded bg-amber-50 dark:bg-amber-950/20 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800'>
-            推荐阅读
-          </span>
         </div>
       )}
     </article>

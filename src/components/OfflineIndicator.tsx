@@ -10,7 +10,6 @@ export default function OfflineIndicator() {
   useEffect(() => {
     const handleOnline = () => {
       setIsOnline(true)
-      setShowOfflineMessage(false)
     }
 
     const handleOffline = () => {
@@ -18,22 +17,21 @@ export default function OfflineIndicator() {
       setShowOfflineMessage(true)
     }
 
-    // 初始状态
-    setIsOnline(navigator.onLine)
-    if (!navigator.onLine) {
-      setShowOfflineMessage(true)
-    }
-
     window.addEventListener('online', handleOnline)
     window.addEventListener('offline', handleOffline)
 
+    let initialTimer: number | undefined
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      initialTimer = window.setTimeout(handleOffline, 0)
+    }
+
     return () => {
+      if (initialTimer !== undefined) window.clearTimeout(initialTimer)
       window.removeEventListener('online', handleOnline)
       window.removeEventListener('offline', handleOffline)
     }
   }, [])
 
-  // 在线时自动隐藏提示
   useEffect(() => {
     if (isOnline && showOfflineMessage) {
       const timer = setTimeout(() => {
@@ -48,30 +46,26 @@ export default function OfflineIndicator() {
   }
 
   return (
-    <div
-      className={`fixed top-16 left-4 right-4 md:left-auto md:right-4 md:max-w-sm z-40 transition-all duration-300 ${
-        isOnline ? 'translate-y-0' : 'translate-y-0'
-      }`}
-    >
+    <div className='fixed left-4 right-4 top-16 z-40 transition-all duration-300 md:left-auto md:right-4 md:max-w-sm'>
       <div
-        className={`rounded-lg shadow-lg p-4 border ${
+        className={`rounded-xl border p-4 shadow-lg ${
           isOnline
-            ? 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800'
-            : 'bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800'
+            ? 'border-lime-300/80 bg-lime-50 dark:border-lime-500/30 dark:bg-stone-900'
+            : 'border-red-200 bg-red-50 dark:border-red-500/30 dark:bg-stone-900'
         }`}
       >
         <div className='flex items-center gap-3'>
           <div
-            className={`w-8 h-8 rounded-full flex items-center justify-center ${
+            className={`flex h-8 w-8 items-center justify-center rounded-full ${
               isOnline
-                ? 'bg-green-100 dark:bg-green-900/30'
-                : 'bg-red-100 dark:bg-red-900/30'
+                ? 'bg-lime-200/80 dark:bg-lime-950/60'
+                : 'bg-red-100 dark:bg-red-950/50'
             }`}
           >
             {isOnline ? (
-              <Wifi className='w-4 h-4 text-green-600 dark:text-green-400' />
+              <Wifi className='h-4 w-4 text-lime-800 dark:text-lime-300' />
             ) : (
-              <WifiOff className='w-4 h-4 text-red-600 dark:text-red-400' />
+              <WifiOff className='h-4 w-4 text-red-600 dark:text-red-400' />
             )}
           </div>
 
@@ -79,16 +73,16 @@ export default function OfflineIndicator() {
             <p
               className={`text-sm font-medium ${
                 isOnline
-                  ? 'text-green-900 dark:text-green-100'
-                  : 'text-red-900 dark:text-red-100'
+                  ? 'text-stone-900 dark:text-stone-100'
+                  : 'text-red-900 dark:text-red-200'
               }`}
             >
               {isOnline ? '网络连接已恢复' : '网络连接断开'}
             </p>
             <p
-              className={`text-xs mt-0.5 ${
+              className={`mt-0.5 text-xs ${
                 isOnline
-                  ? 'text-green-700 dark:text-green-300'
+                  ? 'text-stone-600 dark:text-stone-400'
                   : 'text-red-700 dark:text-red-300'
               }`}
             >

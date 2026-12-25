@@ -42,77 +42,72 @@ export default async function TagPage({ params }: TagPageProps) {
   const { tag } = await params
   const decodedTag = decodeURIComponent(tag)
 
-  // 获取所有文章
   const allPosts = await getAllPosts()
-
-  // 筛选包含该标签的文章
   const filteredPosts = allPosts.filter(
     post => post.tags && post.tags.includes(decodedTag)
   )
 
-  // 如果没有找到相关文章，显示404
   if (filteredPosts.length === 0) {
     notFound()
   }
 
+  const relatedTags = Array.from(
+    new Set(
+      filteredPosts
+        .flatMap(post => post.tags || [])
+        .filter(t => t !== decodedTag)
+    )
+  ).slice(0, 10)
+
   return (
-    <main className='max-w-4xl mx-auto px-6 sm:px-8 pt-8 pb-16'>
-      {/* 返回链接 */}
-      <div className='mb-8'>
+    <div className='mx-auto max-w-5xl px-6 pb-20 pt-8 sm:px-8'>
+      <div className='mb-6'>
         <Link
           href='/blog'
-          className='inline-flex items-center text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors group'
+          className='group inline-flex items-center text-sm text-stone-500 transition-colors hover:text-stone-950 dark:text-stone-400 dark:hover:text-stone-100'
         >
-          <ArrowLeft className='w-4 h-4 mr-2 group-hover:-translate-x-0.5 transition-transform' />
+          <ArrowLeft className='mr-2 h-4 w-4 transition-transform group-hover:-translate-x-0.5' />
           返回博客
         </Link>
       </div>
 
-      {/* 页面标题 */}
-      <div className='mb-8'>
-        <h1 className='heading-font text-xl font-semibold mb-2 text-gray-900 dark:text-gray-100'>
-          标签: {decodedTag}
-        </h1>
-        <p className='text-sm text-gray-600 dark:text-gray-400'>
-          共 {filteredPosts.length} 篇文章
+      <header className='border-b border-stone-300/70 pb-8 dark:border-white/10'>
+        <p className='code-font text-xs font-medium tracking-[0.16em] text-stone-500 dark:text-stone-400'>
+          TAG ARCHIVE · {filteredPosts.length} ARTICLES
         </p>
-      </div>
+        <h1 className='heading-font mt-2.5 text-2xl font-semibold tracking-[-0.018em] text-stone-950 dark:text-stone-100 sm:text-3xl'>
+          #{decodedTag}
+        </h1>
+      </header>
 
-      {/* 文章列表 */}
-      <section>
-        <div className='space-y-0'>
-          {filteredPosts.map(post => (
-            <BlogCard key={post.slug} post={post} showDescription={true} />
-          ))}
-        </div>
-      </section>
-
-      {/* 相关标签推荐 */}
-      <aside className='mt-12 pt-8 border-t border-gray-200 dark:border-gray-800'>
-        <h2 className='heading-font text-base font-medium mb-4 text-gray-900 dark:text-gray-100'>
-          相关标签
-        </h2>
-        <div className='flex flex-wrap gap-2'>
-          {/* 获取其他标签（从当前标签的文章中） */}
-          {Array.from(
-            new Set(
-              filteredPosts
-                .flatMap(post => post.tags || [])
-                .filter(t => t !== decodedTag)
-            )
-          )
-            .slice(0, 8)
-            .map(relatedTag => (
-              <Link
-                key={relatedTag}
-                href={`/tag/${encodeURIComponent(relatedTag)}`}
-                className='inline-block text-xs px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors'
-              >
-                {relatedTag}
-              </Link>
+      <div className='mt-6 max-w-3xl'>
+        <section>
+          <div className='space-y-0'>
+            {filteredPosts.map(post => (
+              <BlogCard key={post.slug} post={post} showDescription={true} />
             ))}
-        </div>
-      </aside>
-    </main>
+          </div>
+        </section>
+
+        {relatedTags.length > 0 && (
+          <aside className='mt-12 border-t border-stone-300/70 pt-8 dark:border-white/10'>
+            <h2 className='heading-font mb-4 text-sm font-semibold text-stone-950 dark:text-stone-100'>
+              相关标签
+            </h2>
+            <div className='flex flex-wrap gap-2'>
+              {relatedTags.map(relatedTag => (
+                <Link
+                  key={relatedTag}
+                  href={`/tag/${encodeURIComponent(relatedTag)}`}
+                  className='inline-flex items-center rounded-lg border border-stone-200/80 bg-stone-100/70 px-3 py-1.5 text-xs font-medium text-stone-700 transition-colors hover:border-stone-300 hover:bg-white hover:text-stone-950 dark:border-white/10 dark:bg-white/[0.035] dark:text-stone-300 dark:hover:border-white/25 dark:hover:text-white'
+                >
+                  {relatedTag}
+                </Link>
+              ))}
+            </div>
+          </aside>
+        )}
+      </div>
+    </div>
   )
 }

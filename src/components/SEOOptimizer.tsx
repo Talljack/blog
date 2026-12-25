@@ -70,8 +70,8 @@ export default function SEOOptimizer({
       })
     }
 
-    // 可访问性增强
-    const enhanceAccessibility = () => {
+    // 可访问性增强（已迁移为 RootLayout 声明式 JSX Skip Link，保留函数供显式按需调用）
+    const _enhanceAccessibility = () => {
       // 确保所有图片都有alt属性
       const images = document.querySelectorAll('img:not([alt])')
       images.forEach(img => {
@@ -110,11 +110,10 @@ export default function SEOOptimizer({
       }
     }
 
-    // 执行优化
+    // 执行优化（避免在客户端直接插入/篡改 React 托管的 DOM 节点，防止破坏 React 19 水合一致性）
     const runOptimizations = () => {
       optimizePageLoad()
       validateStructuredData()
-      enhanceAccessibility()
     }
 
     // 页面加载完成后执行

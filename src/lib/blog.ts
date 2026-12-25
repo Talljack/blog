@@ -3,11 +3,13 @@ import path from 'path'
 import matter from 'gray-matter'
 import { remark } from 'remark'
 import remarkGfm from 'remark-gfm'
+import remarkMath from 'remark-math'
 import remarkToc from 'remark-toc'
 import remarkRehype from 'remark-rehype'
 import rehypeSlug from 'rehype-slug'
 import rehypeAutolinkHeadings from 'rehype-autolink-headings'
 import rehypeHighlight from 'rehype-highlight'
+import rehypeKatex from 'rehype-katex'
 import rehypeStringify from 'rehype-stringify'
 import { JSDOM } from 'jsdom'
 import type { TableOfContentsItem } from '@/types/blog'
@@ -123,6 +125,46 @@ function enhanceContentImages(htmlContent: string): string {
         img.setAttribute('height', String(dims.height))
       }
     }
+
+    // 将形如 `![alt](url)\n_图 1：图注_` 的段落升级为语义化 <figure> + <figcaption>
+    const parent = img.parentElement
+    if (parent && parent.tagName === 'P') {
+      const significantChildren = Array.from(parent.childNodes).filter(node => {
+        if (node.nodeType === 3) {
+          return (node.textContent || '').trim().length > 0
+        }
+        if (node.nodeType === 1) {
+          return (node as Element).tagName !== 'BR'
+        }
+        return false
+      })
+      if (
+        significantChildren.length === 2 &&
+        significantChildren[0] === img &&
+        significantChildren[1].nodeType === 1 &&
+        (significantChildren[1] as Element).tagName === 'EM'
+      ) {
+        const em = significantChildren[1] as Element
+        const figure = document.createElement('figure')
+        figure.className = 'prose-figure'
+        const figcaption = document.createElement('figcaption')
+        figcaption.innerHTML = em.innerHTML
+        figure.appendChild(img.cloneNode(true))
+        figure.appendChild(figcaption)
+        parent.replaceWith(figure)
+      }
+    }
+  })
+
+  // 为表格包裹响应式横向滚动容器，避免 390px 移动端窄屏挤压列宽
+  const tables = document.querySelectorAll('table')
+  tables.forEach(table => {
+    const parent = table.parentElement
+    if (parent && parent.classList.contains('prose-table-wrap')) return
+    const wrapper = document.createElement('div')
+    wrapper.className = 'prose-table-wrap'
+    table.replaceWith(wrapper)
+    wrapper.appendChild(table)
   })
 
   return document.body.innerHTML
@@ -318,8 +360,9 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
 
     const processedContent = await remark()
       .use(remarkGfm)
+      .use(remarkMath)
       .use(remarkToc, { heading: '目录', tight: true })
-      .use(remarkRehype)
+      .use(remarkRehype, { allowDangerousHtml: true })
       .use(rehypeSlug)
       .use(rehypeAutolinkHeadings, {
         behavior: 'wrap',
@@ -327,8 +370,9 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
           className: ['anchor-link'],
         },
       })
+      .use(rehypeKatex, { strict: false })
       .use(rehypeHighlight, { detect: true, ignoreMissing: true })
-      .use(rehypeStringify)
+      .use(rehypeStringify, { allowDangerousHtml: true })
       .process(content)
 
     const contentHtml = enhanceContentImages(processedContent.toString())
@@ -491,4 +535,52 @@ export async function getSeriesPosts(
 ): Promise<BlogPostMeta[]> {
   const allSeries = await getAllSeries()
   return allSeries.find(s => s.name === seriesName)?.posts || []
+}
+
+export interface SearchablePost extends BlogPostMeta {
+  content: string
+}
+
+export async function getSearchablePosts(): Promise<SearchablePost[]> {
+  ensurePostsDirectory()
+
+  const fileNames = fs.readdirSync(postsDirectory)
+  const posts = fileNames
+    .filter(fileName => fileName.endsWith('.md') || fileName.endsWith('.mdx'))
+    .map(fileName => {
+      const slug = fileName.replace(/\.(md|mdx)$/, '')
+      const fullPath = path.join(postsDirectory, fileName)
+      const fileContents = fs.readFileSync(fullPath, 'utf8')
+      const { data, content } = matter(fileContents)
+      const { wordCount, readTime } = calculateReadingStats(content)
+
+      const plainBody = content
+        .replace(/```[\s\S]*?```/g, ' ')
+        .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
+        .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/[#>*_~|`]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+
+      return {
+        slug,
+        title: data.title || slug,
+        date: data.date || new Date().toISOString(),
+        description: data.description || '',
+        content: plainBody,
+        readTime,
+        wordCount,
+        tags: data.tags || [],
+        category: data.category,
+        series: data.series,
+        seriesOrder:
+          typeof data.seriesOrder === 'number' ? data.seriesOrder : undefined,
+        author: data.author,
+        featured: data.featured || false,
+        newsletter: data.newsletter || false,
+      } as SearchablePost
+    })
+
+  return posts.sort((a, b) => (a.date < b.date ? 1 : -1))
 }
