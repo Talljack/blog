@@ -227,8 +227,8 @@ export default function KeyBoxLandingClient() {
 
         <div className='mt-8 flex flex-wrap items-center justify-center gap-3'>
           <a
-            href='/downloads/keybox/KeyBox-0.5.1-macOS.dmg'
-            download='KeyBox-0.5.1-macOS.dmg'
+            href='/downloads/keybox/KeyBox-0.5.2-macOS.dmg'
+            download='KeyBox-0.5.2-macOS.dmg'
             className='px-6 py-2.5 rounded-full text-sm font-bold text-white shadow-lg shadow-blue-600/30 hover:opacity-95 transition'
             style={{ background: 'linear-gradient(135deg, #2563EB, #4F46E5)' }}
           >
@@ -243,6 +243,14 @@ export default function KeyBoxLandingClient() {
             className='px-6 py-2.5 rounded-full text-sm font-semibold bg-white/10 hover:bg-white/15 border border-white/15 text-white transition'
           >
             {isZh ? 'App Store 下载 iOS 版 ↗' : 'Download on App Store ↗'}
+          </a>
+          <a
+            href='https://github.com/Talljack/keybox-mcp'
+            target='_blank'
+            rel='noopener noreferrer'
+            className='px-5 py-2.5 rounded-full text-sm font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition'
+          >
+            {isZh ? 'GitHub / MCP 技能 ↗' : 'GitHub / MCP Skill ↗'}
           </a>
           <Link
             href='/keybox/support'
@@ -333,45 +341,46 @@ export default function KeyBoxLandingClient() {
               </p>
             </div>
             <a
-              href='/downloads/keybox/KeyBox-0.5.1-macOS.dmg'
-              download='KeyBox-0.5.1-macOS.dmg'
+              href='/downloads/keybox/KeyBox-0.5.2-macOS.dmg'
+              download='KeyBox-0.5.2-macOS.dmg'
               className='px-4 py-2 rounded-full text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white transition'
             >
-              {isZh ? '下载 v0.5.1 DMG ↓' : 'Download v0.5.1 DMG ↓'}
+              {isZh ? '下载 v0.5.2 DMG ↓' : 'Download v0.5.2 DMG ↓'}
             </a>
           </div>
           <div className='grid grid-cols-1 md:grid-cols-3 gap-4 text-xs'>
             <div className='rounded-xl p-4 bg-slate-950/70 border border-white/10'>
               <div className='font-bold text-blue-300 mb-1.5'>
-                {isZh ? '1. 拖入应用程序即用' : '1. Drag to Applications'}
-              </div>
-              <p className='text-slate-300 leading-relaxed'>
                 {isZh
-                  ? '打开 Apple 官方公证 DMG，将 KeyBox 拖入 Applications。按 ⌥K 随时呼出搜索，按 ↩ 直接自动填入 T3 Code / Cursor / 浏览器输入框。'
-                  : 'Open the Apple-notarized DMG and drag KeyBox into Applications. Press ⌥K to search and ↩ to auto-fill into T3 Code, Cursor, or any browser.'}
-              </p>
-            </div>
-            <div className='rounded-xl p-4 bg-slate-950/70 border border-white/10'>
-              <div className='font-bold text-blue-300 mb-1.5'>
-                {isZh
-                  ? '2. 安装 kb 命令行 (可选)'
-                  : '2. Install kb CLI (Optional)'}
+                  ? '1. 一行安装 App + kb CLI'
+                  : '1. 1-Line Install (App + CLI)'}
               </div>
               <pre className='mt-1.5 p-2.5 rounded-lg bg-black/60 text-[11px] text-emerald-300 overflow-x-auto font-mono'>
-                {`curl -fsSL https://www.talljack.me/downloads/keybox/kb-0.4.0-macos-arm64.tar.gz | tar -xz -C ~/.local/bin`}
+                {`brew install --cask talljack/tap/keybox
+# or:
+curl -fsSL https://www.talljack.me/keybox/install.sh | sh`}
               </pre>
             </div>
             <div className='rounded-xl p-4 bg-slate-950/70 border border-white/10'>
               <div className='font-bold text-blue-300 mb-1.5'>
                 {isZh
-                  ? '3. 接入 Claude / Cursor / T3 Code'
-                  : '3. Connect AI Agents via MCP'}
+                  ? '2. 一键接入全部 AI Agent'
+                  : '2. 1-Command Agent MCP + Skill'}
               </div>
               <pre className='mt-1.5 p-2.5 rounded-lg bg-black/60 text-[11px] text-sky-300 overflow-x-auto font-mono'>
-                {`{ "mcpServers": { "keybox": {
-  "command": "~/.local/bin/kb",
-  "args": ["mcp"]
-} } }`}
+                {`kb setup
+npx skills add Talljack/keybox-mcp`}
+              </pre>
+            </div>
+            <div className='rounded-xl p-4 bg-slate-950/70 border border-white/10'>
+              <div className='font-bold text-blue-300 mb-1.5'>
+                {isZh
+                  ? '3. 迁移项目 .env 零明文运行'
+                  : '3. Zero-.env Project Run'}
+              </div>
+              <pre className='mt-1.5 p-2.5 rounded-lg bg-black/60 text-[11px] text-indigo-300 overflow-x-auto font-mono'>
+                {`kb init && kb trust
+kb run -- npm run dev`}
               </pre>
             </div>
           </div>
@@ -413,9 +422,35 @@ export default function KeyBoxLandingClient() {
                   : 'Standalone Backup Decryptor'}
               </div>
               <p className='text-slate-300 leading-relaxed'>
-                {isZh
-                  ? '.kbvault 采用标准 PBKDF2-HMAC-SHA256 (60万轮) + AES-256-GCM，公开独立解密脚本，即使没有 KeyBox 也能随时解开。'
-                  : '`.kbvault` uses standard PBKDF2-HMAC-SHA256 (600k rounds) + AES-256-GCM with an open Python decryptor script.'}
+                {isZh ? (
+                  <>
+                    .kbvault 采用标准 PBKDF2-HMAC-SHA256 (60万轮) +
+                    AES-256-GCM，
+                    <a
+                      href='https://github.com/Talljack/keybox-mcp/blob/main/scripts/decrypt_kbvault.py'
+                      target='_blank'
+                      rel='noopener noreferrer'
+                      className='text-blue-300 underline hover:text-blue-200'
+                    >
+                      公开独立解密脚本 ↗
+                    </a>
+                    ，即使没有 KeyBox 也能随时解开。
+                  </>
+                ) : (
+                  <>
+                    `.kbvault` uses standard PBKDF2-HMAC-SHA256 (600k rounds) +
+                    AES-256-GCM with an{' '}
+                    <a
+                      href='https://github.com/Talljack/keybox-mcp/blob/main/scripts/decrypt_kbvault.py'
+                      target='_blank'
+                      rel='noopener noreferrer'
+                      className='text-blue-300 underline hover:text-blue-200'
+                    >
+                      open Python decryptor script ↗
+                    </a>
+                    .
+                  </>
+                )}
               </p>
             </div>
             <div className='rounded-xl p-4 bg-white/[0.04] border border-white/10'>

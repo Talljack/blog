@@ -67,12 +67,12 @@ export const allApps: AppCatalogItem[] = [
     accent: 'blue',
     icon: 'key',
     featured: true,
-    statusBadge: 'macOS 已发布 · iOS 审核中',
+    statusBadge: 'macOS & iOS 已发布',
     pricing: '免费 15 条 · Pro 终身 ¥68 / 年付 ¥28（7 天试用）',
     privacyNote:
       'AES-256-GCM 纯本地加密 + iCloud 端到端同步，零自有服务器、零遥测，支持通用 CSV 随时迁移。',
-    macDownloadUrl:
-      'https://www.talljack.me/downloads/keybox/KeyBox-0.4.0-macOS.dmg',
+    appStoreUrl: 'https://apps.apple.com/cn/app/id6846464778',
+    macDownloadUrl: '/downloads/keybox/KeyBox-0.5.2-macOS.dmg',
     supportPath: '/keybox/support',
     privacyPath: '/keybox/privacy',
     termsPath: '/keybox/terms',

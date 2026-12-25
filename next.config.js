@@ -58,7 +58,16 @@ const nextConfig = {
   // === 重定向和重写 ===
   async redirects() {
     return [
-      // 可以添加重定向规则
+      {
+        source: '/downloads/keybox/KeyBox-0.5.1-macOS.dmg',
+        destination: '/downloads/keybox/KeyBox-0.5.2-macOS.dmg',
+        permanent: false,
+      },
+      {
+        source: '/downloads/keybox/KeyBox-0.4.0-macOS.dmg',
+        destination: '/downloads/keybox/KeyBox-0.5.2-macOS.dmg',
+        permanent: false,
+      },
     ]
   },
 
@@ -125,6 +134,15 @@ const nextConfig = {
           {
             key: 'Cache-Control',
             value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+      {
+        source: '/keybox/install.sh',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=300, must-revalidate',
           },
         ],
       },
