@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef, useMemo } from 'react'
-import { List } from 'lucide-react'
+import { List, X } from 'lucide-react'
 import type { TableOfContentsItem } from '@/types/blog'
 
 interface TableOfContentsProps {
@@ -144,20 +144,18 @@ export default function TableOfContents({
         <button
           onClick={() => handleTOCClick(item.id)}
           className={`
-            w-full text-left text-xs lg:text-sm transition-colors duration-200
+            w-full text-left text-xs transition-colors duration-200
             hover:text-stone-950 dark:hover:text-stone-100
             ${
               isActive
-                ? 'text-lime-800 dark:text-lime-300 font-medium bg-lime-100/70 dark:bg-lime-950/50'
+                ? 'bg-lime-100/75 font-medium text-lime-900 dark:bg-lime-950/50 dark:text-lime-300'
                 : 'text-stone-600 dark:text-stone-400'
             }
-            px-2.5 py-1.5 rounded-md block
+            block rounded-md px-2.5 py-1.5
           `}
           title={item.title}
         >
-          <span className='line-clamp-2 leading-3 lg:leading-4'>
-            {item.title}
-          </span>
+          <span className='line-clamp-2 leading-snug'>{item.title}</span>
         </button>
 
         {hasChildren && (
@@ -223,12 +221,28 @@ export function MobileTableOfContents({
   const [isOpen, setIsOpen] = useState(false)
   const [activeId, setActiveId] = useState<string>('')
 
+  useEffect(() => {
+    if (!isOpen) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [isOpen])
+
   const handleItemClick = (id: string) => {
     const element = document.getElementById(id)
+    setIsOpen(false)
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      setActiveId(id)
-      setIsOpen(false)
+      requestAnimationFrame(() => {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        setActiveId(id)
+      })
     }
   }
 
@@ -236,54 +250,74 @@ export function MobileTableOfContents({
 
   return (
     <>
-      {/* 移动端与中等屏触发按钮 */}
+      {/* 移动端与中等屏触发按钮（贴右下侧与回到顶部同轴对齐，绝不遮挡正文左边缘） */}
       <button
+        type='button'
         onClick={() => setIsOpen(true)}
-        className='xl:hidden fixed bottom-20 left-4 z-40 w-11 h-11 bg-stone-900 text-white dark:bg-lime-300 dark:text-stone-950 rounded-full shadow-lg flex items-center justify-center transition-transform active:scale-95'
+        className='fixed bottom-20 right-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-stone-200/90 bg-white/95 text-stone-800 shadow-lg backdrop-blur-md transition-transform active:scale-95 dark:border-white/15 dark:bg-stone-900/95 dark:text-stone-100 sm:right-6 xl:hidden'
         aria-label='打开目录'
+        title='打开文章目录'
       >
-        <List className='w-5 h-5' />
+        <List className='h-5 w-5' />
       </button>
 
-      {/* 全屏抽屉 */}
+      {/* 底部半屏抽屉 */}
       {isOpen && (
-        <div className='xl:hidden fixed inset-0 z-50 bg-stone-50 dark:bg-stone-950 mobile-toc-drawer'>
-          <div className='flex items-center justify-between p-4 border-b border-stone-200 dark:border-white/10'>
-            <h2 className='text-base font-semibold text-stone-900 dark:text-stone-100'>
-              目录
-            </h2>
-            <button
-              onClick={() => setIsOpen(false)}
-              className='w-8 h-8 flex items-center justify-center rounded-full text-stone-500 hover:text-stone-800 hover:bg-stone-200/70 dark:hover:text-stone-200 dark:hover:bg-white/10 transition-colors'
-              aria-label='关闭目录'
-            >
-              ✕
-            </button>
-          </div>
+        <div
+          className='fixed inset-0 z-50 flex items-end justify-center bg-stone-950/45 backdrop-blur-xs xl:hidden'
+          onClick={() => setIsOpen(false)}
+          role='dialog'
+          aria-modal='true'
+          aria-label='文章目录'
+        >
+          <div
+            className='max-h-[75dvh] w-full overflow-hidden rounded-t-2xl border-t border-stone-200/80 bg-[var(--canvas)] shadow-2xl dark:border-white/15'
+            onClick={e => e.stopPropagation()}
+          >
+            <div className='flex items-center justify-between border-b border-stone-200/80 px-5 py-3.5 dark:border-white/10'>
+              <div className='flex items-center gap-2'>
+                <List className='h-4 w-4 text-lime-600 dark:text-lime-400' />
+                <h2 className='heading-font text-sm font-semibold text-stone-950 dark:text-stone-100'>
+                  文章目录
+                </h2>
+              </div>
+              <button
+                type='button'
+                onClick={() => setIsOpen(false)}
+                className='flex h-9 w-9 items-center justify-center rounded-lg text-stone-500 transition-colors hover:bg-stone-200/70 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-white/10 dark:hover:text-stone-100'
+                aria-label='关闭目录'
+              >
+                <X className='h-4 w-4' />
+              </button>
+            </div>
 
-          <div className='p-4 overflow-y-auto max-h-[calc(100vh-80px)] mobile-toc-content'>
-            <ul className='space-y-1'>
-              {toc.map(item => (
-                <li key={item.id}>
-                  <button
-                    onClick={() => handleItemClick(item.id)}
-                    className={`
-                      w-full text-left p-2 rounded-md transition-colors text-sm
-                      ${
-                        activeId === item.id
-                          ? 'bg-lime-100/80 dark:bg-lime-950/50 text-lime-800 dark:text-lime-300 font-medium'
-                          : 'text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-white/[0.06]'
-                      }
-                    `}
-                    style={{
-                      paddingLeft: `${Math.max(0, item.level - 2) * 12 + 8}px`,
-                    }}
-                  >
-                    <span className='line-clamp-2 leading-5'>{item.title}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
+            <div className='max-h-[calc(75dvh-56px)] overflow-y-auto px-4 py-3 pb-8'>
+              <ul className='space-y-1'>
+                {toc.map(item => (
+                  <li key={item.id}>
+                    <button
+                      type='button'
+                      onClick={() => handleItemClick(item.id)}
+                      className={`
+                        w-full rounded-lg px-3 py-2.5 text-left text-sm transition-colors
+                        ${
+                          activeId === item.id
+                            ? 'bg-lime-100/80 font-medium text-lime-900 dark:bg-lime-950/50 dark:text-lime-300'
+                            : 'text-stone-700 hover:bg-stone-100 dark:text-stone-300 dark:hover:bg-white/[0.06]'
+                        }
+                      `}
+                      style={{
+                        paddingLeft: `${Math.max(0, item.level - 2) * 14 + 12}px`,
+                      }}
+                    >
+                      <span className='line-clamp-2 leading-snug'>
+                        {item.title}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       )}

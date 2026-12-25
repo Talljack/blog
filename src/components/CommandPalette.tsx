@@ -1,11 +1,13 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useRouter } from 'next/navigation'
 import { useTheme } from 'next-themes'
 import {
   AppWindow,
   ArrowRight,
+  Blocks,
   Compass,
   FileText,
   Link2,
@@ -17,6 +19,7 @@ import {
   X,
 } from 'lucide-react'
 import { allApps } from '@/data/apps'
+import { allToolkitItems } from '@/data/toolkit'
 import { siteConfig } from '@/lib/config'
 
 interface SearchPostResult {
@@ -29,10 +32,10 @@ interface SearchPostResult {
 
 interface PaletteItem {
   id: string
-  group: '文章' | '应用' | '页面' | '快捷操作'
+  group: '文章' | '应用' | '开源与 Skills' | '页面' | '快捷操作'
   title: string
   subtitle?: string
-  icon: 'post' | 'app' | 'nav' | 'theme' | 'copy' | 'rss'
+  icon: 'post' | 'app' | 'tool' | 'nav' | 'theme' | 'copy' | 'rss'
   action: () => void
 }
 
@@ -165,6 +168,33 @@ export default function CommandPalette() {
       })
     }
 
+    // 2.5 Matching Skills, MCP & Open-Source tools
+    const matchedTools = q
+      ? allToolkitItems
+          .filter(
+            tool =>
+              tool.name.toLowerCase().includes(q) ||
+              tool.tagline.toLowerCase().includes(q) ||
+              tool.badge.toLowerCase().includes(q) ||
+              tool.tags.some(t => t.toLowerCase().includes(q))
+          )
+          .slice(0, 6)
+      : allToolkitItems.slice(0, 2)
+
+    for (const tool of matchedTools) {
+      list.push({
+        id: `tool-${tool.id}`,
+        group: '开源与 Skills',
+        title: tool.name,
+        subtitle: tool.tagline,
+        icon: 'tool',
+        action: () => {
+          closePalette()
+          window.open(tool.href, '_blank', 'noopener,noreferrer')
+        },
+      })
+    }
+
     // 3. Quick navigation pages
     const navPages = [
       { name: '首页', href: '/', desc: 'Talljack 个人主页' },
@@ -253,6 +283,15 @@ export default function CommandPalette() {
   const safeActiveIndex =
     items.length > 0 ? Math.min(activeIndex, items.length - 1) : 0
 
+  // Keep active keyboard selection scrolled into view
+  useEffect(() => {
+    if (!open || !listRef.current) return
+    const activeEl = listRef.current.querySelector<HTMLElement>(
+      '[data-palette-active="true"]'
+    )
+    activeEl?.scrollIntoView({ block: 'nearest' })
+  }, [safeActiveIndex, open])
+
   const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'ArrowDown') {
       e.preventDefault()
@@ -277,6 +316,10 @@ export default function CommandPalette() {
       case 'app':
         return (
           <AppWindow className='h-4 w-4 shrink-0 text-stone-500 dark:text-stone-400' />
+        )
+      case 'tool':
+        return (
+          <Blocks className='h-4 w-4 shrink-0 text-lime-700 dark:text-lime-400' />
         )
       case 'nav':
         return (
@@ -336,111 +379,117 @@ export default function CommandPalette() {
         </span>
       )}
 
-      {/* Command Palette Modal */}
-      {open && (
-        <div
-          className='fixed inset-0 z-[100] flex items-start justify-center bg-stone-950/50 px-4 pt-[12vh] backdrop-blur-sm'
-          onClick={closePalette}
-          role='dialog'
-          aria-modal='true'
-          aria-label='全局命令面板'
-        >
+      {/* Command Palette Modal (Portal to body to escape header backdrop-filter containing block) */}
+      {open &&
+        typeof document !== 'undefined' &&
+        createPortal(
           <div
-            className='w-full max-w-xl overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-2xl dark:border-white/15 dark:bg-stone-900'
-            onClick={e => e.stopPropagation()}
+            className='fixed inset-0 z-[100] flex items-start justify-center bg-stone-950/50 px-4 pt-[12vh] backdrop-blur-sm'
+            onClick={closePalette}
+            role='dialog'
+            aria-modal='true'
+            aria-label='全局命令面板'
           >
-            {/* Search Input */}
-            <div className='flex items-center gap-3 border-b border-stone-200/80 px-4 py-3.5 dark:border-white/10'>
-              {isSearching ? (
-                <Loader2 className='h-4 w-4 shrink-0 animate-spin text-lime-600 dark:text-lime-400' />
-              ) : (
-                <Search className='h-4 w-4 shrink-0 text-stone-400' />
-              )}
-              <input
-                ref={inputRef}
-                type='text'
-                value={query}
-                onChange={e => {
-                  setQuery(e.target.value)
-                  setActiveIndex(0)
-                }}
-                onKeyDown={handleInputKeyDown}
-                placeholder='搜索文章、应用、页面或命令...'
-                className='flex-1 bg-transparent text-sm text-stone-900 placeholder-stone-400 focus:outline-none dark:text-stone-100 dark:placeholder-stone-500'
-              />
-              <button
-                type='button'
-                onClick={closePalette}
-                aria-label='关闭搜索面板'
-                className='inline-flex h-7 w-7 items-center justify-center rounded-md text-stone-400 transition-colors hover:bg-stone-100 hover:text-stone-700 dark:hover:bg-white/10 dark:hover:text-stone-200'
-              >
-                <X className='h-4 w-4' />
-              </button>
-            </div>
-
-            {/* Results */}
-            <div ref={listRef} className='max-h-[58vh] overflow-y-auto p-2'>
-              {groups.length === 0 ? (
-                <div className='py-10 text-center text-sm text-stone-500 dark:text-stone-400'>
-                  没有找到匹配的内容
-                </div>
-              ) : (
-                groups.map(([groupName, groupItems]) => (
-                  <div key={groupName} className='mb-2 last:mb-0'>
-                    <div className='code-font px-2.5 py-1.5 text-[10px] font-medium tracking-[0.14em] text-stone-400 dark:text-stone-500'>
-                      {groupName}
-                    </div>
-                    <ul className='space-y-0.5'>
-                      {groupItems.map(({ item, flatIndex }) => {
-                        const isActive = flatIndex === safeActiveIndex
-                        return (
-                          <li key={item.id}>
-                            <button
-                              type='button'
-                              onClick={item.action}
-                              onMouseEnter={() => setActiveIndex(flatIndex)}
-                              className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors ${
-                                isActive
-                                  ? 'bg-lime-100/75 text-stone-950 dark:bg-lime-950/50 dark:text-stone-100'
-                                  : 'text-stone-700 hover:bg-stone-100/80 dark:text-stone-300 dark:hover:bg-white/[0.05]'
-                              }`}
-                            >
-                              {renderIcon(item.icon)}
-                              <div className='min-w-0 flex-1'>
-                                <div className='truncate text-sm font-medium'>
-                                  {item.title}
-                                </div>
-                                {item.subtitle && (
-                                  <div className='truncate text-xs text-stone-500 dark:text-stone-400'>
-                                    {item.subtitle}
-                                  </div>
-                                )}
-                              </div>
-                              {isActive && (
-                                <ArrowRight className='h-3.5 w-3.5 shrink-0 text-lime-700 dark:text-lime-400' />
-                              )}
-                            </button>
-                          </li>
-                        )
-                      })}
-                    </ul>
-                  </div>
-                ))
-              )}
-            </div>
-
-            {/* Footer hints */}
-            <div className='flex items-center justify-between border-t border-stone-200/80 px-4 py-2 text-[11px] text-stone-400 dark:border-white/10 dark:text-stone-500'>
-              <div className='flex items-center gap-3'>
-                <span>↑↓ 选择</span>
-                <span>↵ 打开</span>
-                <span>ESC 关闭</span>
+            <div
+              className='w-full max-w-xl overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-2xl dark:border-white/15 dark:bg-stone-900'
+              onClick={e => e.stopPropagation()}
+            >
+              {/* Search Input */}
+              <div className='flex items-center gap-3 border-b border-stone-200/80 px-4 py-3.5 dark:border-white/10'>
+                {isSearching ? (
+                  <Loader2 className='h-4 w-4 shrink-0 animate-spin text-lime-600 dark:text-lime-400' />
+                ) : (
+                  <Search className='h-4 w-4 shrink-0 text-stone-400' />
+                )}
+                <input
+                  ref={inputRef}
+                  type='text'
+                  value={query}
+                  onChange={e => {
+                    setQuery(e.target.value)
+                    setActiveIndex(0)
+                  }}
+                  onKeyDown={handleInputKeyDown}
+                  placeholder='搜索文章、应用、页面或命令...'
+                  className='flex-1 bg-transparent text-sm text-stone-900 placeholder-stone-400 focus:outline-none dark:text-stone-100 dark:placeholder-stone-500'
+                />
+                <button
+                  type='button'
+                  onClick={closePalette}
+                  aria-label='关闭搜索面板'
+                  className='inline-flex h-7 w-7 items-center justify-center rounded-md text-stone-400 transition-colors hover:bg-stone-100 hover:text-stone-700 dark:hover:bg-white/10 dark:hover:text-stone-200'
+                >
+                  <X className='h-4 w-4' />
+                </button>
               </div>
-              <span className='code-font'>Talljack</span>
+
+              {/* Results */}
+              <div ref={listRef} className='max-h-[58vh] overflow-y-auto p-2'>
+                {groups.length === 0 ? (
+                  <div className='py-10 text-center text-sm text-stone-500 dark:text-stone-400'>
+                    没有找到匹配的内容
+                  </div>
+                ) : (
+                  groups.map(([groupName, groupItems]) => (
+                    <div key={groupName} className='mb-2 last:mb-0'>
+                      <div className='code-font px-2.5 py-1.5 text-[10px] font-medium tracking-[0.14em] text-stone-400 dark:text-stone-500'>
+                        {groupName}
+                      </div>
+                      <ul className='space-y-0.5'>
+                        {groupItems.map(({ item, flatIndex }) => {
+                          const isActive = flatIndex === safeActiveIndex
+                          return (
+                            <li key={item.id}>
+                              <button
+                                type='button'
+                                data-palette-active={
+                                  isActive ? 'true' : 'false'
+                                }
+                                onClick={item.action}
+                                onMouseEnter={() => setActiveIndex(flatIndex)}
+                                className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors ${
+                                  isActive
+                                    ? 'bg-lime-100/75 text-stone-950 dark:bg-lime-950/50 dark:text-stone-100'
+                                    : 'text-stone-700 hover:bg-stone-100/80 dark:text-stone-300 dark:hover:bg-white/[0.05]'
+                                }`}
+                              >
+                                {renderIcon(item.icon)}
+                                <div className='min-w-0 flex-1'>
+                                  <div className='truncate text-sm font-medium'>
+                                    {item.title}
+                                  </div>
+                                  {item.subtitle && (
+                                    <div className='truncate text-xs text-stone-500 dark:text-stone-400'>
+                                      {item.subtitle}
+                                    </div>
+                                  )}
+                                </div>
+                                {isActive && (
+                                  <ArrowRight className='h-3.5 w-3.5 shrink-0 text-lime-700 dark:text-lime-400' />
+                                )}
+                              </button>
+                            </li>
+                          )
+                        })}
+                      </ul>
+                    </div>
+                  ))
+                )}
+              </div>
+
+              {/* Footer hints */}
+              <div className='flex items-center justify-between border-t border-stone-200/80 px-4 py-2 text-[11px] text-stone-400 dark:border-white/10 dark:text-stone-500'>
+                <div className='flex items-center gap-3'>
+                  <span>↑↓ 选择</span>
+                  <span>↵ 打开</span>
+                  <span>ESC 关闭</span>
+                </div>
+                <span className='code-font'>Talljack</span>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </>
   )
 }

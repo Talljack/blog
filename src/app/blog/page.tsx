@@ -24,58 +24,55 @@ export default async function BlogPage() {
   ])
 
   return (
-    <main className='max-w-4xl mx-auto px-6 sm:px-8 pt-8 pb-16'>
-      {/* 页面标题和描述 - 简洁版本 */}
-      <div className='mb-8'>
-        <h1 className='heading-font text-xl font-semibold mb-2 text-gray-900 dark:text-gray-100'>
-          博客
-        </h1>
-        <p className='text-sm text-gray-600 dark:text-gray-400'>
-          共 {allPosts.length} 篇文章
-          {categories.length > 0 && ` · ${categories.length} 个主题`}
-          {seriesList.length > 0 && ` · ${seriesList.length} 个专栏`}
+    <div className='mx-auto max-w-5xl px-6 pb-20 sm:px-8'>
+      <header className='border-b border-stone-300/70 pb-10 pt-8 dark:border-white/10 md:pt-12'>
+        <p className='code-font text-xs font-medium tracking-[0.16em] text-stone-500 dark:text-stone-400'>
+          WRITING &amp; NOTES · {allPosts.length} ARTICLES
+          {seriesList.length > 0 ? ` · ${seriesList.length} SERIES` : ''}
         </p>
+        <h1 className='heading-font mt-3 text-3xl font-semibold tracking-[-0.02em] text-stone-950 dark:text-stone-100 sm:text-4xl'>
+          构建笔记与技术长文
+        </h1>
+        <p className='mt-4 max-w-2xl text-base leading-7 text-stone-600 dark:text-stone-300'>
+          围绕从零训练大模型、AI Agent 工程实践与独立 App
+          研发的真实记录——只写亲手跑过代码、有一手日志与数据支撑的复盘。
+        </p>
+      </header>
+
+      <div className='mt-10 max-w-3xl'>
+        {allPosts.length > 0 ? (
+          <BlogExplorer
+            posts={allPosts}
+            categories={categories}
+            seriesList={seriesList}
+          />
+        ) : (
+          <section className='py-16 text-center'>
+            <div className='space-y-3'>
+              <h2 className='heading-font text-lg font-medium text-stone-900 dark:text-stone-100'>
+                还没有文章
+              </h2>
+              <p className='mx-auto max-w-md text-sm leading-relaxed text-stone-600 dark:text-stone-400'>
+                这里将展示所有的博客文章，稍后再来查看。
+              </p>
+            </div>
+          </section>
+        )}
+
+        {allTags.length > 0 && (
+          <section className='mt-14 border-t border-stone-300/70 pt-10 dark:border-white/10'>
+            <div className='mb-4 flex items-baseline justify-between gap-3'>
+              <h2 className='heading-font text-sm font-semibold text-stone-950 dark:text-stone-100'>
+                全部标签
+              </h2>
+              <span className='code-font text-[11px] text-stone-400 dark:text-stone-500'>
+                {allTags.length} TAGS
+              </span>
+            </div>
+            <TagCloud maxTags={24} showCount={true} />
+          </section>
+        )}
       </div>
-
-      {/* 主题分类 + 系列专栏 + 文章列表（完整 SSR 输出） */}
-      {allPosts.length > 0 ? (
-        <BlogExplorer
-          posts={allPosts}
-          categories={categories}
-          seriesList={seriesList}
-        />
-      ) : (
-        <section className='text-center py-16'>
-          <div className='space-y-4'>
-            <h2 className='heading-font text-lg font-medium text-gray-900 dark:text-gray-100'>
-              还没有文章
-            </h2>
-            <p className='text-gray-600 dark:text-gray-400 text-sm leading-relaxed max-w-md mx-auto'>
-              这里将展示所有的博客文章。请稍后再来查看精彩内容。
-            </p>
-          </div>
-        </section>
-      )}
-
-      {/* 标签云 */}
-      {allTags.length > 0 && (
-        <div className='mt-12 pt-8 border-t border-gray-200 dark:border-gray-800'>
-          <h2 className='heading-font text-sm font-medium mb-4 text-gray-900 dark:text-gray-100'>
-            全部标签
-          </h2>
-          <TagCloud maxTags={20} />
-        </div>
-      )}
-
-      {/* 文章统计 */}
-      {allPosts.length > 0 && (
-        <div className='mt-8 pt-6 border-t border-gray-100 dark:border-gray-800/80 text-center'>
-          <p className='text-xs text-gray-500 dark:text-gray-500'>
-            共 {allPosts.length} 篇文章 · {categories.length} 个主题 ·{' '}
-            {allTags.length} 个标签
-          </p>
-        </div>
-      )}
-    </main>
+    </div>
   )
 }

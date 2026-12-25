@@ -176,7 +176,9 @@ _(白盒蒸馏有两个硬门槛：必须能拿到教师模型**最终输出层*
 
 论文（_Distilling the Knowledge in a Neural Network_, 2015）里的完整损失函数长这样：
 
-$$\mathcal{L}_{\text{总}} = \alpha \cdot \underbrace{\mathcal{L}_{\text{CE}}(\text{学生}, \text{硬标签})}_{\text{① 基本功：做对标准答案}} + (1 - \alpha) \cdot T^2 \cdot \underbrace{\mathcal{L}_{\text{KL}}\!\left(P_{\text{老师}}^{T} \,\|\, P_{\text{学生}}^{T}\right)}_{\text{② 学品味：模仿老师的概率分布}}$$
+$$
+\mathcal{L}_{\text{总}} = \alpha \cdot \underbrace{\mathcal{L}_{\text{CE}}(\text{学生}, \text{硬标签})}_{\text{① 基本功：做对标准答案}} + (1 - \alpha) \cdot T^2 \cdot \underbrace{\mathcal{L}_{\text{KL}}\!\left(P_{\text{老师}}^{T} \,\|\, P_{\text{学生}}^{T}\right)}_{\text{② 学品味：模仿老师的概率分布}}
+$$
 
 - **$\mathcal{L}_{\text{CE}}$（交叉熵 Loss）**：对照硬标签标准答案算罚分，兜底基本功不跑偏。
 - **$\mathcal{L}_{\text{KL}}$（KL 散度）**：衡量学生分布与老师分布的差异，越小说明学得越像。_(工程注：大词表生成任务里，传统 Forward KL 容易让学生为照顾长尾概率而变得「平庸发散」，现代 LLM 白盒蒸馏常改用 **Reverse KL** 让小模型更聚焦老师的高置信度主峰。)_

@@ -110,18 +110,18 @@ export default function BlogExplorer({
       {/* 主题分类 Tabs */}
       {categories.length > 0 && (
         <div className='mb-6'>
-          <div className='flex items-center gap-1.5 text-xs font-medium text-gray-500 dark:text-gray-400 mb-3'>
-            <FolderOpen className='w-3.5 h-3.5' />
+          <div className='mb-3 flex items-center gap-1.5 text-xs font-medium text-stone-500 dark:text-stone-400'>
+            <FolderOpen className='h-3.5 w-3.5' />
             <span>主题分类</span>
           </div>
           <div className='flex flex-wrap gap-2'>
             <button
               type='button'
               onClick={() => updateFilter({})}
-              className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${
+              className={`rounded-full border px-3.5 py-1.5 text-xs transition-colors ${
                 !activeCategory && !activeSeries
-                  ? 'bg-stone-950 text-white border-stone-950 dark:bg-lime-300 dark:text-stone-950 dark:border-lime-300 font-medium'
-                  : 'bg-transparent text-stone-600 dark:text-stone-400 border-stone-200 dark:border-white/10 hover:border-stone-400 dark:hover:border-white/25'
+                  ? 'border-stone-950 bg-stone-950 font-medium text-white dark:border-lime-300 dark:bg-lime-300 dark:text-stone-950'
+                  : 'border-stone-200/90 bg-transparent text-stone-600 hover:border-stone-400 hover:text-stone-950 dark:border-white/10 dark:text-stone-400 dark:hover:border-white/25 dark:hover:text-stone-100'
               }`}
             >
               全部 ({posts.length})
@@ -135,10 +135,10 @@ export default function BlogExplorer({
                   onClick={() =>
                     updateFilter(isActive ? {} : { category: cat.name })
                   }
-                  className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${
+                  className={`rounded-full border px-3.5 py-1.5 text-xs transition-colors ${
                     isActive
-                      ? 'bg-stone-950 text-white border-stone-950 dark:bg-lime-300 dark:text-stone-950 dark:border-lime-300 font-medium'
-                      : 'bg-transparent text-stone-600 dark:text-stone-400 border-stone-200 dark:border-white/10 hover:border-stone-400 dark:hover:border-white/25'
+                      ? 'border-stone-950 bg-stone-950 font-medium text-white dark:border-lime-300 dark:bg-lime-300 dark:text-stone-950'
+                      : 'border-stone-200/90 bg-transparent text-stone-600 hover:border-stone-400 hover:text-stone-950 dark:border-white/10 dark:text-stone-400 dark:hover:border-white/25 dark:hover:text-stone-100'
                   }`}
                 >
                   {cat.name} ({cat.count})
@@ -151,12 +151,12 @@ export default function BlogExplorer({
 
       {/* 系列专栏卡片 */}
       {seriesList.length > 0 && (
-        <div className='mb-8 pb-6 border-b border-gray-200 dark:border-gray-800'>
-          <div className='flex items-center gap-1.5 text-xs font-medium text-gray-500 dark:text-gray-400 mb-3'>
-            <BookOpen className='w-3.5 h-3.5' />
+        <div className='mb-8 border-b border-stone-200/80 pb-7 dark:border-white/10'>
+          <div className='mb-3 flex items-center gap-1.5 text-xs font-medium text-stone-500 dark:text-stone-400'>
+            <BookOpen className='h-3.5 w-3.5' />
             <span>系列专栏</span>
           </div>
-          <div className='grid grid-cols-1 sm:grid-cols-2 gap-3'>
+          <div className='grid grid-cols-1 gap-3 sm:grid-cols-2'>
             {seriesList.map(series => {
               const isActive = activeSeries === series.name
               const latestPost = series.posts[series.posts.length - 1]
@@ -167,22 +167,28 @@ export default function BlogExplorer({
                   onClick={() =>
                     updateFilter(isActive ? {} : { series: series.name })
                   }
-                  className={`text-left p-3.5 rounded-xl border transition-all ${
+                  className={`rounded-xl border p-4 text-left transition-all ${
                     isActive
-                      ? 'border-gray-900 dark:border-gray-200 bg-gray-50 dark:bg-gray-900/60'
-                      : 'border-gray-200 dark:border-gray-800 hover:border-gray-400 dark:hover:border-gray-600'
+                      ? 'border-lime-500/80 bg-lime-50/70 shadow-sm dark:border-lime-400/50 dark:bg-lime-950/30'
+                      : 'border-stone-200/80 bg-stone-50/70 hover:border-stone-300 hover:bg-white dark:border-white/10 dark:bg-white/[0.025] dark:hover:border-white/20 dark:hover:bg-white/[0.05]'
                   }`}
                 >
-                  <div className='flex items-center justify-between gap-2 mb-1'>
-                    <span className='heading-font text-sm font-semibold text-gray-900 dark:text-gray-100 truncate'>
+                  <div className='mb-1.5 flex items-center justify-between gap-2'>
+                    <span className='heading-font truncate text-sm font-semibold text-stone-950 dark:text-stone-100'>
                       {series.name}
                     </span>
-                    <span className='text-[11px] px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 shrink-0'>
+                    <span
+                      className={`code-font shrink-0 rounded-full px-2 py-0.5 text-[11px] ${
+                        isActive
+                          ? 'bg-lime-200/80 font-medium text-lime-950 dark:bg-lime-400/20 dark:text-lime-300'
+                          : 'bg-stone-200/70 text-stone-600 dark:bg-white/10 dark:text-stone-300'
+                      }`}
+                    >
                       已更 {series.count} 篇
                     </span>
                   </div>
                   {latestPost && (
-                    <p className='text-xs text-gray-500 dark:text-gray-400 line-clamp-1'>
+                    <p className='line-clamp-1 text-xs text-stone-500 dark:text-stone-400'>
                       最新：{latestPost.title}
                     </p>
                   )}
@@ -312,13 +318,15 @@ export default function BlogExplorer({
                 post={post}
                 showDescription={true}
                 initialViews={viewsMap ? (viewsMap[post.slug] ?? 0) : null}
+                onSelectCategory={cat => updateFilter({ category: cat })}
+                onSelectSeries={ser => updateFilter({ series: ser })}
               />
             ))}
           </div>
         </section>
       ) : (
-        <section className='text-center py-12'>
-          <p className='text-gray-500 dark:text-gray-400 text-sm'>
+        <section className='py-12 text-center'>
+          <p className='text-sm text-stone-500 dark:text-stone-400'>
             当前筛选条件下暂无文章。
           </p>
         </section>

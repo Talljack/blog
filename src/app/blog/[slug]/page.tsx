@@ -10,6 +10,7 @@ import {
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import 'katex/dist/katex.min.css'
 import ArticleEnhancer from '@/components/ArticleEnhancer'
 import Comments from '@/components/Comments'
 import CopyLinkButton from '@/components/CopyLinkButton'
@@ -152,360 +153,368 @@ export default async function PostPage({ params }: PostPageProps) {
       ? allPosts[currentGlobalIndex + 1]
       : null
 
+  const hasToc =
+    Boolean(post.tableOfContents) && (post.tableOfContents?.length ?? 0) > 0
+
   return (
     <>
       <StructuredData type='article' data={post} />
-      <div className='min-h-screen relative'>
-        {/* TOC Sidebar - Fixed Desktop Only */}
-        {post.tableOfContents && post.tableOfContents.length > 0 && (
-          <aside className='hidden xl:block fixed right-4 top-20 w-64 z-30'>
-            <div className='sticky top-20'>
-              <TableOfContents
-                content={post.content}
-                position='static'
-                className=''
-              />
-            </div>
-          </aside>
-        )}
-
-        {/* Main Container */}
-        <div className='max-w-3xl mx-auto px-6 pt-8 pb-16 xl:max-w-5xl xl:pr-72'>
-          {/* Main Content */}
-          <div className='max-w-3xl mx-auto xl:mx-0'>
-            {/* 返回链接 - 简洁优雅 */}
-            <div className='mb-8'>
-              <Link
-                href='/blog'
-                className='inline-flex items-center text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors group'
-              >
-                <ArrowLeft className='w-4 h-4 mr-2 group-hover:-translate-x-0.5 transition-transform' />
-                返回博客
-              </Link>
-            </div>
-
-            {/* 文章头部 */}
-            <header className='mb-8'>
-              {/* 主题分类与系列专栏 */}
-              {(post.category || post.series) && (
-                <div className='flex flex-wrap items-center gap-2 mb-3'>
-                  {post.category && (
-                    <Link
-                      href={`/blog?category=${encodeURIComponent(post.category)}`}
-                      className='text-xs font-medium px-2.5 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors'
-                    >
-                      {post.category}
-                    </Link>
-                  )}
-                  {post.series && (
-                    <Link
-                      href={`/blog?series=${encodeURIComponent(post.series)}`}
-                      className='inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-lime-100/80 dark:bg-lime-950/50 text-lime-800 dark:text-lime-300 border border-lime-200 dark:border-lime-900 hover:bg-lime-200/70 dark:hover:bg-lime-900/60 transition-colors'
-                    >
-                      <BookOpen className='w-3.5 h-3.5' />
-                      <span>
-                        {post.series}
-                        {post.seriesOrder !== undefined
-                          ? ` · 第 ${post.seriesOrder} 篇`
-                          : ''}
-                      </span>
-                    </Link>
-                  )}
-                </div>
-              )}
-
-              {/* 文章标题 */}
-              <h1 className='heading-font text-2xl md:text-3xl font-semibold leading-tight mb-4 text-gray-900 dark:text-gray-100'>
-                {post.title}
-              </h1>
-
-              {/* 文章描述 */}
-              {post.description && (
-                <p className='text-gray-600 dark:text-gray-400 text-base leading-relaxed mb-6'>
-                  {post.description}
-                </p>
-              )}
-
-              {/* 文章元信息 - 优雅排版 */}
-              <div className='flex flex-wrap items-center gap-4 text-sm text-gray-500 dark:text-gray-500 mb-6'>
-                <div className='flex items-center gap-1'>
-                  <Calendar className='w-4 h-4' />
-                  <time dateTime={post.date}>
-                    {formatDateChinese(post.date)}
-                  </time>
-                </div>
-
-                {post.readTime && (
-                  <div className='flex items-center gap-1'>
-                    <Clock className='w-4 h-4' />
-                    <span>{post.readTime} 分钟阅读</span>
-                  </div>
-                )}
-
-                {post.author && (
-                  <div className='flex items-center gap-1'>
-                    <User className='w-4 h-4' />
-                    <span>{post.author}</span>
-                  </div>
-                )}
-
-                {/* 字数统计 */}
-                <div className='flex items-center gap-1'>
-                  <span>约 {post.wordCount.toLocaleString()} 字</span>
-                </div>
-
-                {/* 浏览量统计（低于阈值时自动隐藏，仅在后台累计） */}
-                <ViewCounter
-                  slug={post.slug}
-                  increment={true}
-                  showLeadingDot={true}
-                />
+      <div className='relative min-h-screen'>
+        <div className='mx-auto max-w-5xl px-6 pb-20 pt-8 sm:px-8'>
+          <div
+            className={
+              hasToc
+                ? 'xl:grid xl:grid-cols-[minmax(0,1fr)_15.5rem] xl:items-start xl:gap-12'
+                : 'max-w-3xl'
+            }
+          >
+            {/* Main Content Column */}
+            <div className='min-w-0 max-w-3xl'>
+              {/* 返回链接 */}
+              <div className='mb-8'>
+                <Link
+                  href='/blog'
+                  className='group inline-flex items-center text-sm text-stone-500 transition-colors hover:text-stone-950 dark:text-stone-400 dark:hover:text-stone-100'
+                >
+                  <ArrowLeft className='mr-2 h-4 w-4 transition-transform group-hover:-translate-x-0.5' />
+                  返回博客
+                </Link>
               </div>
 
-              {/* 标签 */}
-              {post.tags && post.tags.length > 0 && (
-                <div className='flex items-center gap-2 flex-wrap'>
-                  <Tag className='w-4 h-4 text-gray-400' />
-                  {post.tags.map(tag => (
-                    <Link
-                      key={tag}
-                      href={`/tag/${encodeURIComponent(tag)}`}
-                      className='tag hover:opacity-80 transition-opacity'
-                    >
-                      {tag}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </header>
-
-            {/* 优雅的分割线 */}
-            <div className='elegant-divider mb-8' />
-
-            {/* 文章内容 - 专注阅读模式（含代码高亮复制 + 配图灯箱） */}
-            <ArticleEnhancer html={post.content} />
-
-            {/* 系列专栏目录与上下篇导航 */}
-            {post.series && seriesPosts.length > 0 && (
-              <section className='mt-10 p-5 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50/70 dark:bg-gray-900/40'>
-                <div className='flex items-center justify-between gap-2 mb-3'>
-                  <Link
-                    href={`/blog?series=${encodeURIComponent(post.series)}`}
-                    className='inline-flex items-center gap-2 heading-font text-sm font-semibold text-gray-900 dark:text-gray-100 hover:underline'
-                  >
-                    <BookOpen className='w-4 h-4 text-lime-600 dark:text-lime-400' />
-                    <span>系列专栏：{post.series}</span>
-                  </Link>
-                  <span className='text-xs text-gray-500 dark:text-gray-400'>
-                    第 {currentSeriesIndex + 1} / {seriesPosts.length} 篇
-                  </span>
-                </div>
-
-                <ol className='space-y-1.5 text-sm'>
-                  {seriesPosts.map((item, idx) => {
-                    const isCurrent = item.slug === post.slug
-                    return (
-                      <li key={item.slug} className='flex items-baseline gap-2'>
-                        <span className='text-xs font-mono text-gray-400 w-5 shrink-0'>
-                          {String(item.seriesOrder ?? idx + 1).padStart(2, '0')}
-                        </span>
-                        {isCurrent ? (
-                          <span className='font-medium text-gray-900 dark:text-gray-100'>
-                            {item.title}
-                            <span className='ml-2 text-[11px] px-1.5 py-0.5 rounded bg-lime-100 dark:bg-lime-950/60 text-lime-800 dark:text-lime-300'>
-                              当前阅读
-                            </span>
-                          </span>
-                        ) : (
-                          <Link
-                            href={`/blog/${item.slug}`}
-                            className='text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors'
-                          >
-                            {item.title}
-                          </Link>
-                        )}
-                      </li>
-                    )
-                  })}
-                </ol>
-
-                {(prevSeriesPost || nextSeriesPost) && (
-                  <div className='mt-4 pt-3 border-t border-gray-200 dark:border-gray-800 flex items-center justify-between gap-4 text-xs'>
-                    {prevSeriesPost ? (
+              {/* 文章头部 */}
+              <header className='mb-8'>
+                {/* 主题分类与系列专栏 */}
+                {(post.category || post.series) && (
+                  <div className='mb-3.5 flex flex-wrap items-center gap-2'>
+                    {post.category && (
                       <Link
-                        href={`/blog/${prevSeriesPost.slug}`}
-                        className='inline-flex items-center gap-1.5 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 truncate'
+                        href={`/blog?category=${encodeURIComponent(post.category)}`}
+                        className='rounded-full border border-stone-200/80 bg-stone-100/80 px-2.5 py-1 text-xs font-medium text-stone-700 transition-colors hover:border-stone-300 hover:bg-stone-200/70 dark:border-white/10 dark:bg-white/[0.06] dark:text-stone-300 dark:hover:border-white/20 dark:hover:bg-white/[0.12]'
                       >
-                        <ArrowLeft className='w-3.5 h-3.5 shrink-0' />
-                        <span className='truncate'>
-                          上一篇：{prevSeriesPost.title}
+                        {post.category}
+                      </Link>
+                    )}
+                    {post.series && (
+                      <Link
+                        href={`/blog?series=${encodeURIComponent(post.series)}`}
+                        className='inline-flex items-center gap-1.5 rounded-full border border-lime-300/70 bg-lime-100/75 px-2.5 py-1 text-xs font-medium text-lime-900 transition-colors hover:bg-lime-200/75 dark:border-lime-500/30 dark:bg-lime-950/50 dark:text-lime-300 dark:hover:bg-lime-900/60'
+                      >
+                        <BookOpen className='h-3.5 w-3.5' />
+                        <span>
+                          {post.series}
+                          {post.seriesOrder !== undefined
+                            ? ` · 第 ${post.seriesOrder} 篇`
+                            : ''}
+                        </span>
+                      </Link>
+                    )}
+                  </div>
+                )}
+
+                {/* 文章标题 */}
+                <h1 className='heading-font mb-4 text-balance text-2xl font-semibold leading-tight tracking-[-0.018em] text-stone-950 dark:text-stone-100 md:text-[2.1rem] md:leading-[1.24]'>
+                  {post.title}
+                </h1>
+
+                {/* 文章描述 */}
+                {post.description && (
+                  <p className='mb-6 text-base leading-relaxed text-stone-600 dark:text-stone-300'>
+                    {post.description}
+                  </p>
+                )}
+
+                {/* 文章元信息 */}
+                <div className='mb-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-stone-500 dark:text-stone-400'>
+                  <div className='flex items-center gap-1.5'>
+                    <Calendar className='h-4 w-4 text-stone-400 dark:text-stone-500' />
+                    <time dateTime={post.date} className='tabular-nums'>
+                      {formatDateChinese(post.date)}
+                    </time>
+                  </div>
+
+                  {post.readTime && (
+                    <div className='flex items-center gap-1.5'>
+                      <Clock className='h-4 w-4 text-stone-400 dark:text-stone-500' />
+                      <span className='tabular-nums'>
+                        {post.readTime} 分钟阅读
+                      </span>
+                    </div>
+                  )}
+
+                  {post.author && (
+                    <div className='flex items-center gap-1.5'>
+                      <User className='h-4 w-4 text-stone-400 dark:text-stone-500' />
+                      <span>{post.author}</span>
+                    </div>
+                  )}
+
+                  <div className='flex items-center gap-1'>
+                    <span className='tabular-nums'>
+                      约 {post.wordCount.toLocaleString()} 字
+                    </span>
+                  </div>
+
+                  <ViewCounter
+                    slug={post.slug}
+                    increment={true}
+                    showLeadingDot={true}
+                  />
+                </div>
+
+                {/* 标签 */}
+                {post.tags && post.tags.length > 0 && (
+                  <div className='flex flex-wrap items-center gap-1.5'>
+                    <Tag className='mr-0.5 h-3.5 w-3.5 text-stone-400 dark:text-stone-500' />
+                    {post.tags.map(tag => (
+                      <Link
+                        key={tag}
+                        href={`/tag/${encodeURIComponent(tag)}`}
+                        className='inline-flex items-center rounded-md bg-stone-100/90 px-2.5 py-1 text-xs font-medium text-stone-600 transition-colors hover:bg-stone-200/80 hover:text-stone-950 dark:bg-white/[0.06] dark:text-stone-300 dark:hover:bg-white/[0.12] dark:hover:text-white'
+                      >
+                        {tag}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </header>
+
+              {/* 分割线 */}
+              <div className='mb-8 border-t border-stone-200/80 dark:border-white/10' />
+
+              {/* 文章内容（代码高亮复制 + 配图灯箱 + 折叠块 + 数学公式） */}
+              <ArticleEnhancer html={post.content} />
+
+              {/* 系列专栏目录与上下篇导航 */}
+              {post.series && seriesPosts.length > 0 && (
+                <section className='mt-12 rounded-2xl border border-stone-200/80 bg-stone-50/70 p-5 dark:border-white/10 dark:bg-white/[0.025]'>
+                  <div className='mb-3.5 flex items-center justify-between gap-2'>
+                    <Link
+                      href={`/blog?series=${encodeURIComponent(post.series)}`}
+                      className='heading-font inline-flex items-center gap-2 text-sm font-semibold text-stone-950 hover:underline dark:text-stone-100'
+                    >
+                      <BookOpen className='h-4 w-4 text-lime-600 dark:text-lime-400' />
+                      <span>系列专栏：{post.series}</span>
+                    </Link>
+                    <span className='code-font text-xs tabular-nums text-stone-500 dark:text-stone-400'>
+                      第 {currentSeriesIndex + 1} / {seriesPosts.length} 篇
+                    </span>
+                  </div>
+
+                  <ol className='space-y-2 text-sm'>
+                    {seriesPosts.map((item, idx) => {
+                      const isCurrent = item.slug === post.slug
+                      return (
+                        <li
+                          key={item.slug}
+                          className='flex items-baseline gap-2.5'
+                        >
+                          <span className='code-font w-5 shrink-0 text-xs tabular-nums text-stone-400 dark:text-stone-500'>
+                            {String(item.seriesOrder ?? idx + 1).padStart(
+                              2,
+                              '0'
+                            )}
+                          </span>
+                          {isCurrent ? (
+                            <span className='font-medium text-stone-950 dark:text-stone-100'>
+                              {item.title}
+                              <span className='ml-2 rounded bg-lime-100/80 px-1.5 py-0.5 text-[11px] text-lime-900 dark:bg-lime-950/60 dark:text-lime-300'>
+                                当前阅读
+                              </span>
+                            </span>
+                          ) : (
+                            <Link
+                              href={`/blog/${item.slug}`}
+                              className='text-stone-600 transition-colors hover:text-stone-950 dark:text-stone-400 dark:hover:text-stone-100'
+                            >
+                              {item.title}
+                            </Link>
+                          )}
+                        </li>
+                      )
+                    })}
+                  </ol>
+
+                  {(prevSeriesPost || nextSeriesPost) && (
+                    <div className='mt-4 flex items-center justify-between gap-4 border-t border-stone-200/80 pt-3.5 text-xs dark:border-white/10'>
+                      {prevSeriesPost ? (
+                        <Link
+                          href={`/blog/${prevSeriesPost.slug}`}
+                          className='inline-flex items-center gap-1.5 truncate text-stone-600 transition-colors hover:text-stone-950 dark:text-stone-400 dark:hover:text-stone-100'
+                        >
+                          <ArrowLeft className='h-3.5 w-3.5 shrink-0' />
+                          <span className='truncate'>
+                            上一篇：{prevSeriesPost.title}
+                          </span>
+                        </Link>
+                      ) : (
+                        <span />
+                      )}
+                      {nextSeriesPost ? (
+                        <Link
+                          href={`/blog/${nextSeriesPost.slug}`}
+                          className='ml-auto inline-flex items-center gap-1.5 truncate text-stone-600 transition-colors hover:text-stone-950 dark:text-stone-400 dark:hover:text-stone-100'
+                        >
+                          <span className='truncate'>
+                            下一篇：{nextSeriesPost.title}
+                          </span>
+                          <ArrowRight className='h-3.5 w-3.5 shrink-0' />
+                        </Link>
+                      ) : null}
+                    </div>
+                  )}
+                </section>
+              )}
+
+              {/* 非系列文章的按时间上一篇 / 下一篇导航 */}
+              {(!post.series || seriesPosts.length <= 1) &&
+                (olderPost || newerPost) && (
+                  <nav
+                    aria-label='文章上下篇导航'
+                    className='mt-10 grid gap-3 sm:grid-cols-2'
+                  >
+                    {olderPost ? (
+                      <Link
+                        href={`/blog/${olderPost.slug}`}
+                        className='group flex flex-col rounded-xl border border-stone-200/80 bg-stone-50/70 p-4 transition-colors hover:border-stone-300 hover:bg-white dark:border-white/10 dark:bg-white/[0.025] dark:hover:border-white/20 dark:hover:bg-white/[0.05]'
+                      >
+                        <span className='inline-flex items-center gap-1 text-xs text-stone-500 dark:text-stone-400'>
+                          <ArrowLeft className='h-3.5 w-3.5' />
+                          上一篇
+                        </span>
+                        <span className='mt-1.5 line-clamp-1 text-sm font-medium text-stone-900 transition-colors group-hover:text-lime-700 dark:text-stone-100 dark:group-hover:text-lime-300'>
+                          {olderPost.title}
                         </span>
                       </Link>
                     ) : (
-                      <span />
+                      <div />
                     )}
-                    {nextSeriesPost ? (
+                    {newerPost ? (
                       <Link
-                        href={`/blog/${nextSeriesPost.slug}`}
-                        className='inline-flex items-center gap-1.5 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 truncate ml-auto'
+                        href={`/blog/${newerPost.slug}`}
+                        className='group flex flex-col items-end rounded-xl border border-stone-200/80 bg-stone-50/70 p-4 text-right transition-colors hover:border-stone-300 hover:bg-white dark:border-white/10 dark:bg-white/[0.025] dark:hover:border-white/20 dark:hover:bg-white/[0.05]'
                       >
-                        <span className='truncate'>
-                          下一篇：{nextSeriesPost.title}
+                        <span className='inline-flex items-center gap-1 text-xs text-stone-500 dark:text-stone-400'>
+                          下一篇
+                          <ArrowRight className='h-3.5 w-3.5' />
                         </span>
-                        <ArrowRight className='w-3.5 h-3.5 shrink-0' />
+                        <span className='mt-1.5 line-clamp-1 text-sm font-medium text-stone-900 transition-colors group-hover:text-lime-700 dark:text-stone-100 dark:group-hover:text-lime-300'>
+                          {newerPost.title}
+                        </span>
                       </Link>
                     ) : null}
-                  </div>
+                  </nav>
                 )}
-              </section>
-            )}
 
-            {/* 非系列文章的按时间上一篇 / 下一篇导航 */}
-            {(!post.series || seriesPosts.length <= 1) &&
-              (olderPost || newerPost) && (
-                <nav
-                  aria-label='文章上下篇导航'
-                  className='mt-10 grid gap-3 sm:grid-cols-2'
-                >
-                  {olderPost ? (
-                    <Link
-                      href={`/blog/${olderPost.slug}`}
-                      className='group flex flex-col rounded-xl border border-stone-200/80 bg-stone-50/70 p-4 transition-colors hover:border-stone-300 hover:bg-white dark:border-white/10 dark:bg-white/[0.025] dark:hover:border-white/20 dark:hover:bg-white/[0.05]'
-                    >
-                      <span className='inline-flex items-center gap-1 text-xs text-stone-500 dark:text-stone-400'>
-                        <ArrowLeft className='h-3.5 w-3.5' />
-                        上一篇
-                      </span>
-                      <span className='mt-1.5 line-clamp-1 text-sm font-medium text-stone-900 transition-colors group-hover:text-lime-700 dark:text-stone-100 dark:group-hover:text-lime-300'>
-                        {olderPost.title}
-                      </span>
+              {/* 文章底部信息 */}
+              <footer className='mt-12 border-t border-stone-200/80 pt-8 dark:border-white/10'>
+                <div className='flex flex-col space-y-4'>
+                  <div className='text-sm text-stone-500 dark:text-stone-400'>
+                    <p>
+                      发布于{' '}
+                      <time dateTime={post.date}>
+                        {formatDateChinese(post.date)}
+                      </time>
+                      {post.author && <span> · 作者：{post.author}</span>}
+                    </p>
+                  </div>
+
+                  {/* 返回链接与互动操作栏（移动端自动折行） */}
+                  <div className='flex flex-wrap items-center justify-between gap-3'>
+                    <Link href='/blog' className='elegant-button'>
+                      <ArrowLeft className='mr-2 h-4 w-4' />
+                      更多博客
                     </Link>
-                  ) : (
-                    <div />
-                  )}
-                  {newerPost ? (
-                    <Link
-                      href={`/blog/${newerPost.slug}`}
-                      className='group flex flex-col items-end rounded-xl border border-stone-200/80 bg-stone-50/70 p-4 text-right transition-colors hover:border-stone-300 hover:bg-white dark:border-white/10 dark:bg-white/[0.025] dark:hover:border-white/20 dark:hover:bg-white/[0.05]'
-                    >
-                      <span className='inline-flex items-center gap-1 text-xs text-stone-500 dark:text-stone-400'>
-                        下一篇
-                        <ArrowRight className='h-3.5 w-3.5' />
-                      </span>
-                      <span className='mt-1.5 line-clamp-1 text-sm font-medium text-stone-900 transition-colors group-hover:text-lime-700 dark:text-stone-100 dark:group-hover:text-lime-300'>
-                        {newerPost.title}
-                      </span>
-                    </Link>
-                  ) : null}
-                </nav>
+
+                    <div className='flex flex-wrap items-center gap-2'>
+                      <LikeButton slug={post.slug} />
+                      {post.rawContent && (
+                        <CopyMarkdownButton
+                          title={post.title}
+                          slug={post.slug}
+                          markdown={post.rawContent}
+                        />
+                      )}
+                      <CopyLinkButton />
+                      <a
+                        href={`https://x.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(`${siteConfig.url}/blog/${post.slug}`)}&via=Talljackcv`}
+                        target='_blank'
+                        rel='noopener noreferrer'
+                        aria-label='分享到 X'
+                        title='分享到 X'
+                        className='inline-flex h-9 w-9 items-center justify-center rounded-lg border border-stone-200 text-stone-500 transition-colors hover:border-stone-300 hover:bg-stone-100 hover:text-stone-900 dark:border-white/10 dark:text-stone-400 dark:hover:border-white/20 dark:hover:bg-white/[0.06] dark:hover:text-stone-100'
+                      >
+                        <svg
+                          className='h-4 w-4'
+                          viewBox='0 0 24 24'
+                          fill='currentColor'
+                          aria-hidden='true'
+                        >
+                          <path d='M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z' />
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </footer>
+
+              {/* 文章底部订阅卡 */}
+              <div className='mt-10'>
+                <Newsletter
+                  variant='card'
+                  title='喜欢这篇？订阅后续更新'
+                  description='新文章发布时发一封干净的邮件，不发垃圾内容，随时可退订。'
+                />
+              </div>
+
+              {/* 相关文章推荐 */}
+              {relatedPosts.length > 0 && (
+                <section className='mt-10 border-t border-stone-200/80 pt-8 dark:border-white/10'>
+                  <h2 className='heading-font mb-4 text-sm font-semibold text-stone-900 dark:text-stone-100'>
+                    继续阅读
+                  </h2>
+                  <div className='grid gap-3 sm:grid-cols-3'>
+                    {relatedPosts.map(rel => (
+                      <Link
+                        key={rel.slug}
+                        href={`/blog/${rel.slug}`}
+                        className='group flex flex-col justify-between rounded-xl border border-stone-200/80 bg-stone-50/70 p-4 transition-colors hover:border-stone-300 hover:bg-white dark:border-white/10 dark:bg-white/[0.025] dark:hover:border-white/20 dark:hover:bg-white/[0.05]'
+                      >
+                        <div>
+                          {rel.category && (
+                            <span className='code-font text-[10px] text-lime-700 dark:text-lime-400'>
+                              {rel.category}
+                            </span>
+                          )}
+                          <h3 className='mt-1 line-clamp-2 text-sm font-medium text-stone-900 transition-colors group-hover:text-lime-700 dark:text-stone-100 dark:group-hover:text-lime-300'>
+                            {rel.title}
+                          </h3>
+                        </div>
+                        <p className='mt-3 text-[11px] text-stone-500 dark:text-stone-400'>
+                          {formatDateChinese(rel.date)} · {rel.readTime} 分钟
+                        </p>
+                      </Link>
+                    ))}
+                  </div>
+                </section>
               )}
 
-            {/* 文章底部信息 */}
-            <footer className='mt-12 pt-8 border-t border-gray-200 dark:border-gray-800'>
-              <div className='flex flex-col space-y-4'>
-                {/* 文章发布信息 */}
-                <div className='text-sm text-gray-500 dark:text-gray-500'>
-                  <p>
-                    发布于{' '}
-                    <time dateTime={post.date}>
-                      {formatDateChinese(post.date)}
-                    </time>
-                    {post.author && <span> · 作者：{post.author}</span>}
-                  </p>
-                </div>
-
-                {/* 返回链接与互动操作栏（移动端自动折行） */}
-                <div className='flex flex-wrap items-center justify-between gap-3'>
-                  <Link href='/blog' className='elegant-button'>
-                    <ArrowLeft className='w-4 h-4 mr-2' />
-                    更多博客
-                  </Link>
-
-                  <div className='flex flex-wrap items-center gap-2'>
-                    <LikeButton slug={post.slug} />
-                    {post.rawContent && (
-                      <CopyMarkdownButton
-                        title={post.title}
-                        slug={post.slug}
-                        markdown={post.rawContent}
-                      />
-                    )}
-                    <CopyLinkButton />
-                    <a
-                      href={`https://x.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(`${siteConfig.url}/blog/${post.slug}`)}&via=Talljackcv`}
-                      target='_blank'
-                      rel='noopener noreferrer'
-                      aria-label='分享到 X'
-                      title='分享到 X'
-                      className='inline-flex items-center justify-center rounded-lg border border-stone-200/80 bg-white/70 p-2 text-stone-600 transition-colors hover:border-stone-300 hover:text-stone-950 dark:border-white/10 dark:bg-white/[0.04] dark:text-stone-300 dark:hover:border-white/25 dark:hover:text-white'
-                    >
-                      <svg
-                        className='h-4 w-4'
-                        viewBox='0 0 24 24'
-                        fill='currentColor'
-                        aria-hidden='true'
-                      >
-                        <path d='M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z' />
-                      </svg>
-                    </a>
-                  </div>
-                </div>
+              {/* 评论系统 */}
+              <div className='mt-12 border-t border-stone-200/80 pt-8 dark:border-white/10'>
+                <Comments slug={post.slug} title={post.title} />
               </div>
-            </footer>
-
-            {/* 文章底部订阅卡 */}
-            <div className='mt-10'>
-              <Newsletter
-                variant='card'
-                title='喜欢这篇？订阅后续更新'
-                description='新文章发布时发一封干净的邮件，不发垃圾内容，随时可退订。'
-              />
             </div>
 
-            {/* 相关文章推荐 */}
-            {relatedPosts.length > 0 && (
-              <section className='mt-10 pt-8 border-t border-stone-200/80 dark:border-white/10'>
-                <h2 className='heading-font text-sm font-semibold text-stone-900 dark:text-stone-100 mb-4'>
-                  继续阅读
-                </h2>
-                <div className='grid gap-3 sm:grid-cols-3'>
-                  {relatedPosts.map(rel => (
-                    <Link
-                      key={rel.slug}
-                      href={`/blog/${rel.slug}`}
-                      className='group flex flex-col justify-between rounded-xl border border-stone-200/80 bg-stone-50/70 p-4 transition-colors hover:border-stone-300 hover:bg-white dark:border-white/10 dark:bg-white/[0.025] dark:hover:border-white/20 dark:hover:bg-white/[0.05]'
-                    >
-                      <div>
-                        {rel.category && (
-                          <span className='code-font text-[10px] text-lime-700 dark:text-lime-400'>
-                            {rel.category}
-                          </span>
-                        )}
-                        <h3 className='mt-1 line-clamp-2 text-sm font-medium text-stone-900 transition-colors group-hover:text-lime-700 dark:text-stone-100 dark:group-hover:text-lime-300'>
-                          {rel.title}
-                        </h3>
-                      </div>
-                      <p className='mt-3 text-[11px] text-stone-500 dark:text-stone-400'>
-                        {formatDateChinese(rel.date)} · {rel.readTime} 分钟
-                      </p>
-                    </Link>
-                  ))}
-                </div>
-              </section>
+            {/* TOC Sidebar - Sticky inside editorial grid on xl+ */}
+            {hasToc && (
+              <aside className='hidden xl:block sticky top-24'>
+                <TableOfContents content={post.content} position='static' />
+              </aside>
             )}
-
-            {/* 评论系统 */}
-            <div className='mt-12'>
-              <div className='elegant-divider mb-8' />
-              <Comments slug={post.slug} title={post.title} />
-            </div>
           </div>
         </div>
 
         {/* Mobile TOC */}
-        {post.tableOfContents && post.tableOfContents.length > 0 && (
-          <MobileTableOfContents content={post.content} />
-        )}
+        {hasToc && <MobileTableOfContents content={post.content} />}
       </div>
     </>
   )

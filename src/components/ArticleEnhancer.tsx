@@ -91,7 +91,7 @@ export default function ArticleEnhancer({ html }: ArticleEnhancerProps) {
 
   return (
     <>
-      <article className='prose reading-mode'>
+      <article className='prose'>
         <div
           ref={containerRef}
           dangerouslySetInnerHTML={{ __html: html }}

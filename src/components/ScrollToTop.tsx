@@ -63,7 +63,7 @@ export default function ScrollToTop({
     <button
       onClick={scrollToTop}
       className={`
-        fixed bottom-8 right-8 z-50
+        fixed bottom-6 right-5 z-40
         w-11 h-11
         bg-stone-900 hover:bg-stone-800
         dark:bg-lime-300 dark:hover:bg-lime-200
@@ -72,8 +72,7 @@ export default function ScrollToTop({
         transition-all duration-200 ease-out
         transform hover:scale-105 active:scale-95
         focus:outline-none focus:ring-2 focus:ring-lime-500 focus:ring-offset-2 dark:focus:ring-offset-stone-950
-        md:bottom-8 md:right-8
-        sm:bottom-6 sm:right-6
+        sm:right-6
         ${className}
       `}
       aria-label='回到顶部'

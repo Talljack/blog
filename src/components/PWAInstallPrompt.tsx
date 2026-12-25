@@ -290,36 +290,34 @@ export default function PWAInstallPrompt() {
   }
 
   return (
-    <div className='fixed bottom-4 left-4 right-4 md:left-auto md:right-4 md:max-w-sm z-50'>
-      <div className='bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 p-4'>
+    <div className='fixed bottom-4 left-4 right-4 z-50 md:left-auto md:right-4 md:max-w-sm'>
+      <div className='rounded-xl border border-stone-200/90 bg-white p-4 shadow-xl dark:border-white/15 dark:bg-stone-900'>
         <div className='flex items-start gap-3'>
-          <div className='flex-shrink-0'>
-            <div className='w-10 h-10 bg-blue-100 dark:bg-blue-900/20 rounded-lg flex items-center justify-center'>
-              <Smartphone className='w-5 h-5 text-blue-600 dark:text-blue-400' />
+          <div className='shrink-0'>
+            <div className='flex h-10 w-10 items-center justify-center rounded-lg bg-lime-300/80 text-stone-950 dark:bg-lime-300'>
+              <Smartphone className='h-5 w-5' />
             </div>
           </div>
 
-          <div className='flex-1 min-w-0'>
-            <h3 className='text-sm font-medium text-gray-900 dark:text-gray-100'>
-              安装博客应用
+          <div className='min-w-0 flex-1'>
+            <h3 className='heading-font text-sm font-semibold text-stone-950 dark:text-stone-100'>
+              安装到主屏幕
             </h3>
-            <p className='text-xs text-gray-600 dark:text-gray-400 mt-1'>
-              添加到主屏幕，获得更好的阅读体验
+            <p className='mt-1 text-xs text-stone-600 dark:text-stone-400'>
+              像原生应用一样快速打开阅读构建笔记
             </p>
 
-            <div className='flex gap-2 mt-3'>
+            <div className='mt-3 flex gap-2'>
               <button
                 onClick={handleInstallClick}
-                onMouseDown={() => console.info('🖱️ 鼠标按下安装按钮')}
-                onMouseUp={() => console.info('🖱️ 鼠标抬起安装按钮')}
-                className='flex items-center gap-1 px-3 py-1.5 bg-blue-600 text-white text-xs font-medium rounded-md hover:bg-blue-700 transition-colors'
+                className='flex items-center gap-1 rounded-lg bg-stone-950 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-stone-800 dark:bg-lime-300 dark:text-stone-950 dark:hover:bg-lime-200'
               >
-                <Download className='w-3 h-3' />
+                <Download className='h-3 w-3' />
                 安装
               </button>
               <button
                 onClick={handleDismiss}
-                className='px-3 py-1.5 text-gray-600 dark:text-gray-400 text-xs font-medium rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors'
+                className='rounded-lg px-3 py-1.5 text-xs font-medium text-stone-600 transition-colors hover:bg-stone-100 dark:text-stone-400 dark:hover:bg-white/10'
               >
                 稍后
               </button>
@@ -328,9 +326,10 @@ export default function PWAInstallPrompt() {
 
           <button
             onClick={handleDismiss}
-            className='flex-shrink-0 w-6 h-6 flex items-center justify-center rounded-md text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors'
+            aria-label='关闭安装提示'
+            className='flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-stone-400 transition-colors hover:bg-stone-100 hover:text-stone-700 dark:hover:bg-white/10 dark:hover:text-stone-200'
           >
-            <X className='w-4 h-4' />
+            <X className='h-4 w-4' />
           </button>
         </div>
       </div>

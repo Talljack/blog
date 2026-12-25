@@ -143,19 +143,25 @@ export default function AppsDirectoryClient() {
               </Link>
 
               <div className='flex flex-wrap items-center gap-2'>
-                {app.appStoreUrl && (
+                {app.category === 'macos' && app.macDownloadUrl ? (
                   <a
-                    href={app.appStoreUrl}
-                    target='_blank'
-                    rel='noreferrer'
+                    href={app.macDownloadUrl}
+                    target={
+                      app.macDownloadUrl.startsWith('http')
+                        ? '_blank'
+                        : undefined
+                    }
+                    rel={
+                      app.macDownloadUrl.startsWith('http')
+                        ? 'noreferrer'
+                        : undefined
+                    }
                     className='inline-flex items-center gap-1.5 rounded-lg bg-stone-950 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-stone-800 dark:bg-lime-300 dark:text-stone-950 dark:hover:bg-lime-200'
                   >
                     <Download aria-hidden='true' className='h-3.5 w-3.5' />
-                    App Store
+                    下载 macOS
                   </a>
-                )}
-
-                {app.webUrl && (
+                ) : app.webUrl ? (
                   <a
                     href={app.webUrl}
                     target='_blank'
@@ -165,19 +171,39 @@ export default function AppsDirectoryClient() {
                     <Globe aria-hidden='true' className='h-3.5 w-3.5' />
                     在线体验
                   </a>
-                )}
-
-                {!app.appStoreUrl && !app.webUrl && app.macDownloadUrl && (
+                ) : app.appStoreUrl ? (
                   <a
-                    href={app.macDownloadUrl}
+                    href={app.appStoreUrl}
                     target='_blank'
                     rel='noreferrer'
                     className='inline-flex items-center gap-1.5 rounded-lg bg-stone-950 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-stone-800 dark:bg-lime-300 dark:text-stone-950 dark:hover:bg-lime-200'
                   >
                     <Download aria-hidden='true' className='h-3.5 w-3.5' />
+                    App Store
+                  </a>
+                ) : app.macDownloadUrl ? (
+                  <a
+                    href={app.macDownloadUrl}
+                    target={
+                      app.macDownloadUrl.startsWith('http')
+                        ? '_blank'
+                        : undefined
+                    }
+                    rel={
+                      app.macDownloadUrl.startsWith('http')
+                        ? 'noreferrer'
+                        : undefined
+                    }
+                    className='inline-flex items-center gap-1.5 rounded-lg bg-stone-950 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-stone-800 dark:bg-lime-300 dark:text-stone-950 dark:hover:bg-lime-200'
+                  >
+                    <Download aria-hidden='true' className='h-3.5 w-3.5' />
                     下载 macOS
                   </a>
-                )}
+                ) : app.statusBadge ? (
+                  <span className='code-font rounded-lg border border-stone-200/80 bg-stone-100/80 px-2.5 py-1 text-[11px] font-medium text-stone-600 dark:border-white/10 dark:bg-white/[0.06] dark:text-stone-300'>
+                    {app.statusBadge}
+                  </span>
+                ) : null}
               </div>
             </div>
           </article>
