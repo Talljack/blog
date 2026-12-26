@@ -2,6 +2,8 @@
 
 import { ChevronDown, ChevronUp } from 'lucide-react'
 import { useEffect, useRef, useState, type TransitionEvent } from 'react'
+import { usePathname } from 'next/navigation'
+import { useTheme } from 'next-themes'
 import { Tweet } from '@/types/bookmarks'
 import { formatDateChinese } from '@/lib/utils'
 import Link from 'next/link'
@@ -54,6 +56,8 @@ export default function TweetCard({
   onDelete,
   onTogglePublic,
 }: TweetCardProps) {
+  const pathname = usePathname()
+  const { resolvedTheme } = useTheme()
   const tweetRef = useRef<HTMLDivElement>(null)
   const previewRegionRef = useRef<HTMLDivElement>(null)
   const previewRef = useRef<HTMLParagraphElement>(null)
@@ -184,9 +188,10 @@ export default function TweetCard({
     }
   }
 
-  const isDarkMode =
-    typeof window !== 'undefined' &&
-    document.documentElement.classList.contains('dark')
+  const isDarkMode = resolvedTheme === 'dark'
+  const tagBasePath = pathname?.startsWith('/bookmarks/public')
+    ? '/bookmarks/public'
+    : '/bookmarks'
 
   return (
     <article
@@ -310,7 +315,7 @@ export default function TweetCard({
               {tweet.tags.map(tag => (
                 <Link
                   key={tag}
-                  href={`/bookmarks?tag=${encodeURIComponent(tag)}`}
+                  href={`${tagBasePath}?tag=${encodeURIComponent(tag)}`}
                   className='inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700 hover:bg-blue-100 dark:bg-blue-900/30 dark:text-blue-300 dark:hover:bg-blue-900/50 transition-colors'
                 >
                   #{tag}

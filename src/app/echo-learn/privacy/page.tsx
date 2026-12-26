@@ -9,11 +9,14 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <article className='mx-auto max-w-3xl px-6 pb-16 text-gray-700 dark:text-gray-300'>
-      <p className='text-sm font-medium text-emerald-700 dark:text-emerald-400'>
-        Echo Learn
-      </p>
-      <h1 className='mt-3 text-3xl font-semibold text-gray-950 dark:text-gray-50'>
+    <article className='mx-auto max-w-3xl px-6 pt-10 pb-16 text-stone-700 dark:text-stone-300 sm:pt-12'>
+      <Link
+        href='/echo-learn'
+        className='inline-flex items-center gap-1.5 text-sm font-medium text-orange-700 hover:underline dark:text-orange-400'
+      >
+        ← EchoWeave · 回声英语
+      </Link>
+      <h1 className='heading-font mt-3 text-3xl font-semibold text-stone-950 dark:text-stone-50'>
         Privacy Policy · 隐私政策
       </h1>
       <p className='mt-4 leading-7'>
@@ -26,7 +29,7 @@ export default function Page() {
 
       <div className='mt-10 space-y-8 text-sm leading-7'>
         <section>
-          <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
+          <h2 className='text-lg font-semibold text-stone-950 dark:text-stone-50'>
             1. Local-first storage · 本机优先存储
           </h2>
           <p className='mt-3'>
@@ -38,7 +41,7 @@ export default function Page() {
         </section>
 
         <section>
-          <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
+          <h2 className='text-lg font-semibold text-stone-950 dark:text-stone-50'>
             2. Sign in with Apple &amp; iCloud Sync · Apple 登录与 iCloud 同步
           </h2>
           <p className='mt-3'>
@@ -52,7 +55,7 @@ export default function Page() {
         </section>
 
         <section>
-          <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
+          <h2 className='text-lg font-semibold text-stone-950 dark:text-stone-50'>
             3. Microphone &amp; Speech Recognition · 麦克风与语音识别
           </h2>
           <p className='mt-3'>
@@ -65,7 +68,7 @@ export default function Page() {
         </section>
 
         <section>
-          <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
+          <h2 className='text-lg font-semibold text-stone-950 dark:text-stone-50'>
             4. Cloud Lesson Catalogue &amp; Podcasts · 云端课库与英文播客
           </h2>
           <p className='mt-3'>
@@ -79,7 +82,7 @@ export default function Page() {
         </section>
 
         <section>
-          <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
+          <h2 className='text-lg font-semibold text-stone-950 dark:text-stone-50'>
             5. Data Export, Deletion &amp; Contact · 数据导出、删除与联系我们
           </h2>
           <p className='mt-3'>

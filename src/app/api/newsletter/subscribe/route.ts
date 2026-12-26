@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { Resend } from 'resend'
 import { siteConfig } from '@/lib/config'
+import { hasAdminAccess } from '@/lib/auth'
 import { getRedisClient } from '@/lib/redis'
 import { rateLimit } from '@/lib/security'
 
@@ -161,8 +162,15 @@ export async function GET() {
   }
 }
 
-// 取消订阅端点 (通过邮箱)
+// 管理员取消订阅端点 (普通用户退订请通过 /api/newsletter/unsubscribe?token=...)
 export async function DELETE(request: NextRequest) {
+  if (!hasAdminAccess(request)) {
+    return NextResponse.json(
+      { success: false, message: '未授权访问' },
+      { status: 401 }
+    )
+  }
+
   try {
     const redis = getRedisClient()
     if (!redis) {

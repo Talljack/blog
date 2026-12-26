@@ -8,11 +8,14 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <article className='mx-auto max-w-3xl px-6 pb-16 text-gray-700 dark:text-gray-300'>
-      <p className='text-sm font-medium text-emerald-700 dark:text-emerald-400'>
-        Echo Learn
-      </p>
-      <h1 className='mt-3 text-3xl font-semibold text-gray-950 dark:text-gray-50'>
+    <article className='mx-auto max-w-3xl px-6 pt-10 pb-16 text-stone-700 dark:text-stone-300 sm:pt-12'>
+      <Link
+        href='/echo-learn'
+        className='inline-flex items-center gap-1.5 text-sm font-medium text-orange-700 hover:underline dark:text-orange-400'
+      >
+        ← EchoWeave · 回声英语
+      </Link>
+      <h1 className='heading-font mt-3 text-3xl font-semibold text-stone-950 dark:text-stone-50'>
         Terms of Use · 使用条款
       </h1>
       <p className='mt-4 leading-7'>
@@ -23,7 +26,7 @@ export default function Page() {
 
       <div className='mt-10 space-y-8 text-sm leading-7'>
         <section>
-          <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
+          <h2 className='text-lg font-semibold text-stone-950 dark:text-stone-50'>
             Apple Standard EULA
           </h2>
           <p className='mt-3'>
@@ -40,7 +43,7 @@ export default function Page() {
         </section>
 
         <section>
-          <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
+          <h2 className='text-lg font-semibold text-stone-950 dark:text-stone-50'>
             User-imported materials &amp; third-party RSS feeds
           </h2>
           <p className='mt-3'>
@@ -53,7 +56,7 @@ export default function Page() {
         </section>
 
         <section>
-          <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
+          <h2 className='text-lg font-semibold text-stone-950 dark:text-stone-50'>
             Contact
           </h2>
           <p className='mt-3'>

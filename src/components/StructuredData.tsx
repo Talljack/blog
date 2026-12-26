@@ -66,7 +66,7 @@ export default function StructuredData({
         },
         potentialAction: {
           '@type': 'SearchAction',
-          target: `${siteConfig.url}/search?q={search_term_string}`,
+          target: `${siteConfig.url}/blog?q={search_term_string}`,
           'query-input': 'required name=search_term_string',
         },
       }
@@ -148,7 +148,7 @@ export default function StructuredData({
         name: siteConfig.name,
         description: siteConfig.description,
         url: siteConfig.url,
-        logo: `${siteConfig.url}/logo.png`,
+        logo: `${siteConfig.url}/apple-touch-icon.png`,
         founder: {
           '@type': 'Person',
           name: siteConfig.author.name,
@@ -178,7 +178,7 @@ export default function StructuredData({
           url: siteConfig.url,
           logo: {
             '@type': 'ImageObject',
-            url: `${siteConfig.url}/logo.png`,
+            url: `${siteConfig.url}/apple-touch-icon.png`,
           },
         },
         inLanguage: 'zh-CN',
@@ -309,7 +309,7 @@ export default function StructuredData({
           url: siteConfig.url,
           logo: {
             '@type': 'ImageObject',
-            url: `${siteConfig.url}/logo.png`,
+            url: `${siteConfig.url}/apple-touch-icon.png`,
           },
         },
         datePublished: new Date(data.date).toISOString(),
@@ -362,12 +362,11 @@ export default function StructuredData({
       break
   }
 
-  // 添加通用的 WebSite 数据到所有类型
+  // 添加通用的 WebSite 数据到所有类型（保持 SSR 与客户端输出一致）
   if (structuredData['@type'] && type !== 'website') {
     structuredData.mainEntityOfPage = structuredData.mainEntityOfPage || {
       '@type': 'WebPage',
-      '@id':
-        typeof window !== 'undefined' ? window.location.href : siteConfig.url,
+      '@id': siteConfig.url,
       isPartOf: {
         '@type': 'WebSite',
         name: siteConfig.name,

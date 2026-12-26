@@ -148,40 +148,49 @@ export default function KeyBoxLandingClient() {
 
   return (
     <div
-      className='min-h-screen text-slate-100 rounded-3xl my-6 overflow-hidden border border-white/10'
+      className='mx-4 sm:mx-6 xl:mx-auto max-w-6xl min-h-screen text-slate-100 rounded-3xl my-6 overflow-hidden border border-white/10'
       style={{
         background:
           'radial-gradient(920px 460px at 50% -6%, rgba(37,99,235,0.24), transparent 62%), linear-gradient(180deg, #070B16 0%, #0B1326 52%, #060912 100%)',
       }}
     >
       {/* Top Bar */}
-      <div className='max-w-5xl mx-auto px-6 py-5 flex items-center justify-between border-b border-white/10'>
-        <div className='flex items-center gap-3 font-bold text-lg tracking-tight'>
+      <div className='max-w-5xl mx-auto px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-2 border-b border-white/10'>
+        <div className='flex items-center gap-2.5 sm:gap-3 font-bold text-base sm:text-lg tracking-tight min-w-0'>
+          <Link
+            href='/tools'
+            className='shrink-0 whitespace-nowrap text-xs font-medium text-slate-400 hover:text-white transition mr-0.5 sm:mr-1'
+          >
+            <span className='hidden sm:inline'>
+              {isZh ? '← 全部应用与工具' : '← All Apps & Tools'}
+            </span>
+            <span className='sm:hidden'>{isZh ? '← 工具' : '← Tools'}</span>
+          </Link>
           <span
-            className='w-8 h-8 rounded-xl grid place-items-center text-white font-black text-sm shadow-lg shadow-blue-600/30'
+            className='w-7 h-7 sm:w-8 sm:h-8 shrink-0 rounded-xl grid place-items-center text-white font-black text-xs sm:text-sm shadow-lg shadow-blue-600/30'
             style={{ background: 'linear-gradient(135deg, #2563EB, #4F46E5)' }}
           >
             K
           </span>
-          <span>KeyBox</span>
+          <span className='truncate'>KeyBox</span>
         </div>
-        <div className='flex items-center gap-3'>
+        <div className='flex items-center gap-2 sm:gap-3 shrink-0'>
           <Link
             href='/keybox/support'
-            className='hidden sm:inline-block text-xs font-medium text-slate-300 hover:text-white transition'
+            className='hidden sm:inline-block text-xs font-medium text-slate-300 hover:text-white transition whitespace-nowrap'
           >
             {isZh ? '使用指南' : 'User Guide'}
           </Link>
           <button
             type='button'
             onClick={() => setLang(isZh ? 'en' : 'zh')}
-            className='px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/15 border border-white/15 transition'
+            className='px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/15 border border-white/15 transition whitespace-nowrap'
           >
             {isZh ? 'EN' : '中文'}
           </button>
           <a
             href='#pricing'
-            className='px-4 py-1.5 rounded-full text-xs font-bold bg-white text-slate-950 hover:opacity-90 transition'
+            className='px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-bold bg-white text-slate-950 hover:opacity-90 transition whitespace-nowrap'
           >
             {isZh ? '查看方案' : 'Pricing'}
           </a>
@@ -288,6 +297,8 @@ export default function KeyBoxLandingClient() {
                 alt={shot.alt}
                 width={1290}
                 height={2796}
+                sizes='(min-width: 1024px) 320px, (min-width: 640px) 31vw, 90vw'
+                priority
                 className='w-full h-auto block'
               />
             </div>

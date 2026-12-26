@@ -19,15 +19,17 @@ export default function BlogExplorer({
 }: BlogExplorerProps) {
   const [activeCategory, setActiveCategory] = useState('')
   const [activeSeries, setActiveSeries] = useState('')
+  const [activeQuery, setActiveQuery] = useState('')
   const [viewsMap, setViewsMap] = useState<Record<string, number> | null>(null)
   const [sortBy, setSortBy] = useState<'latest' | 'popular'>('latest')
 
-  // 客户端同步 ?category= / ?series= 查询参数（不阻塞 /blog 静态 SSR 首屏输出）
+  // 客户端同步 ?category= / ?series= / ?q= 查询参数（不阻塞 /blog 静态 SSR 首屏输出）
   useEffect(() => {
     const syncFromUrl = () => {
       const params = new URLSearchParams(window.location.search)
       setActiveCategory(params.get('category') || '')
       setActiveSeries(params.get('series') || '')
+      setActiveQuery((params.get('q') || '').trim())
     }
     syncFromUrl()
     window.addEventListener('popstate', syncFromUrl)
@@ -57,14 +59,21 @@ export default function BlogExplorer({
     }
   }, [])
 
-  const updateFilter = (next: { category?: string; series?: string }) => {
+  const updateFilter = (next: {
+    category?: string
+    series?: string
+    q?: string
+  }) => {
     const nextCategory = next.category || ''
     const nextSeries = next.series || ''
+    const nextQuery = (next.q || '').trim()
     setActiveCategory(nextCategory)
     setActiveSeries(nextSeries)
+    setActiveQuery(nextQuery)
     const params = new URLSearchParams()
     if (nextCategory) params.set('category', nextCategory)
     if (nextSeries) params.set('series', nextSeries)
+    if (nextQuery) params.set('q', nextQuery)
     const qs = params.toString()
     window.history.pushState(null, '', qs ? `/blog?${qs}` : '/blog')
   }
@@ -93,6 +102,18 @@ export default function BlogExplorer({
       list = [...posts]
     }
 
+    if (activeQuery) {
+      const needle = activeQuery.toLowerCase()
+      list = list.filter(
+        p =>
+          p.title.toLowerCase().includes(needle) ||
+          (p.description || '').toLowerCase().includes(needle) ||
+          (p.category || '').toLowerCase().includes(needle) ||
+          (p.series || '').toLowerCase().includes(needle) ||
+          (p.tags || []).some(t => t.toLowerCase().includes(needle))
+      )
+    }
+
     if (sortBy === 'popular') {
       return [...list].sort((a, b) => {
         const va = viewsMap?.[a.slug] ?? 0
@@ -103,7 +124,15 @@ export default function BlogExplorer({
     }
 
     return list
-  }, [posts, seriesList, activeCategory, activeSeries, sortBy, viewsMap])
+  }, [
+    posts,
+    seriesList,
+    activeCategory,
+    activeSeries,
+    activeQuery,
+    sortBy,
+    viewsMap,
+  ])
 
   return (
     <div>
@@ -253,12 +282,14 @@ export default function BlogExplorer({
 
       {/* 当前筛选提示 + 排序切换 */}
       <div className='mb-4 flex flex-wrap items-center justify-between gap-3'>
-        {activeCategory || activeSeries ? (
+        {activeCategory || activeSeries || activeQuery ? (
           <div className='flex flex-1 items-center justify-between gap-2 rounded-lg border border-stone-200/80 bg-stone-50/80 px-3 py-1.5 text-xs text-stone-600 dark:border-white/10 dark:bg-white/[0.03] dark:text-stone-300'>
             <span>
               {activeSeries
                 ? `系列专栏「${activeSeries}」· 共 ${filteredPosts.length} 篇`
-                : `主题「${activeCategory}」· 共 ${filteredPosts.length} 篇`}
+                : activeCategory
+                  ? `主题「${activeCategory}」· 共 ${filteredPosts.length} 篇`
+                  : `搜索「${activeQuery}」· 共 ${filteredPosts.length} 篇`}
             </span>
             <button
               type='button'

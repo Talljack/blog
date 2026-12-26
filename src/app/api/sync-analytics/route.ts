@@ -1,11 +1,18 @@
 import { promises as fs } from 'fs'
 import path from 'path'
 import { NextRequest, NextResponse } from 'next/server'
+import { hasAdminAccess } from '@/lib/auth'
 
 const STATS_FILE = path.join(process.cwd(), 'data', 'views.json')
 
-// 获取所有浏览量数据用于同步到GA
-export async function GET(_request: NextRequest) {
+// 获取所有浏览量数据用于同步到GA（仅管理员）
+export async function GET(request: NextRequest) {
+  if (!hasAdminAccess(request)) {
+    return NextResponse.json(
+      { success: false, error: 'Unauthorized' },
+      { status: 401 }
+    )
+  }
   try {
     const data = await fs.readFile(STATS_FILE, 'utf-8')
     const viewsData = JSON.parse(data)
@@ -32,8 +39,14 @@ export async function GET(_request: NextRequest) {
   }
 }
 
-// 手动触发同步到Google Analytics
-export async function POST(_request: NextRequest) {
+// 手动触发同步到Google Analytics（仅管理员）
+export async function POST(request: NextRequest) {
+  if (!hasAdminAccess(request)) {
+    return NextResponse.json(
+      { success: false, error: 'Unauthorized' },
+      { status: 401 }
+    )
+  }
   try {
     const data = await fs.readFile(STATS_FILE, 'utf-8')
     const viewsData = JSON.parse(data)

@@ -14,17 +14,20 @@ export default function AimdayPage({
   children,
 }: AimdayPageProps) {
   return (
-    <article className='max-w-3xl mx-auto px-6 pb-16'>
-      <p className='text-sm font-medium text-blue-600 dark:text-blue-400'>
-        {eyebrow}
-      </p>
-      <h1 className='mt-3 heading-font text-3xl font-semibold text-gray-950 dark:text-gray-50'>
+    <article className='mx-auto max-w-3xl px-6 pt-10 pb-16 sm:pt-12'>
+      <Link
+        href='/tools'
+        className='inline-flex items-center gap-1.5 text-sm font-medium text-lime-700 hover:underline dark:text-lime-400'
+      >
+        ← {eyebrow}
+      </Link>
+      <h1 className='mt-3 heading-font text-3xl font-semibold text-stone-950 dark:text-stone-50'>
         {title}
       </h1>
-      <p className='mt-4 text-base leading-7 text-gray-600 dark:text-gray-300'>
+      <p className='mt-4 text-base leading-7 text-stone-600 dark:text-stone-300'>
         {intro}
       </p>
-      <div className='mt-10 space-y-8 text-sm leading-7 text-gray-700 dark:text-gray-300'>
+      <div className='mt-10 space-y-8 text-sm leading-7 text-stone-700 dark:text-stone-300'>
         {children}
       </div>
       <div className='mt-12 flex flex-wrap gap-4 text-sm'>

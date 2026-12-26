@@ -340,6 +340,7 @@ export default function PinoLandingClient() {
                 alt={shot.alt}
                 width={1290}
                 height={2796}
+                sizes='(min-width: 1024px) 320px, (min-width: 640px) 45vw, 90vw'
                 className='h-auto w-full object-cover'
               />
             </div>
