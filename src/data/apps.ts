@@ -37,6 +37,7 @@ export type AppCatalogItem = {
     | 'menubar'
     | 'languages'
     | 'wallet'
+    | 'clipboard'
   featured?: boolean
   statusBadge?: string
   pricing: string
@@ -50,6 +51,31 @@ export type AppCatalogItem = {
   termsPath?: string
   stack: string[]
   highlights: AppFeature[]
+  /** Real product screenshots under /public/<slug>/ (first one is shown full width). */
+  screenshots?: AppScreenshot[]
+  /** Renders a pricing section with id="buy" (target of in-app "Buy" links). */
+  purchase?: AppPurchase
+}
+
+export type AppScreenshot = {
+  src: string
+  alt: string
+  caption?: string
+  width: number
+  height: number
+}
+
+export type AppPurchase = {
+  priceLabel: string
+  points: string[]
+  note?: string
+  ctaLabel?: string
+  ctaUrl?: string
+  /** Stripe Checkout endpoint; renders one buy button per option (e.g. CNY and USD). */
+  checkout?: {
+    endpoint: string
+    options: { currency: string; label: string }[]
+  }
 }
 
 export const allApps: AppCatalogItem[] = [
@@ -99,6 +125,98 @@ export const allApps: AppCatalogItem[] = [
           'Mac ↔ iPhone 通过 iCloud 端到端加密同步，兼容 1Password / Chrome / Apple 密码 CSV 双向导入导出。',
       },
     ],
+  },
+  {
+    slug: 'snappaste',
+    route: '/snappaste',
+    name: '闪贴 SnapPaste',
+    enName: 'SnapPaste',
+    eyebrow: 'CLIPBOARD HISTORY · AI SCREENSHOT STAMP',
+    tagline:
+      '按 ⌥V 就能翻出来的原生 macOS 剪贴板历史，AI 截图自动带上模型印章。',
+    description:
+      '给每天复制代码、链接和 AI 截图的人做的 macOS 剪贴板工具：按 ⌥V 弹出底部卡片货架，⏎ 直接贴回刚才的 App，⌘1–⌘9 秒贴；在 T3 Code、Cursor、Claude 等 AI 工具里截图，会自动在底部加一条模型与思考档位信息，原图随时可切回；密码管理器里的内容默认不记录，历史只存在本机。',
+    category: 'macos',
+    platforms: ['macOS 14+', 'Apple Silicon + Intel'],
+    accent: 'indigo',
+    icon: 'clipboard',
+    featured: true,
+    statusBadge: 'v1.0 · macOS',
+    pricing: '免费保留 30 条历史 · Pro ¥68 / $9.99 永久买断（最多 2 台 Mac）',
+    privacyNote:
+      '历史只存本机（目录 0700 / 文件 0600），零遥测、零云同步；仅 Pro 激活时联网一次；1Password、Bitwarden、Apple 密码等内容自动跳过。',
+    macDownloadUrl: '/downloads/snappaste/SnapPaste-1.0.0-macOS.dmg',
+    stack: ['Swift 6', 'SwiftUI', 'AppKit', 'Vision OCR'],
+    highlights: [
+      {
+        title: '⌥V 底部卡片货架',
+        description:
+          '← → 选择，⏎ 贴回上一个 App，⌘1–⌘9 直接粘贴第 N 条，卡片也能拖进任意窗口。',
+      },
+      {
+        title: 'AI 截图模型印章',
+        description:
+          '在 T3 Code、Cursor、Orca、Paseo、Claude 和 19 款终端 AI CLI 里截图，底部自动追加模型与思考档位，⌘E 切回无损原图。',
+      },
+      {
+        title: '默认跳过密码与敏感内容',
+        description:
+          '识别密码管理器和 macOS 隐藏 / 临时剪贴板标记，可自定义忽略应用，共享屏幕前还能暂停记录 15–60 分钟。',
+      },
+      {
+        title: '智能预览与离线 OCR',
+        description:
+          '色值显示色块，链接显示域名，图片用 Vision 离线识别文字，Finder 文件保留路径，文本记录可以直接改。',
+      },
+    ],
+    screenshots: [
+      {
+        src: '/snappaste/shelf.png',
+        alt: '按 ⌥V 弹出的底部卡片货架，包含带 AI 印章的截图、笔记、色值和终端命令',
+        caption: '⌥V 底部卡片货架',
+        width: 2612,
+        height: 752,
+      },
+      {
+        src: '/snappaste/main-window.png',
+        alt: '主窗口：左侧记录列表，右侧带模型印章的截图预览',
+        caption: '主窗口 · 搜索、筛选与预览',
+        width: 1864,
+        height: 1360,
+      },
+      {
+        src: '/snappaste/ai-stamp-example.png',
+        alt: '底部追加了模型与思考档位信息的代码截图',
+        caption: 'AI 印章只追加底栏，不改原图像素',
+        width: 1400,
+        height: 880,
+      },
+      {
+        src: '/snappaste/settings-privacy.png',
+        alt: '隐私设置：密码管理器防护、自定义忽略应用与历史上限',
+        caption: '隐私与缓存设置',
+        width: 1612,
+        height: 1278,
+      },
+    ],
+    purchase: {
+      priceLabel: '¥68 永久买断',
+      points: [
+        '历史上限可选 50 / 100 / 200 条',
+        '一次购买，不订阅，最多 2 台 Mac',
+        '仅首次激活联网，之后完全离线可用',
+      ],
+      note: '免费版不限时间、功能完整，只限制保留最近 30 条。支持银行卡、Apple Pay 付款，付款后立即得到激活码并发到邮箱；换电脑前在旧 Mac 上「停用此设备」即可释放名额。需要团队授权或遇到问题，请发邮件联系。',
+      ctaLabel: '邮件联系',
+      ctaUrl: 'mailto:support@talljack.com?subject=SnapPaste%20Pro',
+      checkout: {
+        endpoint: '/api/snappaste/checkout',
+        options: [
+          { currency: 'cny', label: '立即购买 · ¥68' },
+          { currency: 'usd', label: 'Buy in USD · $9.99' },
+        ],
+      },
+    },
   },
   {
     slug: 'pino',
