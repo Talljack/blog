@@ -153,11 +153,11 @@ function KeyBoxSuccessContent() {
 
         <div className='mt-8 flex items-center gap-3'>
           <a
-            href='/downloads/keybox/KeyBox-0.5.2-macOS.dmg'
-            download='KeyBox-0.5.2-macOS.dmg'
+            href='/downloads/keybox/KeyBox-0.6.0-macOS.dmg'
+            download='KeyBox-0.6.0-macOS.dmg'
             className='px-4 py-2 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/15 text-white transition'
           >
-            {isZh ? '下载 macOS v0.5.2 DMG ↓' : 'Download macOS v0.5.2 DMG ↓'}
+            {isZh ? '下载 macOS v0.6.0 DMG ↓' : 'Download macOS v0.6.0 DMG ↓'}
           </a>
           <Link
             href='/keybox'

@@ -227,8 +227,8 @@ export default function KeyBoxLandingClient() {
 
         <div className='mt-8 flex flex-wrap items-center justify-center gap-3'>
           <a
-            href='/downloads/keybox/KeyBox-0.5.2-macOS.dmg'
-            download='KeyBox-0.5.2-macOS.dmg'
+            href='/downloads/keybox/KeyBox-0.6.0-macOS.dmg'
+            download='KeyBox-0.6.0-macOS.dmg'
             className='px-6 py-2.5 rounded-full text-sm font-bold text-white shadow-lg shadow-blue-600/30 hover:opacity-95 transition'
             style={{ background: 'linear-gradient(135deg, #2563EB, #4F46E5)' }}
           >
@@ -341,11 +341,11 @@ export default function KeyBoxLandingClient() {
               </p>
             </div>
             <a
-              href='/downloads/keybox/KeyBox-0.5.2-macOS.dmg'
-              download='KeyBox-0.5.2-macOS.dmg'
+              href='/downloads/keybox/KeyBox-0.6.0-macOS.dmg'
+              download='KeyBox-0.6.0-macOS.dmg'
               className='px-4 py-2 rounded-full text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white transition'
             >
-              {isZh ? '下载 v0.5.2 DMG ↓' : 'Download v0.5.2 DMG ↓'}
+              {isZh ? '下载 v0.6.0 DMG ↓' : 'Download v0.6.0 DMG ↓'}
             </a>
           </div>
           <div className='grid grid-cols-1 md:grid-cols-3 gap-4 text-xs'>
@@ -375,12 +375,13 @@ npx skills add Talljack/keybox-mcp`}
             <div className='rounded-xl p-4 bg-slate-950/70 border border-white/10'>
               <div className='font-bold text-blue-300 mb-1.5'>
                 {isZh
-                  ? '3. 迁移项目 .env 零明文运行'
-                  : '3. Zero-.env Project Run'}
+                  ? '3. 防泄漏拦截 + 零落盘推云端'
+                  : '3. Leak Guard & Cloud Sync'}
               </div>
               <pre className='mt-1.5 p-2.5 rounded-lg bg-black/60 text-[11px] text-indigo-300 overflow-x-auto font-mono'>
-                {`kb init && kb trust
-kb run -- npm run dev`}
+                {`kb scan && kb init && kb trust
+kb guard install
+kb push vercel --env prod`}
               </pre>
             </div>
           </div>
