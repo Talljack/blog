@@ -86,6 +86,33 @@ const nextConfig = {
   },
 
   async headers() {
+    const scriptSrcBase = `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''} https://www.googletagmanager.com https://www.google-analytics.com`
+    const baseCsp = [
+      "default-src 'self'",
+      scriptSrcBase,
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data: blob: https:",
+      "font-src 'self' data:",
+      "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://pino-ai.yugang-cao12.workers.dev",
+      "frame-src 'self'",
+      "base-uri 'self'",
+      "form-action 'self'",
+      "frame-ancestors 'none'",
+    ].join('; ')
+
+    const bookmarksCsp = [
+      "default-src 'self'",
+      `${scriptSrcBase} https://platform.twitter.com`,
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data: blob: https:",
+      "font-src 'self' data:",
+      "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://pino-ai.yugang-cao12.workers.dev",
+      "frame-src 'self' https://platform.twitter.com https://syndication.twitter.com",
+      "base-uri 'self'",
+      "form-action 'self'",
+      "frame-ancestors 'none'",
+    ].join('; ')
+
     return [
       {
         source: '/(.*)',
@@ -109,18 +136,17 @@ const nextConfig = {
           },
           {
             key: 'Content-Security-Policy',
-            value: [
-              "default-src 'self'",
-              `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''} https://www.googletagmanager.com https://www.google-analytics.com`,
-              "style-src 'self' 'unsafe-inline'",
-              "img-src 'self' data: blob: https:",
-              "font-src 'self' data:",
-              "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://pino-ai.yugang-cao12.workers.dev",
-              "frame-src 'self'",
-              "base-uri 'self'",
-              "form-action 'self'",
-              "frame-ancestors 'none'",
-            ].join('; '),
+            value: baseCsp,
+          },
+        ],
+      },
+      {
+        // 仅在推文收藏页放行 X/Twitter 官方嵌入脚本与 iframe，其余全站保持最严 CSP
+        source: '/bookmarks/:path*',
+        headers: [
+          {
+            key: 'Content-Security-Policy',
+            value: bookmarksCsp,
           },
         ],
       },
@@ -134,7 +160,9 @@ const nextConfig = {
         ],
       },
       {
-        source: '/(images|keybox|pino|daymark|echo-learn|rove)/(.*)',
+        // 仅对静态媒体文件启用 1 年 immutable 缓存，避免误锁死 /keybox/support 等 HTML 页面
+        source:
+          '/:dir(images|keybox|pino|daymark|echo-learn|rove)/:path*.:ext(png|jpg|jpeg|webp|avif|svg|ico|gif|woff2)',
         headers: [
           {
             key: 'Cache-Control',

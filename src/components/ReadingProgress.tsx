@@ -10,7 +10,7 @@ interface ReadingProgressProps {
 }
 
 export default function ReadingProgress({
-  color = '#3b82f6', // blue-500
+  color = '#84cc16',
   height = 3,
   showOnScroll = true,
   className = '',
@@ -19,35 +19,41 @@ export default function ReadingProgress({
   const [isVisible, setIsVisible] = useState(!showOnScroll)
 
   useEffect(() => {
+    let rafId = 0
+
     const calculateProgress = () => {
+      rafId = 0
       const winScroll =
         document.body.scrollTop || document.documentElement.scrollTop
-      const height =
+      const totalHeight =
         document.documentElement.scrollHeight -
         document.documentElement.clientHeight
-      const scrolled = (winScroll / height) * 100
-
-      setProgress(Math.min(scrolled, 100))
-
-      // 控制显示/隐藏
+      if (totalHeight <= 0) {
+        setProgress(0)
+        if (showOnScroll) setIsVisible(false)
+        return
+      }
+      const scrolled = Math.min(
+        Math.max((winScroll / totalHeight) * 100, 0),
+        100
+      )
+      setProgress(scrolled)
       if (showOnScroll) {
         setIsVisible(scrolled > 0)
       }
     }
 
-    // 防抖处理
-    let timeoutId: NodeJS.Timeout
     const handleScroll = () => {
-      clearTimeout(timeoutId)
-      timeoutId = setTimeout(calculateProgress, 10)
+      if (rafId) return
+      rafId = window.requestAnimationFrame(calculateProgress)
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true })
-    calculateProgress() // 初始计算
+    calculateProgress()
 
     return () => {
       window.removeEventListener('scroll', handleScroll)
-      clearTimeout(timeoutId)
+      if (rafId) window.cancelAnimationFrame(rafId)
     }
   }, [showOnScroll])
 
@@ -57,7 +63,7 @@ export default function ReadingProgress({
 
   return (
     <div
-      className={`fixed top-0 left-0 right-0 z-50 ${className}`}
+      className={`pointer-events-none fixed top-0 left-0 right-0 z-50 ${className}`}
       style={{ height: `${height}px` }}
       role='progressbar'
       aria-valuenow={Math.round(progress)}
@@ -66,9 +72,9 @@ export default function ReadingProgress({
       aria-label={`阅读进度: ${Math.round(progress)}%`}
     >
       <div
-        className='h-full transition-all duration-150 ease-out'
+        className='h-full w-full origin-left will-change-transform'
         style={{
-          width: `${progress}%`,
+          transform: `scaleX(${progress / 100})`,
           backgroundColor: color,
           boxShadow: `0 0 10px ${color}40`,
         }}

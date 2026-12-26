@@ -4,7 +4,6 @@ import Header from '@/components/Header'
 import OfflineIndicator from '@/components/OfflineIndicator'
 import PWAInstallPrompt from '@/components/PWAInstallPrompt'
 import PWAUpdateBanner from '@/components/PWAUpdateBanner'
-import ReadingProgress from '@/components/ReadingProgress'
 import ScrollToTop from '@/components/ScrollToTop'
 import SEOOptimizer from '@/components/SEOOptimizer'
 import { ThemeProvider } from '@/components/ThemeProvider'
@@ -110,7 +109,6 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <PWAUpdateBanner />
-          <ReadingProgress color='#84cc16' height={3} />
           <div className='relative min-h-screen flex flex-col'>
             <Header />
             <main
