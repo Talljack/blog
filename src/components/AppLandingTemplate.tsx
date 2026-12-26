@@ -23,6 +23,7 @@ import {
   AudioWaveform,
 } from 'lucide-react'
 import { allApps, type AppAccent, type AppCatalogItem } from '@/data/apps'
+import CheckoutButton from '@/components/CheckoutButton'
 
 const accentBadgeClasses: Record<AppAccent, string> = {
   blue: 'bg-blue-500/15 text-blue-700 dark:bg-blue-400/15 dark:text-blue-300',
@@ -347,14 +348,30 @@ export default function AppLandingTemplate({ app }: { app: AppCatalogItem }) {
             <h2 className='heading-font text-2xl font-semibold text-stone-950 dark:text-stone-100'>
               {app.enName} Pro · {app.purchase.priceLabel}
             </h2>
-            {app.purchase.ctaUrl && (
-              <a
-                href={app.purchase.ctaUrl}
-                className='inline-flex min-h-11 items-center gap-2 rounded-xl bg-stone-950 px-5 py-2.5 text-sm font-semibold text-white transition-transform duration-200 hover:bg-stone-800 active:scale-95 dark:bg-lime-300 dark:text-stone-950 dark:hover:bg-lime-200'
-              >
-                <Mail aria-hidden='true' className='h-4 w-4' />
-                {app.purchase.ctaLabel || '购买 Pro'}
-              </a>
+            {app.purchase.checkout ? (
+              <div className='flex flex-wrap items-start gap-3'>
+                {app.purchase.checkout.options.map((opt, idx, all) => (
+                  <CheckoutButton
+                    key={opt.currency}
+                    endpoint={app.purchase?.checkout?.endpoint ?? ''}
+                    currency={opt.currency}
+                    label={opt.label}
+                    variant={
+                      idx === 0 || all.length === 1 ? 'primary' : 'secondary'
+                    }
+                  />
+                ))}
+              </div>
+            ) : (
+              app.purchase.ctaUrl && (
+                <a
+                  href={app.purchase.ctaUrl}
+                  className='inline-flex min-h-11 items-center gap-2 rounded-xl bg-stone-950 px-5 py-2.5 text-sm font-semibold text-white transition-transform duration-200 hover:bg-stone-800 active:scale-95 dark:bg-lime-300 dark:text-stone-950 dark:hover:bg-lime-200'
+                >
+                  <Mail aria-hidden='true' className='h-4 w-4' />
+                  {app.purchase.ctaLabel || '购买 Pro'}
+                </a>
+              )
             )}
           </div>
           <ul className='mt-5 grid gap-2 sm:grid-cols-3'>
@@ -374,6 +391,17 @@ export default function AppLandingTemplate({ app }: { app: AppCatalogItem }) {
           {app.purchase.note && (
             <p className='mt-5 border-t border-stone-200/70 pt-4 text-sm leading-6 text-stone-600 dark:border-white/10 dark:text-stone-400'>
               {app.purchase.note}
+              {app.purchase.checkout && app.purchase.ctaUrl && (
+                <>
+                  {' '}
+                  <a
+                    href={app.purchase.ctaUrl}
+                    className='underline decoration-stone-300 underline-offset-4 hover:text-stone-950 dark:hover:text-white'
+                  >
+                    {app.purchase.ctaLabel || '邮件联系'}
+                  </a>
+                </>
+              )}
             </p>
           )}
         </section>

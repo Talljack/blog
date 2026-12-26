@@ -71,6 +71,11 @@ export type AppPurchase = {
   note?: string
   ctaLabel?: string
   ctaUrl?: string
+  /** Stripe Checkout endpoint; renders one buy button per option (e.g. CNY and USD). */
+  checkout?: {
+    endpoint: string
+    options: { currency: string; label: string }[]
+  }
 }
 
 export const allApps: AppCatalogItem[] = [
@@ -137,9 +142,9 @@ export const allApps: AppCatalogItem[] = [
     icon: 'clipboard',
     featured: true,
     statusBadge: 'v1.0 · macOS',
-    pricing: '免费保留 30 条历史 · Pro $19 永久买断（50 / 100 / 200 条）',
+    pricing: '免费保留 30 条历史 · Pro ¥68 / $9.99 永久买断（最多 2 台 Mac）',
     privacyNote:
-      '历史只存本机（目录 0700 / 文件 0600），零遥测、零云同步；1Password、Bitwarden、Apple 密码等内容自动跳过。',
+      '历史只存本机（目录 0700 / 文件 0600），零遥测、零云同步；仅 Pro 激活时联网一次；1Password、Bitwarden、Apple 密码等内容自动跳过。',
     macDownloadUrl: '/downloads/snappaste/SnapPaste-1.0.0-macOS.dmg',
     stack: ['Swift 6', 'SwiftUI', 'AppKit', 'Vision OCR'],
     highlights: [
@@ -195,15 +200,22 @@ export const allApps: AppCatalogItem[] = [
       },
     ],
     purchase: {
-      priceLabel: '$19 永久买断',
+      priceLabel: '¥68 永久买断',
       points: [
         '历史上限可选 50 / 100 / 200 条',
-        '一次购买，不订阅，重装后依旧有效',
-        'Ed25519 离线验签，无需账号与授权服务器',
+        '一次购买，不订阅，最多 2 台 Mac',
+        '仅首次激活联网，之后完全离线可用',
       ],
-      note: '免费版不限时间、功能完整，只限制保留最近 30 条。Pro 激活码的在线购买通道即将开放，想提前购买或团队授权，请发邮件联系。',
-      ctaLabel: '邮件购买 Pro',
+      note: '免费版不限时间、功能完整，只限制保留最近 30 条。支持银行卡、Apple Pay 付款，付款后立即得到激活码并发到邮箱；换电脑前在旧 Mac 上「停用此设备」即可释放名额。需要团队授权或遇到问题，请发邮件联系。',
+      ctaLabel: '邮件联系',
       ctaUrl: 'mailto:support@talljack.com?subject=SnapPaste%20Pro',
+      checkout: {
+        endpoint: '/api/snappaste/checkout',
+        options: [
+          { currency: 'cny', label: '立即购买 · ¥68' },
+          { currency: 'usd', label: 'Buy in USD · $9.99' },
+        ],
+      },
     },
   },
   {
