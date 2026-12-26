@@ -6,8 +6,8 @@
 
 set -eu
 
-VERSION="0.5.2"
-EXPECTED_SHA256="f7ff2e6bf0768ed45dd4ed10879652329982ee9b6ea7d13ac21d1d64c78bd075"
+VERSION="0.6.0"
+EXPECTED_SHA256="19b148443ab7d3769e2d86ac345430c7178a3006d74fb6e9c20093d8c38a46e3"
 DMG_NAME="KeyBox-${VERSION}-macOS.dmg"
 PRIMARY_URL="https://www.talljack.me/downloads/keybox/${DMG_NAME}"
 MIRROR_URL="https://github.com/Talljack/keybox-mcp/releases/download/v${VERSION}/${DMG_NAME}"

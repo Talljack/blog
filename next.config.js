@@ -59,13 +59,18 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: '/downloads/keybox/KeyBox-0.5.2-macOS.dmg',
+        destination: '/downloads/keybox/KeyBox-0.6.0-macOS.dmg',
+        permanent: false,
+      },
+      {
         source: '/downloads/keybox/KeyBox-0.5.1-macOS.dmg',
-        destination: '/downloads/keybox/KeyBox-0.5.2-macOS.dmg',
+        destination: '/downloads/keybox/KeyBox-0.6.0-macOS.dmg',
         permanent: false,
       },
       {
         source: '/downloads/keybox/KeyBox-0.4.0-macOS.dmg',
-        destination: '/downloads/keybox/KeyBox-0.5.2-macOS.dmg',
+        destination: '/downloads/keybox/KeyBox-0.6.0-macOS.dmg',
         permanent: false,
       },
     ]
