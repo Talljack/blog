@@ -17,6 +17,7 @@ import CopyLinkButton from '@/components/CopyLinkButton'
 import CopyMarkdownButton from '@/components/CopyMarkdownButton'
 import LikeButton from '@/components/LikeButton'
 import Newsletter from '@/components/Newsletter'
+import ReadingProgress from '@/components/ReadingProgress'
 import StructuredData from '@/components/StructuredData'
 import ViewCounter from '@/components/ViewCounter'
 import TableOfContents, {
@@ -158,6 +159,7 @@ export default async function PostPage({ params }: PostPageProps) {
 
   return (
     <>
+      <ReadingProgress color='#84cc16' height={3} />
       <StructuredData type='article' data={post} />
       <div className='relative min-h-screen'>
         <div className='mx-auto max-w-5xl px-6 pb-20 pt-8 sm:px-8'>

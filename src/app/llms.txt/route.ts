@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { allApps } from '@/data/apps'
+import { openSourceItems, skillsAndMcpItems } from '@/data/toolkit'
 import { getAllPosts } from '@/lib/blog'
 import { siteConfig } from '@/lib/config'
 
@@ -39,6 +40,18 @@ export async function GET() {
         .join(' · ')
       return `- **${app.name}** (${app.platforms.join(', ')}): ${app.tagline} — ${links}`
     }),
+    '',
+    `## Agent Skills & MCP Servers (${skillsAndMcpItems.length})`,
+    ...skillsAndMcpItems.map(
+      item =>
+        `- **${item.name}** (${item.badge}): ${item.tagline} — [GitHub](${item.href})`
+    ),
+    '',
+    `## Open-Source Projects (${openSourceItems.length})`,
+    ...openSourceItems.map(
+      item =>
+        `- **${item.name}** (${item.badge}): ${item.tagline} — [GitHub](${item.href})`
+    ),
     '',
     `## Blog Posts (${posts.length})`,
     ...posts.map(post => {
