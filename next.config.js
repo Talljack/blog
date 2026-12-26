@@ -162,7 +162,7 @@ const nextConfig = {
       {
         // 仅对静态媒体文件启用 1 年 immutable 缓存，避免误锁死 /keybox/support 等 HTML 页面
         source:
-          '/:dir(images|keybox|pino|daymark|echo-learn|rove)/:path*.:ext(png|jpg|jpeg|webp|avif|svg|ico|gif|woff2)',
+          '/:dir(images|keybox|pino|daymark|echo-learn|rove|snappaste)/:path*.:ext(png|jpg|jpeg|webp|avif|svg|ico|gif|woff2)',
         headers: [
           {
             key: 'Cache-Control',

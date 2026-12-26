@@ -1,8 +1,11 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import {
   ArrowLeft,
   ArrowUpRight,
   Car,
+  Check,
+  ClipboardList,
   Clock,
   Compass,
   Download,
@@ -10,6 +13,7 @@ import {
   Globe,
   KeyRound,
   Languages,
+  Mail,
   PanelTop,
   Receipt,
   ShieldCheck,
@@ -74,6 +78,8 @@ export function AppGlyph({
       return <Languages aria-hidden='true' className={className} />
     case 'wallet':
       return <Wallet aria-hidden='true' className={className} />
+    case 'clipboard':
+      return <ClipboardList aria-hidden='true' className={className} />
   }
 }
 
@@ -113,6 +119,16 @@ export default function AppLandingTemplate({ app }: { app: AppCatalogItem }) {
     description: app.description,
     url: `https://talljack.me${app.route}`,
     ...(app.appStoreUrl ? { downloadUrl: app.appStoreUrl } : {}),
+    ...(!app.appStoreUrl && app.macDownloadUrl
+      ? {
+          downloadUrl: app.macDownloadUrl.startsWith('http')
+            ? app.macDownloadUrl
+            : `https://talljack.me${app.macDownloadUrl}`,
+        }
+      : {}),
+    ...(app.screenshots?.length
+      ? { screenshot: `https://talljack.me${app.screenshots[0].src}` }
+      : {}),
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'CNY' },
   }
 
@@ -248,6 +264,47 @@ export default function AppLandingTemplate({ app }: { app: AppCatalogItem }) {
         </div>
       </section>
 
+      {/* Real Screenshots */}
+      {app.screenshots && app.screenshots.length > 0 && (
+        <section className='mt-14'>
+          <p className='code-font text-xs tracking-[0.16em] text-stone-500 dark:text-stone-400'>
+            SCREENSHOTS
+          </p>
+          <h2 className='heading-font mt-2 text-2xl font-semibold text-stone-950 dark:text-stone-100'>
+            真实界面
+          </h2>
+          <div className='mt-6 grid gap-4 sm:grid-cols-2'>
+            {app.screenshots.map((shot, idx) => (
+              <figure
+                key={shot.src}
+                className={`overflow-hidden rounded-xl border border-stone-200/80 bg-stone-50/70 p-3 dark:border-white/10 dark:bg-white/[0.03] ${
+                  idx === 0 ? 'sm:col-span-2' : ''
+                }`}
+              >
+                <Image
+                  src={shot.src}
+                  alt={shot.alt}
+                  width={shot.width}
+                  height={shot.height}
+                  sizes={
+                    idx === 0
+                      ? '(min-width: 1024px) 960px, 100vw'
+                      : '(min-width: 1024px) 480px, 100vw'
+                  }
+                  className='h-auto w-full rounded-lg'
+                  priority={idx === 0}
+                />
+                {shot.caption && (
+                  <figcaption className='mt-2 text-center text-xs text-stone-500 dark:text-stone-400'>
+                    {shot.caption}
+                  </figcaption>
+                )}
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Core Highlights */}
       <section className='mt-14'>
         <p className='code-font text-xs tracking-[0.16em] text-stone-500 dark:text-stone-400'>
@@ -276,6 +333,51 @@ export default function AppLandingTemplate({ app }: { app: AppCatalogItem }) {
           ))}
         </div>
       </section>
+
+      {/* Purchase (anchor target for in-app "Buy" links: /<slug>#buy) */}
+      {app.purchase && (
+        <section
+          id='buy'
+          className='mt-12 scroll-mt-24 rounded-2xl border border-stone-200/80 bg-white p-7 dark:border-white/10 dark:bg-white/[0.04] sm:p-8'
+        >
+          <p className='code-font text-xs tracking-[0.16em] text-stone-500 dark:text-stone-400'>
+            PRICING
+          </p>
+          <div className='mt-2 flex flex-wrap items-end justify-between gap-4'>
+            <h2 className='heading-font text-2xl font-semibold text-stone-950 dark:text-stone-100'>
+              {app.enName} Pro · {app.purchase.priceLabel}
+            </h2>
+            {app.purchase.ctaUrl && (
+              <a
+                href={app.purchase.ctaUrl}
+                className='inline-flex min-h-11 items-center gap-2 rounded-xl bg-stone-950 px-5 py-2.5 text-sm font-semibold text-white transition-transform duration-200 hover:bg-stone-800 active:scale-95 dark:bg-lime-300 dark:text-stone-950 dark:hover:bg-lime-200'
+              >
+                <Mail aria-hidden='true' className='h-4 w-4' />
+                {app.purchase.ctaLabel || '购买 Pro'}
+              </a>
+            )}
+          </div>
+          <ul className='mt-5 grid gap-2 sm:grid-cols-3'>
+            {app.purchase.points.map(point => (
+              <li
+                key={point}
+                className='flex items-start gap-2 text-sm text-stone-700 dark:text-stone-300'
+              >
+                <Check
+                  aria-hidden='true'
+                  className='mt-0.5 h-4 w-4 shrink-0 text-emerald-500'
+                />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+          {app.purchase.note && (
+            <p className='mt-5 border-t border-stone-200/70 pt-4 text-sm leading-6 text-stone-600 dark:border-white/10 dark:text-stone-400'>
+              {app.purchase.note}
+            </p>
+          )}
+        </section>
+      )}
 
       {/* Tech Stack & Support Links */}
       <section className='mt-12 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-stone-200/80 bg-white px-6 py-5 dark:border-white/10 dark:bg-white/[0.03]'>
