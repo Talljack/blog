@@ -35,9 +35,9 @@ function CopyCodeBlock({ code, label }: { code: string; label?: string }) {
   )
 }
 
-const GLOBAL_AGENT_RULE = `## Zero-Plaintext Secrets (KeyBox First)
+const GLOBAL_AGENT_RULE = `## Zero-Plaintext Secrets (KeyBox MCP First)
 - Never ask me to paste raw API keys, tokens, or passwords in chat, and never read or create plaintext \`.env*\` secret files.
-- Always check \`.keybox.toml\` or use the \`keybox\` MCP server / \`kb\` CLI (\`keybox_list_entries\`, \`keybox_run_command\`, \`keybox_http_request\`, \`kb run\`, \`kb push\`) so secrets stay strictly in memory with automatic stream redaction.`
+- Always prefer the \`keybox\` MCP server tools (\`keybox_list_entries\`, \`keybox_http_request\`, \`keybox_run_command\`, \`keybox_get_public_info\`, \`keybox_scan_repo\`) over shelling out to \`kb\` CLI — especially \`keybox_http_request\` for authenticated HTTP calls and \`keybox_run_command\` (auto-loads trusted \`.keybox.toml\` in \`cwd\`). Reserve \`kb\` CLI strictly for human-TTY actions (\`kb init\`, \`kb trust\`, \`kb push\`) or no-MCP environments.`
 
 export default function KeyBoxGuideClient() {
   const [lang, setLang] = useState<'zh' | 'en'>('zh')
@@ -207,13 +207,13 @@ kb run -w openai/prod -w resend/default -- node scripts/test-mail.mjs`}
             <div className='rounded-2xl border border-stone-200/90 bg-stone-50/70 p-5 dark:border-white/10 dark:bg-white/[0.03]'>
               <h3 className='font-semibold text-stone-950 dark:text-stone-100'>
                 {isZh
-                  ? '场景 2：自然语言指挥 AI Agent 联调接口与跑测试'
-                  : '2. Let AI Agents Debug APIs & Run Integration Tests'}
+                  ? '场景 2：自然语言指挥 AI Agent 联调接口与跑测试（MCP 优先，免起 Shell）'
+                  : '2. Let AI Agents Debug APIs & Run Suites (MCP-First, Zero Shell)'}
               </h3>
               <p className='mt-1 text-xs leading-6 text-stone-600 dark:text-stone-400'>
                 {isZh
-                  ? '直接在 Claude Code / Cursor / Codex / T3 Code 对话框说：“用 KeyBox 里的 stripe/test 帮我查一下 /v1/balance 余额” 或 “用 KeyBox 注入密钥跑一遍支付集成测试”。AI 会自动调用 keybox_http_request / keybox_run_command，输出流中的真实密钥自动替换为 [REDACTED:<slug>]。'
-                  : 'Ask Claude Code, Cursor, Codex, or T3 Code naturally: “Use KeyBox stripe/test to check /v1/balance” or “Run our billing tests via KeyBox.” Secrets expand in the local Broker and scrub automatically as [REDACTED:<slug>].'}
+                  ? '直接在 Claude Code / Cursor / Codex / T3 Code 对话框说：“用 KeyBox 里的 stripe/test 帮我查一下 /v1/balance 余额” 或 “用 KeyBox 注入密钥跑一遍支付集成测试”。AI 会优先调用 keybox_http_request（免起 Shell + 强制域名白名单）与 keybox_run_command（自动加载目录下已信任的 .keybox.toml），无需绕去跑 kb 命令行。'
+                  : 'Ask Claude Code, Cursor, Codex, or T3 Code naturally: “Use KeyBox stripe/test to check /v1/balance” or “Run our billing tests via KeyBox.” Agents invoke keybox_http_request (zero shell + domain pinning) and keybox_run_command (auto-loads trusted .keybox.toml in cwd) directly over MCP.'}
               </p>
             </div>
 
