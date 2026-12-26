@@ -133,11 +133,11 @@ export default function YoujiLandingClient() {
       {/* Top Bar */}
       <div className='mx-auto flex max-w-6xl items-center justify-between px-6 pt-4 pb-2 sm:px-8'>
         <Link
-          href='/apps'
+          href='/tools'
           className='inline-flex items-center gap-1.5 text-sm text-stone-500 transition-colors hover:text-stone-950 dark:text-stone-400 dark:hover:text-white'
         >
           <ArrowLeft aria-hidden='true' className='h-4 w-4' />
-          {isZh ? '返回全部应用' : 'All Apps'}
+          {isZh ? '返回全部应用与工具' : 'All Apps & Tools'}
         </Link>
 
         <button
@@ -301,7 +301,7 @@ export default function YoujiLandingClient() {
       </section>
 
       {/* Bottom CTA */}
-      <section className='mx-auto max-w-5xl px-6 pb-20 sm:px-8'>
+      <section className='mx-auto max-w-5xl px-6 pb-14 sm:px-8'>
         <div className='flex flex-col items-center justify-between gap-6 rounded-3xl border border-rose-500/20 bg-gradient-to-br from-rose-950 to-stone-950 p-8 text-center text-white shadow-xl sm:flex-row sm:p-10 sm:text-left'>
           <div>
             <p className='code-font text-xs font-semibold tracking-[0.16em] text-rose-300'>
@@ -323,6 +323,27 @@ export default function YoujiLandingClient() {
             {isZh ? '前往 App Store 下载有续' : 'Get Continuo on App Store'}
             <ArrowUpRight aria-hidden='true' className='h-4 w-4' />
           </a>
+        </div>
+
+        <div className='mt-8 flex flex-wrap items-center justify-center gap-6 text-xs text-stone-500 dark:text-stone-400'>
+          <Link
+            href='/youji/support'
+            className='transition-colors hover:text-stone-950 dark:hover:text-white'
+          >
+            {isZh ? '使用支持' : 'Support'}
+          </Link>
+          <Link
+            href='/youji/privacy'
+            className='transition-colors hover:text-stone-950 dark:hover:text-white'
+          >
+            {isZh ? '隐私政策' : 'Privacy Policy'}
+          </Link>
+          <Link
+            href='/youji/terms'
+            className='transition-colors hover:text-stone-950 dark:hover:text-white'
+          >
+            {isZh ? '使用条款' : 'Terms of Use'}
+          </Link>
         </div>
       </section>
     </div>

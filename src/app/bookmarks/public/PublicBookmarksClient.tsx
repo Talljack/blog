@@ -153,10 +153,10 @@ export default function PublicBookmarksClient() {
       {/* Back Link & View Toggle */}
       <div className='mb-6 flex items-center justify-between'>
         <Link
-          href='/bookmarks'
+          href={admin ? '/bookmarks' : '/'}
           className='text-sm text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300'
         >
-          ← 返回所有收藏
+          {admin ? '← 返回所有收藏' : '← 返回首页'}
         </Link>
 
         {admin && (

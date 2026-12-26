@@ -9,11 +9,14 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <article className='mx-auto max-w-3xl px-6 pb-16 text-gray-700 dark:text-gray-300'>
-      <p className='text-sm font-medium text-emerald-700 dark:text-emerald-400'>
-        Pino · 拾票
-      </p>
-      <h1 className='mt-3 text-3xl font-semibold text-gray-950 dark:text-gray-50'>
+    <article className='mx-auto max-w-3xl px-6 pt-10 pb-16 text-stone-700 dark:text-stone-300 sm:pt-12'>
+      <Link
+        href='/pino'
+        className='inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700 hover:underline dark:text-emerald-400'
+      >
+        ← Pino · 拾票
+      </Link>
+      <h1 className='heading-font mt-3 text-3xl font-semibold text-stone-950 dark:text-stone-50'>
         Privacy Policy
       </h1>
       <p className='mt-4 leading-7'>
@@ -25,7 +28,7 @@ export default function Page() {
 
       <div className='mt-10 space-y-8 text-sm leading-7'>
         <section>
-          <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
+          <h2 className='text-lg font-semibold text-stone-950 dark:text-stone-50'>
             On-device first &amp; zero bank credentials
           </h2>
           <p className='mt-3'>
@@ -39,7 +42,7 @@ export default function Page() {
         </section>
 
         <section>
-          <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
+          <h2 className='text-lg font-semibold text-stone-950 dark:text-stone-50'>
             Optional private iCloud sync
           </h2>
           <p className='mt-3'>
@@ -52,7 +55,7 @@ export default function Page() {
         </section>
 
         <section>
-          <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
+          <h2 className='text-lg font-semibold text-stone-950 dark:text-stone-50'>
             Optional opt-in AI Cashflow Check-up
           </h2>
           <p className='mt-3'>
@@ -68,7 +71,7 @@ export default function Page() {
         </section>
 
         <section>
-          <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
+          <h2 className='text-lg font-semibold text-stone-950 dark:text-stone-50'>
             Shortcuts, Share Extension &amp; optional Rove bridge
           </h2>
           <p className='mt-3'>
@@ -82,7 +85,7 @@ export default function Page() {
         </section>
 
         <section>
-          <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
+          <h2 className='text-lg font-semibold text-stone-950 dark:text-stone-50'>
             In-app purchases
           </h2>
           <p className='mt-3'>
@@ -93,7 +96,7 @@ export default function Page() {
         </section>
 
         <section>
-          <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
+          <h2 className='text-lg font-semibold text-stone-950 dark:text-stone-50'>
             Data retention, export, and deletion
           </h2>
           <p className='mt-3'>
@@ -105,7 +108,7 @@ export default function Page() {
         </section>
 
         <section>
-          <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
+          <h2 className='text-lg font-semibold text-stone-950 dark:text-stone-50'>
             Contact
           </h2>
           <p className='mt-3'>

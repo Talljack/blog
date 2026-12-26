@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { z } from 'zod'
 import { getPostBySlug } from '@/lib/blog'
+import { hasAdminAccess } from '@/lib/auth'
 import { siteConfig } from '@/lib/config'
 import { getRedisClient } from '@/lib/redis'
 
@@ -51,8 +52,10 @@ export async function POST(request: NextRequest) {
 
     const { slug, title, description, content, tags, authorKey } = result.data
 
-    // 简单的认证检查（生产环境应使用更安全的方式）
-    if (authorKey !== process.env.NEWSLETTER_AUTH_KEY) {
+    // 认证检查：必须配置非空 NEWSLETTER_AUTH_KEY 且匹配，或通过管理员身份认证
+    const expectedKey = process.env.NEWSLETTER_AUTH_KEY?.trim()
+    const keyMatches = Boolean(expectedKey && authorKey === expectedKey)
+    if (!keyMatches && !hasAdminAccess(request)) {
       return NextResponse.json(
         { success: false, message: '未授权访问' },
         { status: 401 }
@@ -277,8 +280,15 @@ export async function POST(request: NextRequest) {
   }
 }
 
-// 获取发送历史
-export async function GET() {
+// 获取发送历史（仅管理员可访问）
+export async function GET(request: NextRequest) {
+  if (!hasAdminAccess(request)) {
+    return NextResponse.json(
+      { success: false, message: '未授权访问' },
+      { status: 401 }
+    )
+  }
+
   try {
     const redis = getRedisClient()
     if (!redis) return NextResponse.json({ history: [] })

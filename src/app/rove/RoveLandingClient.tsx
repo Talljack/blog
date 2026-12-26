@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
 import { useState } from 'react'
 
 const APP_STORE_URL_CN = 'https://apps.apple.com/cn/app/id6812572524'
@@ -122,28 +123,42 @@ export default function RoveLandingClient() {
 
   return (
     <div
-      className='min-h-screen text-slate-100 rounded-3xl my-6 overflow-hidden border border-white/10'
+      className='mx-4 sm:mx-6 xl:mx-auto max-w-6xl min-h-screen text-slate-100 rounded-3xl my-6 overflow-hidden border border-white/10'
       style={{
         background:
           'radial-gradient(900px 460px at 50% -6%, rgba(46,216,163,0.16), transparent 60%), linear-gradient(180deg, #060A11 0%, #09101C 52%, #05080F 100%)',
       }}
     >
       {/* Top Bar */}
-      <div className='max-w-5xl mx-auto px-6 py-5 flex items-center justify-between border-b border-white/10'>
-        <div className='flex items-center gap-3 font-bold text-lg tracking-tight'>
+      <div className='max-w-5xl mx-auto px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-2 border-b border-white/10'>
+        <div className='flex items-center gap-2.5 sm:gap-3 font-bold text-base sm:text-lg tracking-tight min-w-0'>
+          <Link
+            href='/tools'
+            className='shrink-0 whitespace-nowrap text-xs font-medium text-slate-400 hover:text-white transition mr-0.5 sm:mr-1'
+          >
+            <span className='hidden sm:inline'>
+              {isZh ? '← 全部应用与工具' : '← All Apps & Tools'}
+            </span>
+            <span className='sm:hidden'>{isZh ? '← 工具' : '← Tools'}</span>
+          </Link>
           <span
-            className='w-8 h-8 rounded-xl grid place-items-center text-slate-950 font-black text-sm'
+            className='w-7 h-7 sm:w-8 sm:h-8 shrink-0 rounded-xl grid place-items-center text-slate-950 font-black text-xs sm:text-sm'
             style={{ background: 'linear-gradient(135deg, #2ED8A3, #0EA5E9)' }}
           >
             R
           </span>
-          <span>{isZh ? '毛豆漫行 · RoveDrive' : 'RoveDrive'}</span>
+          <span className='truncate'>
+            {isZh ? '毛豆漫行' : 'RoveDrive'}
+            <span className='hidden sm:inline'>
+              {isZh ? ' · RoveDrive' : ''}
+            </span>
+          </span>
         </div>
-        <div className='flex items-center gap-3'>
+        <div className='flex items-center gap-2 sm:gap-3 shrink-0'>
           <button
             type='button'
             onClick={() => setLang(isZh ? 'en' : 'zh')}
-            className='px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/15 border border-white/15 transition'
+            className='px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/15 border border-white/15 transition whitespace-nowrap'
           >
             {isZh ? 'EN' : '中文'}
           </button>
@@ -151,7 +166,7 @@ export default function RoveLandingClient() {
             href={appStoreUrl}
             target='_blank'
             rel='noopener noreferrer'
-            className='px-4 py-1.5 rounded-full text-xs font-bold bg-white text-slate-950 hover:opacity-90 transition'
+            className='px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-bold bg-white text-slate-950 hover:opacity-90 transition whitespace-nowrap'
           >
             {isZh ? '免费下载' : 'Download'}
           </a>
@@ -222,6 +237,7 @@ export default function RoveLandingClient() {
                 alt={shot.alt}
                 width={1290}
                 height={2796}
+                sizes='(min-width: 1024px) 320px, (min-width: 768px) 31vw, 90vw'
                 className='w-full h-auto rounded-2xl block'
                 priority
               />

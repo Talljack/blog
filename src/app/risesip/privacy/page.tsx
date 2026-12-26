@@ -9,11 +9,14 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <article className='mx-auto max-w-3xl px-6 pb-16 text-gray-700 dark:text-gray-300'>
-      <p className='text-sm font-medium text-teal-700 dark:text-teal-400'>
-        StandSip · 小歇
-      </p>
-      <h1 className='mt-3 text-3xl font-semibold text-gray-950 dark:text-gray-50'>
+    <article className='mx-auto max-w-3xl px-6 pt-10 pb-16 text-stone-700 dark:text-stone-300 sm:pt-12'>
+      <Link
+        href='/risesip'
+        className='inline-flex items-center gap-1.5 text-sm font-medium text-teal-700 hover:underline dark:text-teal-400'
+      >
+        ← StandSip · 小歇
+      </Link>
+      <h1 className='heading-font mt-3 text-3xl font-semibold text-stone-950 dark:text-stone-50'>
         Privacy Policy · 隐私政策
       </h1>
       <p className='mt-4 leading-7'>
@@ -25,7 +28,7 @@ export default function Page() {
 
       <div className='mt-10 space-y-8 text-sm leading-7'>
         <section>
-          <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
+          <h2 className='text-lg font-semibold text-stone-950 dark:text-stone-50'>
             100% On-Device &amp; Zero Backend Servers
           </h2>
           <p className='mt-3'>
@@ -39,7 +42,7 @@ export default function Page() {
         </section>
 
         <section>
-          <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
+          <h2 className='text-lg font-semibold text-stone-950 dark:text-stone-50'>
             Apple Health (HealthKit) Data
           </h2>
           <p className='mt-3'>
@@ -55,7 +58,7 @@ export default function Page() {
         </section>
 
         <section>
-          <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
+          <h2 className='text-lg font-semibold text-stone-950 dark:text-stone-50'>
             Non-Medical Wellness Positioning
           </h2>
           <p className='mt-3'>
@@ -67,7 +70,7 @@ export default function Page() {
         </section>
 
         <section>
-          <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
+          <h2 className='text-lg font-semibold text-stone-950 dark:text-stone-50'>
             In-App Purchases
           </h2>
           <p className='mt-3'>
@@ -79,7 +82,7 @@ export default function Page() {
         </section>
 
         <section>
-          <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
+          <h2 className='text-lg font-semibold text-stone-950 dark:text-stone-50'>
             Data Export &amp; Full Local Deletion
           </h2>
           <p className='mt-3'>
@@ -90,7 +93,7 @@ export default function Page() {
         </section>
 
         <section>
-          <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
+          <h2 className='text-lg font-semibold text-stone-950 dark:text-stone-50'>
             Contact
           </h2>
           <p className='mt-3'>

@@ -9,11 +9,14 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <article className='mx-auto max-w-3xl px-6 pb-16 text-gray-700 dark:text-gray-300'>
-      <p className='text-sm font-medium text-orange-600 dark:text-orange-400'>
-        Daymark · 日迹
-      </p>
-      <h1 className='mt-3 text-3xl font-semibold text-gray-950 dark:text-gray-50'>
+    <article className='mx-auto max-w-3xl px-6 pt-10 pb-16 text-stone-700 dark:text-stone-300 sm:pt-12'>
+      <Link
+        href='/daymark'
+        className='inline-flex items-center gap-1.5 text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400'
+      >
+        ← DayMark · 日迹
+      </Link>
+      <h1 className='heading-font mt-3 text-3xl font-semibold text-stone-950 dark:text-stone-50'>
         Support · 技术支持
       </h1>
       <p className='mt-4 leading-7'>
@@ -28,7 +31,7 @@ export default function Page() {
 
       <div className='mt-10 space-y-8 text-sm leading-7'>
         <section>
-          <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
+          <h2 className='text-lg font-semibold text-stone-950 dark:text-stone-50'>
             Unified Timeline, Screen Time &amp; Next-Morning AI Recap
           </h2>
           <p className='mt-3'>
@@ -43,7 +46,7 @@ export default function Page() {
         </section>
 
         <section>
-          <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
+          <h2 className='text-lg font-semibold text-stone-950 dark:text-stone-50'>
             Companion Space (1 Pro Unlocks 1 Partner Free Share-Back)
           </h2>
           <p className='mt-3'>
@@ -57,7 +60,7 @@ export default function Page() {
         </section>
 
         <section>
-          <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
+          <h2 className='text-lg font-semibold text-stone-950 dark:text-stone-50'>
             Backups, Footprints &amp; Exports
           </h2>
           <p className='mt-3'>
@@ -70,7 +73,7 @@ export default function Page() {
         </section>
 
         <section>
-          <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
+          <h2 className='text-lg font-semibold text-stone-950 dark:text-stone-50'>
             Daymark Pro Subscriptions, Lifetime &amp; Offer Codes
           </h2>
           <p className='mt-3'>

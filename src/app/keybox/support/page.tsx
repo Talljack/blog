@@ -9,11 +9,14 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <article className='mx-auto max-w-3xl px-6 pb-16 text-gray-700 dark:text-gray-300'>
-      <p className='text-sm font-medium text-blue-600 dark:text-blue-400'>
-        KeyBox · Local Encrypted Vault
-      </p>
-      <h1 className='mt-3 text-3xl font-semibold text-gray-950 dark:text-gray-50'>
+    <article className='mx-auto max-w-3xl px-6 pt-10 pb-16 text-stone-700 dark:text-stone-300 sm:pt-12'>
+      <Link
+        href='/keybox'
+        className='inline-flex items-center gap-1.5 text-sm font-medium text-blue-600 hover:underline dark:text-blue-400'
+      >
+        ← KeyBox · Local Encrypted Vault
+      </Link>
+      <h1 className='heading-font mt-3 text-3xl font-semibold text-stone-950 dark:text-stone-50'>
         Support &amp; Quick Start / 使用指南与支持
       </h1>
       <p className='mt-4 leading-7'>
@@ -24,7 +27,7 @@ export default function Page() {
 
       <div className='mt-10 space-y-8 text-sm leading-7'>
         <section>
-          <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
+          <h2 className='text-lg font-semibold text-stone-950 dark:text-stone-50'>
             iOS 快速上手（免浏览器插件）
           </h2>
           <ul className='mt-3 list-disc space-y-2 pl-5'>
@@ -53,7 +56,7 @@ export default function Page() {
         </section>
 
         <section>
-          <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
+          <h2 className='text-lg font-semibold text-stone-950 dark:text-stone-50'>
             macOS 主战场使用路径
           </h2>
           <ul className='mt-3 list-disc space-y-2 pl-5'>
@@ -95,7 +98,7 @@ export default function Page() {
         </section>
 
         <section>
-          <h2 className='text-lg font-semibold text-gray-950 dark:text-gray-50'>
+          <h2 className='text-lg font-semibold text-stone-950 dark:text-stone-50'>
             Contact Support / 联系开发者
           </h2>
           <p className='mt-3'>
@@ -109,7 +112,7 @@ export default function Page() {
           </p>
         </section>
 
-        <div className='border-t border-gray-200 pt-6 text-xs dark:border-gray-800'>
+        <div className='border-t border-stone-200/80 pt-6 text-xs dark:border-white/10'>
           <Link
             href='/keybox/privacy'
             className='text-blue-600 hover:underline dark:text-blue-400'

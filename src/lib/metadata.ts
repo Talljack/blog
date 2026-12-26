@@ -215,7 +215,7 @@ export function generateMetadata(options: MetadataOptions): Metadata {
         url: siteConfig.url,
         logo: {
           '@type': 'ImageObject',
-          url: `${baseUrl}/logo.png`,
+          url: `${baseUrl}/apple-touch-icon.png`,
         },
       },
       datePublished: new Date(article.date).toISOString(),

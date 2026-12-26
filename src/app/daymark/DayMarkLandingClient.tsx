@@ -112,11 +112,11 @@ export default function DayMarkLandingClient() {
       {/* Top Bar */}
       <div className='mx-auto flex max-w-6xl items-center justify-between px-6 pt-4 pb-2 sm:px-8'>
         <Link
-          href='/apps'
+          href='/tools'
           className='inline-flex items-center gap-1.5 text-sm text-stone-500 transition-colors hover:text-stone-950 dark:text-stone-400 dark:hover:text-white'
         >
           <ArrowLeft aria-hidden='true' className='h-4 w-4' />
-          {isZh ? '返回全部应用' : 'All Apps'}
+          {isZh ? '返回全部应用与工具' : 'All Apps & Tools'}
         </Link>
 
         <button
@@ -252,6 +252,7 @@ export default function DayMarkLandingClient() {
                 alt={shot.alt}
                 width={1290}
                 height={2796}
+                sizes='(min-width: 1024px) 320px, (min-width: 640px) 45vw, 90vw'
                 className='h-auto w-full object-cover'
               />
             </div>

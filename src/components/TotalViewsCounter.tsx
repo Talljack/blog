@@ -9,30 +9,41 @@ export default function TotalViewsCounter() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    const controller = new AbortController()
+    let cancelled = false
+
     const fetchTotalViews = async () => {
       try {
         const response = await fetch('/api/views/total', {
           method: 'GET',
-          headers: {
-            'Content-Type': 'application/json',
-          },
+          signal: controller.signal,
         })
 
         if (!response.ok) {
-          throw new Error('Failed to fetch total views')
+          if (!cancelled) setTotalViews(0)
+          return
         }
 
         const data = await response.json()
-        setTotalViews(data.data?.totalViews || 0)
-      } catch (error) {
-        console.error('Error fetching total views:', error)
-        setTotalViews(0)
+        if (!cancelled) {
+          setTotalViews(data.data?.totalViews || 0)
+        }
+      } catch {
+        if (!cancelled) {
+          setTotalViews(0)
+        }
       } finally {
-        setLoading(false)
+        if (!cancelled) {
+          setLoading(false)
+        }
       }
     }
 
-    fetchTotalViews()
+    void fetchTotalViews()
+    return () => {
+      cancelled = true
+      controller.abort()
+    }
   }, [])
 
   if (loading || totalViews === null || totalViews < MIN_VISIBLE_TOTAL_VIEWS) {
