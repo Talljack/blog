@@ -371,42 +371,46 @@ export const allApps: AppCatalogItem[] = [
     route: '/echo-learn',
     name: '回声英语 EchoWeave',
     enName: 'EchoWeave',
-    eyebrow: 'SHADOWING & LISTENING',
-    tagline: '沉浸式英语影子跟读与精听训练：逐句跟读、发音反馈与间隔复习。',
+    eyebrow: 'LISTENING · AI SPEAKING · 514K OFFLINE DICT',
+    tagline:
+      '原生英语听说读写精练应用：6 位 AI 语音陪练、51.4 万离线词典、60 套真实情景课与 1,851 句盲打库。',
     description:
-      '专为希望真正练出地道听力和口语的学习者打造的原生 iOS 英语精听跟读应用。支持精选语料逐句精听、循环影子跟读、实时发音反馈、语境查词与基于记忆曲线的生词复习。',
+      '专为已有基础、想真正突破听力与开口瓶颈的学习者打造的 Apple 原生英语应用（支持 iPhone、iPad、Mac 与 Apple Watch）。把逐句盲听、句内听写、6 位 HD 音色 AI 免提口语对练、51.4 万离线快查词典、Apple Podcasts 播客订阅与间隔复习放进一套克制无广告的学习流。',
     category: 'ios',
-    platforms: ['iOS'],
-    accent: 'orange',
+    platforms: ['iOS', 'iPadOS', 'macOS', 'watchOS'],
+    accent: 'indigo',
     icon: 'waveform',
     featured: true,
-    statusBadge: 'App Store',
-    pricing: '免费体验 · Pro 解锁全部语料与 AI 口语反馈',
-    privacyNote: '学习记录与生词本本地存储并支持 iCloud 跨设备同步。',
+    statusBadge: 'v1.5 · App Store',
+    pricing:
+      '免费下载（21 套情景课、14 套盲打词包、51.4 万离线词典）· Pro ¥15/月（首 3 月 ¥12）或 ¥68/年（7 天试用）',
+    privacyNote:
+      '学习记录、词库与个人素材本地存储并支持私有 iCloud 同步；麦克风与本机语音识别仅在跟读和口语对练时按需请求，无广告。',
     appStoreUrl: 'https://apps.apple.com/cn/app/id6840533594',
     supportPath: '/echo-learn/support',
     privacyPath: '/echo-learn/privacy',
     termsPath: '/echo-learn/terms',
-    stack: ['SwiftUI', 'AVFoundation', 'Speech', 'CloudKit'],
+    stack: ['Swift 6', 'SwiftUI', 'AVFoundation', 'WatchKit'],
     highlights: [
       {
-        title: '逐句精听与变速循环',
+        title: 'AI 口语教练 & 6 款 HD 音色',
         description:
-          '支持单句循环、自由变速与盲听/双语字幕切换，高效攻克连读与弱读。',
+          '6 位真人感陪练角色自动匹配美英神经音色，支持全屏免提 Auto-VAD 对练、目标表达任务与逐词复述纠错。',
       },
       {
-        title: '沉浸式影子跟读训练',
-        description: '跟读录音对比原声节奏与重音，即时定位发音薄弱词。',
+        title: '51.4 万离线词典 & 双语翻译',
+        description:
+          '欧路式极速离线查词、原义优先中文释义，搭配多风格 AI 双语长句翻译与遗忘曲线生词复习。',
       },
       {
-        title: '语境查词与间隔复习',
+        title: '精听盲打 & Apple Podcasts',
         description:
-          '点词即看地道语境释义并加入复习队列，按遗忘曲线自动安排巩固。',
+          '逐句循环变速、句内下划线盲听填空、1,851 句盲打词库，内置 39 档精选播客与 Apple Podcasts 实时搜索。',
       },
       {
-        title: '清爽无打扰学习流',
+        title: 'iPhone / iPad / Mac / Watch',
         description:
-          '纯原生交互、支持离线音频缓存与锁屏播放，通勤碎片时间随时开口练。',
+          '通勤迷你播放器、灵动岛与 Apple Watch 离线歌词精听，Mac/iPad 宽屏侧栏加键盘快捷键，iCloud 私有同步。',
       },
     ],
   },
