@@ -1,0 +1,8 @@
+{
+  "version": "1.1.0",
+  "dmgUrl": "https://www.talljack.me/downloads/snappaste/SnapPaste-1.1.0-macOS.dmg",
+  "sha256": "59f3b4a297182903126823e5e270b37432c43ac9b299171726ac8031f19ecfdf",
+  "notes": "新增截图后台 Vision OCR 搜索索引、预览灯箱手动补盖/编辑 AI 印章、顺序粘贴栈（Paste Stack）、⇧⏎ 纯文本粘贴、应用内检查更新与中英双语界面。",
+  "notesEn": "Added background Vision OCR search indexing, manual AI stamp editor in Lightbox, FIFO Paste Stack, Shift+Return plain-text paste, in-app update checker, and English/Chinese UI.",
+  "minMacOS": "14.0"
+}
