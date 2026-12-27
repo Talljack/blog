@@ -3,28 +3,31 @@
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { Suspense, useEffect, useState } from 'react'
-import { Check, Copy } from 'lucide-react'
+import { Check, Copy, Loader2 } from 'lucide-react'
 
 type LicenseResponse = { licenseKey?: string; email?: string; error?: string }
 
 function SuccessContent() {
   const params = useSearchParams()
   const sessionId = params.get('session_id') || ''
+  const initialAfdianOrder = params.get('afdian_order') || ''
   const isZh = params.get('lang') !== 'en'
   const t = (zh: string, en: string) => (isZh ? zh : en)
 
-  const [data, setData] = useState<LicenseResponse | null>(
-    sessionId
-      ? null
-      : { error: t('缺少订单参数 session_id', 'Missing checkout session_id') }
+  const [data, setData] = useState<LicenseResponse | null>(null)
+  const [loading, setLoading] = useState(
+    Boolean(sessionId || initialAfdianOrder)
   )
-  const [loading, setLoading] = useState(Boolean(sessionId))
+  const [afdianOrder, setAfdianOrder] = useState(initialAfdianOrder)
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
-    if (!sessionId) return
+    if (!sessionId && !initialAfdianOrder) return
     let cancelled = false
-    fetch(`/api/snappaste/license?session_id=${encodeURIComponent(sessionId)}`)
+    const url = sessionId
+      ? `/api/snappaste/license?session_id=${encodeURIComponent(sessionId)}`
+      : `/api/snappaste/afdian/claim?order=${encodeURIComponent(initialAfdianOrder)}`
+    fetch(url)
       .then(r => r.json())
       .then((json: LicenseResponse) => !cancelled && setData(json))
       .catch(
@@ -40,7 +43,25 @@ function SuccessContent() {
     return () => {
       cancelled = true
     }
-  }, [sessionId, isZh])
+  }, [sessionId, initialAfdianOrder, isZh])
+
+  const claimAfdian = async (e: React.FormEvent) => {
+    e.preventDefault()
+    const clean = afdianOrder.trim()
+    if (!clean) return
+    setLoading(true)
+    setData(null)
+    try {
+      const res = await fetch(
+        `/api/snappaste/afdian/claim?order=${encodeURIComponent(clean)}`
+      )
+      const json = (await res.json()) as LicenseResponse
+      setData(json)
+    } catch {
+      setData({ error: '网络错误，请稍后重试' })
+    }
+    setLoading(false)
+  }
 
   const copy = async () => {
     if (!data?.licenseKey) return
@@ -48,6 +69,8 @@ function SuccessContent() {
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
   }
+
+  const showAfdianClaimForm = !sessionId && !data?.licenseKey
 
   return (
     <div className='mx-auto max-w-2xl px-6 pb-24 pt-10 sm:px-8'>
@@ -63,8 +86,41 @@ function SuccessContent() {
                   '感谢购买！激活码已生成',
                   'Thank you! Your license key is ready'
                 )
-              : t('无法获取激活码', 'Unable to load your license key')}
+              : showAfdianClaimForm
+                ? t('爱发电订单自助领取激活码', 'Claim your license key')
+                : t('无法获取激活码', 'Unable to load your license key')}
         </h1>
+
+        {showAfdianClaimForm && (
+          <form onSubmit={claimAfdian} className='mt-5 space-y-3'>
+            <p className='text-sm leading-6 text-stone-600 dark:text-stone-300'>
+              在爱发电完成微信 /
+              支付宝付款后，粘贴你的爱发电订单号即可立即领取激活码（如果在爱发电备注了邮箱，也会自动发送备份邮件）。
+            </p>
+            <div className='flex flex-col gap-2.5 sm:flex-row'>
+              <input
+                type='text'
+                value={afdianOrder}
+                onChange={e => setAfdianOrder(e.target.value)}
+                placeholder='输入爱发电订单号（如 20261227...）'
+                className='min-h-11 flex-1 rounded-xl border border-stone-300 bg-white px-3.5 text-sm text-stone-900 placeholder:text-stone-400 focus:border-stone-500 focus:outline-none dark:border-white/15 dark:bg-black/30 dark:text-stone-100'
+              />
+              <button
+                type='submit'
+                disabled={loading || !afdianOrder.trim()}
+                className='inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-stone-950 px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60 dark:bg-lime-300 dark:text-stone-950'
+              >
+                {loading && (
+                  <Loader2
+                    aria-hidden='true'
+                    className='h-4 w-4 animate-spin'
+                  />
+                )}
+                领取激活码
+              </button>
+            </div>
+          </form>
+        )}
 
         {!loading && data?.licenseKey && (
           <>

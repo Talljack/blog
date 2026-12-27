@@ -1,36 +1,26 @@
 'use client'
 
 import { useState } from 'react'
-import { CreditCard, Loader2, QrCode } from 'lucide-react'
-import LtzfCheckoutModal from './LtzfCheckoutModal'
+import { CreditCard, Loader2 } from 'lucide-react'
 
 type Props = {
   endpoint: string
   currency: string
   label: string
-  provider?: 'stripe' | 'ltzf'
-  channel?: 'wxpay' | 'alipay'
   variant?: 'primary' | 'secondary'
 }
 
-/** Handles either Stripe Checkout redirect or 蓝兔支付 (LTZF) WeChat/Alipay QR modal. */
+/** POSTs to a Stripe Checkout endpoint and redirects to the hosted payment page. */
 export default function CheckoutButton({
   endpoint,
   currency,
   label,
-  provider = 'stripe',
-  channel,
   variant = 'primary',
 }: Props) {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
-  const [modalOpen, setModalOpen] = useState(false)
 
   const start = async () => {
-    if (provider === 'ltzf' && channel) {
-      setModalOpen(true)
-      return
-    }
     setLoading(true)
     setError('')
     try {
@@ -59,39 +49,28 @@ export default function CheckoutButton({
       : 'border border-stone-300 text-stone-800 hover:border-stone-400 dark:border-white/15 dark:text-stone-200 dark:hover:border-white/30'
 
   return (
-    <>
-      <span className='relative inline-flex'>
-        <button
-          type='button'
-          onClick={start}
-          disabled={loading}
-          className={`${base} ${styles}`}
-        >
-          {loading ? (
-            <Loader2 aria-hidden='true' className='h-4 w-4 animate-spin' />
-          ) : provider === 'ltzf' ? (
-            <QrCode aria-hidden='true' className='h-4 w-4' />
-          ) : (
-            <CreditCard aria-hidden='true' className='h-4 w-4' />
-          )}
-          {label}
-        </button>
-        {error && (
-          <span
-            role='alert'
-            className='absolute left-0 top-full mt-1 w-max max-w-[min(80vw,28rem)] text-xs text-rose-600 dark:text-rose-400'
-          >
-            {error}
-          </span>
+    <span className='relative inline-flex'>
+      <button
+        type='button'
+        onClick={start}
+        disabled={loading}
+        className={`${base} ${styles}`}
+      >
+        {loading ? (
+          <Loader2 aria-hidden='true' className='h-4 w-4 animate-spin' />
+        ) : (
+          <CreditCard aria-hidden='true' className='h-4 w-4' />
         )}
-      </span>
-      {provider === 'ltzf' && channel && modalOpen && (
-        <LtzfCheckoutModal
-          channel={channel}
-          open={modalOpen}
-          onClose={() => setModalOpen(false)}
-        />
+        {label}
+      </button>
+      {error && (
+        <span
+          role='alert'
+          className='absolute left-0 top-full mt-1 w-max max-w-[min(80vw,28rem)] text-xs text-rose-600 dark:text-rose-400'
+        >
+          {error}
+        </span>
       )}
-    </>
+    </span>
   )
 }
