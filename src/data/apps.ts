@@ -137,24 +137,29 @@ export const allApps: AppCatalogItem[] = [
     route: '/snappaste',
     name: '闪贴 SnapPaste',
     enName: 'SnapPaste',
-    eyebrow: 'NATIVE MACOS CLIPBOARD · AI STAMP · VISION OCR',
+    eyebrow: 'NATIVE MACOS CLIPBOARD · AI STAMP · MCP & CLI',
     tagline:
-      '5.2MB 纯原生 Swift 6 剪贴板：AI 截图自带徕卡模型标，按 ⌥V 直接搜图里的字。',
+      '6.1MB 纯原生 Swift 6 剪贴板：AI 截图自带徕卡标、⌥V 搜图里的字，内置 sp CLI 与本地 MCP 直连 AI Agent。',
     description:
-      '专为每天复制代码、链接和 AI 截图的 Mac 用户打造：按 ⌥V 弹出底部卡片货架，支持 Paste Stack 顺序粘贴栈与 ⇧⏎ 纯文本直贴；截图后台自动跑端侧 Vision OCR，搜报错关键字秒出图；在 T3 Code、Cursor、Claude 及 19 款终端 AI CLI 截图自动加模型与思考档位底栏（支持手动补盖，⌘E 秒切无损原图）。已通过 Apple 官方公证，中英双语，100% 本地隐私。',
+      '专为每天复制代码、链接和 AI 截图的 Mac 用户打造：按 ⌥V 弹出底部卡片货架，支持 Paste Stack 顺序粘贴栈与 ⇧⏎ 纯文本直贴；截图后台自动跑端侧 Vision OCR，搜报错关键字秒出图；在 T3 Code、Cursor、Claude 及 19 款终端 AI CLI 截图自动加模型与思考档位底栏（⌘E 秒切原图）；内置 sp 命令行 TUI 与本地 MCP Server，一行 sp setup 让 Claude Code / Cursor / Antigravity / Codex 直接读取剪贴板与看图。已通过 Apple 官方公证，中英双语，100% 本地隐私。',
     category: 'macos',
     platforms: ['macOS 14+', 'Apple Silicon + Intel', '中英双语'],
     accent: 'indigo',
     icon: 'clipboard',
     featured: true,
-    statusBadge: 'v1.1 · macOS',
+    statusBadge: 'v1.2 · macOS',
     pricing:
       '30 条以内全功能永久免费 · Pro ¥68 / $9.99 一次买断（2 台 Mac，无订阅）',
     privacyNote:
-      '已通过 Apple 官方公证，历史只存本机（0700/0600），零遥测、零云同步；自动跳过 1Password、Bitwarden、KeyBox 等密码管理器。',
-    macDownloadUrl: '/downloads/snappaste/SnapPaste-1.1.0-macOS.dmg',
-    stack: ['Swift 6', 'SwiftUI', 'AppKit', 'Vision OCR'],
+      '已通过 Apple 官方公证，历史只存本机（0700/0600），零遥测、零云同步；自动跳过 1Password、Bitwarden、KeyBox 等密码管理器，本地 MCP 开关可随时关闭。',
+    macDownloadUrl: '/downloads/snappaste/SnapPaste-1.2.0-macOS.dmg',
+    stack: ['Swift 6', 'SwiftUI', 'AppKit', 'Vision OCR', 'MCP / CLI'],
     highlights: [
+      {
+        title: '内置 sp CLI 与本地 MCP Server',
+        description:
+          '自带交互式终端 TUI（sp）与零依赖本地 Stdio MCP（sp mcp），执行 sp setup 一键接入 Claude Code、Cursor、Antigravity 与 Codex，支持检索 OCR 与原生多模态看图。',
+      },
       {
         title: 'AI 截图徕卡印章（支持手动补盖）',
         description:
@@ -169,11 +174,6 @@ export const allApps: AppCatalogItem[] = [
         title: '⌥V 货架 + Paste Stack 粘贴栈',
         description:
           '← → 选择、⏎ 直贴、⇧⏎ 无格式纯文本直贴、⌘1–⌘9 秒贴；开启粘贴栈后连续复制的内容按顺序逐条贴出，填表整理极快。',
-      },
-      {
-        title: '5.2MB 原生轻量 + 本地隐私防护',
-        description:
-          '纯 Swift 6 打造，已过 Apple 公证，默认跳过密码软件与系统敏感剪贴板，支持自定义忽略应用、限时暂停与应用内一键检查更新。',
       },
     ],
     screenshots: [
