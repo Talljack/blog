@@ -280,41 +280,43 @@ export const allApps: AppCatalogItem[] = [
     route: '/rove',
     name: '毛豆漫行 RoveDrive',
     enName: 'RoveDrive',
-    eyebrow: 'TESLA COMPANION · FOOTPRINT MAP',
+    eyebrow: 'TESLA COMPANION · OFFLINE BLE KEY & AI COPILOT',
     tagline:
-      '纯原生特斯拉暗黑座舱伴侣：176 国点亮足迹、动态轨迹视频与能耗归因。',
+      '原生特斯拉暗黑座舱伴侣：免费 iPhone / Apple Watch 离线蓝牙钥匙、AI 副驾与 176 国足迹。',
     description:
-      '用纯原生 SwiftUI 打造的特斯拉车主行程与能耗伴侣：自动记录每一段驾驶与充电，点亮全球 176 国足迹地图、一键生成 9:16 动态轨迹短视频，精准拆解停放掉电原因、代驾电子围栏看护，并支持谷电智能充与多国里程报税 PDF 导出。',
+      '纯原生 Swift 6 打造的特斯拉伴侣 App。iPhone 与 Apple Watch 独立离线蓝牙钥匙、19 把车端钥匙管理与多车切换永久免费，地库无信号也能 300ms 内直接解锁；内置接入全部行程、充电与账本数据的 AI 副驾（支持语音、票据 OCR 与 26 类确认控车动作），并提供 176 国点亮足迹海报、9:16 轨迹短视频、停放掉电归因、代驾电子围栏、谷电智能充与 16 币种用车账本报税导出。',
     category: 'ios',
-    platforms: ['iOS', 'watchOS'],
+    platforms: ['iOS 18+', 'watchOS'],
     accent: 'amber',
     icon: 'car',
     featured: true,
-    statusBadge: 'App Store',
-    pricing: '免费体验 · Pro 解锁完整轨迹视频、能耗归因与报税导出',
-    privacyNote: '车辆行程数据本地加密归档，支持私有 iCloud 同步与离线导出。',
+    statusBadge: 'v1.2 · App Store',
+    pricing:
+      '离线蓝牙钥匙、多车切换与基础控车免费 · Pro 国区 ¥18/月（¥128/年），海外 $4.99/月（$39.99/年），含 7 天免费试用',
+    privacyNote:
+      '使用官方 Tesla OAuth 2.0 与虚拟车钥匙签名，绝不保存账号密码；仅按需申请蓝牙（离线控车）、定位（找车与靠近切车）与语音权限，历史记录可随时导出或清空。',
     appStoreUrl: 'https://apps.apple.com/cn/app/id6812572524',
-    stack: ['SwiftUI', 'MapKit', 'watchOS', 'Fleet API'],
+    stack: ['Swift 6', 'SwiftUI', 'CoreBluetooth', 'Fleet Telemetry'],
     highlights: [
       {
-        title: '176 国点亮足迹 & 9:16 轨迹视频',
+        title: 'iPhone + Apple Watch 免费离线蓝牙钥匙',
         description:
-          '将每一次自驾行程变成可分享的足迹海报与 9:16 竖屏动态路线短视频。',
+          '地库零信号也能本地加密直发车端，300ms 内解锁、开前备箱与充电口，并支持 19 把车端钥匙白名单管理。',
       },
       {
-        title: '停放掉电逐项归因',
+        title: '全数据 AI 副驾 & 26 类安全动作',
         description:
-          '把哨兵模式、座舱过热保护、待机唤醒等停放耗电精确拆解到每一分钱。',
+          '打通行程、充电、停放与账本数据，支持原生语音输入、票据 OCR 记账与确认后执行的 26 类控车动作。',
       },
       {
-        title: '代驾电子围栏 & Apple Watch 控车',
+        title: '多车自动切车 & 176 国足迹短视频',
         description:
-          '开启代驾看护实时监控速度与路线范围，抬腕即可在 Apple Watch 上查看状态。',
+          '多车家庭走近自动切车，配双车同屏小组件；自动点亮中国 34 省与全球 176 国足迹，一键导出 9:16 动态路线视频。',
       },
       {
-        title: '谷电智能充 & 多国里程报税',
+        title: '停放掉电归因 & 16 币种报税账本',
         description:
-          '结合谷电电价计划自动充电预热，一键导出符合 IRS / HMRC / 人民币标准的里程报税单。',
+          '拆解哨兵、温控、低温锁电与唤醒掉电到毛；支持谷电自动充、代驾围栏与 IRS / HMRC / 人民币里程报税 PDF 导出。',
       },
     ],
   },
