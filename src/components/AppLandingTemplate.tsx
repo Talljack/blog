@@ -350,16 +350,28 @@ export default function AppLandingTemplate({ app }: { app: AppCatalogItem }) {
             </h2>
             {app.purchase.checkout ? (
               <div className='flex flex-wrap items-start gap-3'>
+                {app.purchase.externalBuyUrl && (
+                  <a
+                    href={app.purchase.externalBuyUrl}
+                    target='_blank'
+                    rel='noreferrer'
+                    className='inline-flex min-h-11 items-center gap-2 rounded-xl bg-stone-950 px-5 py-2.5 text-sm font-semibold text-white transition-transform duration-200 hover:bg-stone-800 active:scale-95 dark:bg-lime-300 dark:text-stone-950 dark:hover:bg-lime-200'
+                  >
+                    {app.purchase.externalBuyLabel || '微信 / 支付宝购买'}
+                    <ArrowUpRight aria-hidden='true' className='h-4 w-4' />
+                  </a>
+                )}
                 {app.purchase.checkout.options.map((opt, idx, all) => (
                   <CheckoutButton
-                    key={`${opt.provider ?? 'stripe'}-${opt.channel ?? opt.currency}`}
+                    key={opt.currency}
                     endpoint={app.purchase?.checkout?.endpoint ?? ''}
                     currency={opt.currency}
-                    provider={opt.provider}
-                    channel={opt.channel}
                     label={opt.label}
                     variant={
-                      idx === 0 || all.length === 1 ? 'primary' : 'secondary'
+                      !app.purchase?.externalBuyUrl &&
+                      (idx === 0 || all.length === 1)
+                        ? 'primary'
+                        : 'secondary'
                     }
                   />
                 ))}
