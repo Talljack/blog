@@ -148,7 +148,7 @@ export const allApps: AppCatalogItem[] = [
     pricing: '免费保留 30 条历史 · Pro ¥68 / $9.99 永久买断（最多 2 台 Mac）',
     privacyNote:
       '历史只存本机（目录 0700 / 文件 0600），零遥测、零云同步；仅 Pro 激活时联网一次；1Password、Bitwarden、Apple 密码等内容自动跳过。',
-    macDownloadUrl: '/downloads/snappaste/SnapPaste-1.0.0-macOS.dmg',
+    macDownloadUrl: '/downloads/snappaste/SnapPaste-1.1.0-macOS.dmg',
     stack: ['Swift 6', 'SwiftUI', 'AppKit', 'Vision OCR'],
     highlights: [
       {
