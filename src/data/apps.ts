@@ -71,10 +71,15 @@ export type AppPurchase = {
   note?: string
   ctaLabel?: string
   ctaUrl?: string
-  /** Stripe Checkout endpoint; renders one buy button per option (e.g. CNY and USD). */
+  /** Checkout endpoints/options (Stripe redirect or LTZF WeChat/Alipay QR). */
   checkout?: {
     endpoint: string
-    options: { currency: string; label: string }[]
+    options: {
+      currency: string
+      label: string
+      provider?: 'stripe' | 'ltzf'
+      channel?: 'wxpay' | 'alipay'
+    }[]
   }
 }
 
@@ -206,14 +211,29 @@ export const allApps: AppCatalogItem[] = [
         '一次购买，不订阅，最多 2 台 Mac',
         '仅首次激活联网，之后完全离线可用',
       ],
-      note: '免费版不限时间、功能完整，只限制保留最近 30 条。支持银行卡、Apple Pay 付款，付款后立即得到激活码并发到邮箱；换电脑前在旧 Mac 上「停用此设备」即可释放名额。需要团队授权或遇到问题，请发邮件联系。',
+      note: '免费版不限时间、功能完整，只限制保留最近 30 条。支持微信扫码、支付宝扫码、银行卡及 Apple Pay 付款，付款后立即得到激活码（填写邮箱同步发送备份）；换电脑前在旧 Mac 上「停用此设备」即可释放名额。需要团队授权或遇到问题，请发邮件联系。',
       ctaLabel: '邮件联系',
       ctaUrl: 'mailto:support@talljack.com?subject=SnapPaste%20Pro',
       checkout: {
         endpoint: '/api/snappaste/checkout',
         options: [
-          { currency: 'cny', label: '立即购买 · ¥68' },
-          { currency: 'usd', label: 'Buy in USD · $9.99' },
+          {
+            currency: 'cny',
+            label: '微信扫码 · ¥68',
+            provider: 'ltzf',
+            channel: 'wxpay',
+          },
+          {
+            currency: 'cny',
+            label: '支付宝扫码 · ¥68',
+            provider: 'ltzf',
+            channel: 'alipay',
+          },
+          {
+            currency: 'usd',
+            label: '刷卡 / Apple Pay · $9.99',
+            provider: 'stripe',
+          },
         ],
       },
     },

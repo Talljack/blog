@@ -352,9 +352,11 @@ export default function AppLandingTemplate({ app }: { app: AppCatalogItem }) {
               <div className='flex flex-wrap items-start gap-3'>
                 {app.purchase.checkout.options.map((opt, idx, all) => (
                   <CheckoutButton
-                    key={opt.currency}
+                    key={`${opt.provider ?? 'stripe'}-${opt.channel ?? opt.currency}`}
                     endpoint={app.purchase?.checkout?.endpoint ?? ''}
                     currency={opt.currency}
+                    provider={opt.provider}
+                    channel={opt.channel}
                     label={opt.label}
                     variant={
                       idx === 0 || all.length === 1 ? 'primary' : 'secondary'
