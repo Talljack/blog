@@ -342,30 +342,39 @@ export default function RoveLandingClient() {
         <div className='grid grid-cols-1 md:grid-cols-3 gap-5'>
           {[
             {
-              src: '/rove/01-footprint-world.png',
-              alt: 'Global Lit Footprint Map',
+              file: '01-footprint-world.png',
+              zhAlt: '全球 176 国点亮足迹地图',
+              enAlt: 'Global Lit Footprint Map',
             },
             {
-              src: '/rove/03-phantom-drain.png',
-              alt: 'Phantom Drain Attribution',
+              file: '03-phantom-drain.png',
+              zhAlt: '停放掉电四维归因',
+              enAlt: 'Phantom Drain Attribution',
             },
-            { src: '/rove/06-tax-export.png', alt: 'Mileage & Tax Export' },
-          ].map(shot => (
-            <div
-              key={shot.src}
-              className='rounded-3xl p-2.5 bg-white/[0.04] border border-white/10 hover:border-emerald-400/40 transition'
-            >
-              <Image
-                src={shot.src}
-                alt={shot.alt}
-                width={1290}
-                height={2796}
-                sizes='(min-width: 1024px) 320px, (min-width: 768px) 31vw, 90vw'
-                className='w-full h-auto rounded-2xl block'
-                priority
-              />
-            </div>
-          ))}
+            {
+              file: '06-tax-export.png',
+              zhAlt: '多国里程报税导出',
+              enAlt: 'Mileage & Tax Export',
+            },
+          ].map(shot => {
+            const src = isZh ? `/rove/${shot.file}` : `/rove/en/${shot.file}`
+            return (
+              <div
+                key={shot.file}
+                className='rounded-3xl p-2.5 bg-white/[0.04] border border-white/10 hover:border-emerald-400/40 transition'
+              >
+                <Image
+                  src={src}
+                  alt={isZh ? shot.zhAlt : shot.enAlt}
+                  width={1290}
+                  height={2796}
+                  sizes='(min-width: 1024px) 320px, (min-width: 768px) 31vw, 90vw'
+                  className='w-full h-auto rounded-2xl block'
+                  priority
+                />
+              </div>
+            )
+          })}
         </div>
       </section>
 

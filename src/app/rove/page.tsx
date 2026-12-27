@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     url: 'https://www.talljack.me/rove',
     type: 'website',
     images: [
-      { url: '/rove/01-footprint-world.png', width: 1290, height: 2796 },
+      { url: '/rove/en/01-footprint-world.png', width: 1290, height: 2796 },
     ],
   },
 }
