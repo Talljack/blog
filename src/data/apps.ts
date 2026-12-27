@@ -179,8 +179,9 @@ export const allApps: AppCatalogItem[] = [
     screenshots: [
       {
         src: '/snappaste/hero-promo.png',
-        alt: 'SnapPaste 闪贴 v1.1：AI 截图自带徕卡标，按 ⌥V 直接搜图里的字',
-        caption: 'SnapPaste v1.1 · AI 截图徕卡印章 + ⌥V 底部卡片货架',
+        alt: 'SnapPaste 闪贴 v1.2：AI 截图自带徕卡标、⌥V 搜图里的字，内置 sp CLI 与本地 MCP',
+        caption:
+          'SnapPaste v1.2 · AI 截图徕卡印章 + ⌥V 底部卡片货架 + sp CLI / MCP',
         width: 1600,
         height: 900,
       },
@@ -213,7 +214,7 @@ export const allApps: AppCatalogItem[] = [
         '一次买断，告别年费订阅，最多激活 2 台 Mac（支持停用换机）',
         '仅首次激活联网，之后永久离线可用 · 支持 14 天无理由退款',
       ],
-      note: '免费版不限时间、包含全部核心功能（AI 印章、OCR 搜图、Paste Stack），仅限制保留最近 30 条。银行卡 / Apple Pay 付款后自动弹出激活码并发邮箱；微信 / 支付宝通过爱发电购买后可凭订单号自助领码。',
+      note: '免费版不限时间、包含全部核心功能（AI 印章、OCR 搜图、Paste Stack、sp CLI & 本地 MCP），仅限制保留最近 30 条。银行卡 / Apple Pay 付款后自动弹出激活码并发邮箱；微信 / 支付宝通过爱发电购买后可凭订单号自助领码。',
       claimLabel: '爱发电订单自助领码 →',
       claimUrl: '/snappaste/success',
       ctaLabel: '邮件联系',
