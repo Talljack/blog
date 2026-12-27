@@ -1,0 +1,14 @@
+{
+  "version": "0.7.0",
+  "build": 9,
+  "publishedAt": "2026-12-27T09:20:00Z",
+  "minimumSystemVersion": "14.0",
+  "dmgUrl": "https://www.talljack.me/downloads/keybox/KeyBox-0.7.0-macOS.dmg",
+  "mirrorUrl": "https://github.com/Talljack/keybox-mcp/releases/download/v0.7.0/KeyBox-0.7.0-macOS.dmg",
+  "sha256": "a7773dc0cecc375e32c65003bf84c502c550c446417172ff3a22cd33c14e78d5",
+  "sizeBytes": 8727642,
+  "notes": {
+    "zh": "Obsidian 深色 + Apple 浅色双模 UI 改版、1 键 AI Agent (MCP) 开关、⌥↩ 零明文句柄粘贴、自定义标签、快捷键速查表、Chrome/Arc 内联自动填充插件与开机自启。",
+    "en": "Obsidian Dark + Apple Native Light UI redesign, 1-click AI Agent (MCP) toggle, Option+Return zero-plaintext handle paste, custom tags, shortcuts cheat sheet, Chrome/Arc inline AutoFill extension, and auto Launch at Login."
+  }
+}
