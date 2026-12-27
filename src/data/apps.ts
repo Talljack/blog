@@ -71,6 +71,9 @@ export type AppPurchase = {
   note?: string
   ctaLabel?: string
   ctaUrl?: string
+  /** Optional self-service claim link (e.g. Afdian order claim page). */
+  claimUrl?: string
+  claimLabel?: string
   /** Optional external checkout URL (e.g. Afdian for WeChat/Alipay). */
   externalBuyUrl?: string
   externalBuyLabel?: string
@@ -134,82 +137,85 @@ export const allApps: AppCatalogItem[] = [
     route: '/snappaste',
     name: '闪贴 SnapPaste',
     enName: 'SnapPaste',
-    eyebrow: 'CLIPBOARD HISTORY · AI SCREENSHOT STAMP',
+    eyebrow: 'NATIVE MACOS CLIPBOARD · AI STAMP · VISION OCR',
     tagline:
-      '按 ⌥V 就能翻出来的原生 macOS 剪贴板历史，AI 截图自动带上模型印章。',
+      '5.2MB 纯原生 Swift 6 剪贴板：AI 截图自带徕卡模型标，按 ⌥V 直接搜图里的字。',
     description:
-      '给每天复制代码、链接和 AI 截图的人做的 macOS 剪贴板工具：按 ⌥V 弹出底部卡片货架，⏎ 直接贴回刚才的 App，⌘1–⌘9 秒贴；在 T3 Code、Cursor、Claude 等 AI 工具里截图，会自动在底部加一条模型与思考档位信息，原图随时可切回；密码管理器里的内容默认不记录，历史只存在本机。',
+      '专为每天复制代码、链接和 AI 截图的 Mac 用户打造：按 ⌥V 弹出底部卡片货架，支持 Paste Stack 顺序粘贴栈与 ⇧⏎ 纯文本直贴；截图后台自动跑端侧 Vision OCR，搜报错关键字秒出图；在 T3 Code、Cursor、Claude 及 19 款终端 AI CLI 截图自动加模型与思考档位底栏（支持手动补盖，⌘E 秒切无损原图）。已通过 Apple 官方公证，中英双语，100% 本地隐私。',
     category: 'macos',
-    platforms: ['macOS 14+', 'Apple Silicon + Intel'],
+    platforms: ['macOS 14+', 'Apple Silicon + Intel', '中英双语'],
     accent: 'indigo',
     icon: 'clipboard',
     featured: true,
-    statusBadge: 'v1.0 · macOS',
-    pricing: '免费保留 30 条历史 · Pro ¥68 / $9.99 永久买断（最多 2 台 Mac）',
+    statusBadge: 'v1.1 · macOS',
+    pricing:
+      '30 条以内全功能永久免费 · Pro ¥68 / $9.99 一次买断（2 台 Mac，无订阅）',
     privacyNote:
-      '历史只存本机（目录 0700 / 文件 0600），零遥测、零云同步；仅 Pro 激活时联网一次；1Password、Bitwarden、Apple 密码等内容自动跳过。',
+      '已通过 Apple 官方公证，历史只存本机（0700/0600），零遥测、零云同步；自动跳过 1Password、Bitwarden、KeyBox 等密码管理器。',
     macDownloadUrl: '/downloads/snappaste/SnapPaste-1.1.0-macOS.dmg',
     stack: ['Swift 6', 'SwiftUI', 'AppKit', 'Vision OCR'],
     highlights: [
       {
-        title: '⌥V 底部卡片货架',
+        title: 'AI 截图徕卡印章（支持手动补盖）',
         description:
-          '← → 选择，⏎ 贴回上一个 App，⌘1–⌘9 直接粘贴第 N 条，卡片也能拖进任意窗口。',
+          '在 T3 Code、Cursor、Orca、Paseo、Claude 及 19 款终端 AI CLI 截图自动追加模型与思考档位底栏，不联网、不裁切原图，⌘E 秒切无损原图，灯箱内可随时手动补盖或修改。',
       },
       {
-        title: 'AI 截图模型印章',
+        title: '截图后台 Vision OCR 搜字',
         description:
-          '在 T3 Code、Cursor、Orca、Paseo、Claude 和 19 款终端 AI CLI 里截图，底部自动追加模型与思考档位，⌘E 切回无损原图。',
+          '新截图入库后后台端侧自动提取中英文文字并建索引，按 ⌥V 直接搜报错信息、验证码或代码关键词即可命中对应截图。',
       },
       {
-        title: '默认跳过密码与敏感内容',
+        title: '⌥V 货架 + Paste Stack 粘贴栈',
         description:
-          '识别密码管理器和 macOS 隐藏 / 临时剪贴板标记，可自定义忽略应用，共享屏幕前还能暂停记录 15–60 分钟。',
+          '← → 选择、⏎ 直贴、⇧⏎ 无格式纯文本直贴、⌘1–⌘9 秒贴；开启粘贴栈后连续复制的内容按顺序逐条贴出，填表整理极快。',
       },
       {
-        title: '智能预览与离线 OCR',
+        title: '5.2MB 原生轻量 + 本地隐私防护',
         description:
-          '色值显示色块，链接显示域名，图片用 Vision 离线识别文字，Finder 文件保留路径，文本记录可以直接改。',
+          '纯 Swift 6 打造，已过 Apple 公证，默认跳过密码软件与系统敏感剪贴板，支持自定义忽略应用、限时暂停与应用内一键检查更新。',
       },
     ],
     screenshots: [
       {
-        src: '/snappaste/shelf.png',
-        alt: '按 ⌥V 弹出的底部卡片货架，包含带 AI 印章的截图、笔记、色值和终端命令',
-        caption: '⌥V 底部卡片货架',
-        width: 2612,
-        height: 752,
-      },
-      {
-        src: '/snappaste/main-window.png',
-        alt: '主窗口：左侧记录列表，右侧带模型印章的截图预览',
-        caption: '主窗口 · 搜索、筛选与预览',
-        width: 1864,
-        height: 1360,
+        src: '/snappaste/hero-promo.png',
+        alt: 'SnapPaste 闪贴 v1.1：AI 截图自带徕卡标，按 ⌥V 直接搜图里的字',
+        caption: 'SnapPaste v1.1 · AI 截图徕卡印章 + ⌥V 底部卡片货架',
+        width: 1600,
+        height: 900,
       },
       {
         src: '/snappaste/ai-stamp-example.png',
         alt: '底部追加了模型与思考档位信息的代码截图',
-        caption: 'AI 印章只追加底栏，不改原图像素',
+        caption: 'AI 印章只追加底栏，不改原图像素，⌘E 随时切原图',
         width: 1400,
         height: 880,
       },
       {
+        src: '/snappaste/main-window.png',
+        alt: '主窗口：左侧记录列表，右侧带模型印章的截图预览',
+        caption: '主窗口 · 全文/OCR 搜图、筛选与预览',
+        width: 1864,
+        height: 1360,
+      },
+      {
         src: '/snappaste/settings-privacy.png',
         alt: '隐私设置：密码管理器防护、自定义忽略应用与历史上限',
-        caption: '隐私与缓存设置',
+        caption: '隐私防护、自定义 AI 工具与中英双语设置',
         width: 1612,
         height: 1278,
       },
     ],
     purchase: {
-      priceLabel: '¥68 永久买断',
+      priceLabel: '¥68 / $9.99 永久买断',
       points: [
-        '历史上限可选 50 / 100 / 200 条',
-        '一次购买，不订阅，最多 2 台 Mac',
-        '仅首次激活联网，之后完全离线可用',
+        '历史上限可选 50 / 100 / 200 条（免费版 30 条全功能不限时）',
+        '一次买断，告别年费订阅，最多激活 2 台 Mac（支持停用换机）',
+        '仅首次激活联网，之后永久离线可用 · 支持 14 天无理由退款',
       ],
-      note: '免费版不限时间、功能完整，只限制保留最近 30 条。支持银行卡、Apple Pay 及爱发电（微信/支付宝）付款，付款后立即得到激活码（爱发电付款后可凭订单号在领码页自助领取，备注邮箱同步发邮件）；换电脑前在旧 Mac 上「停用此设备」即可释放名额。',
+      note: '免费版不限时间、包含全部核心功能（AI 印章、OCR 搜图、Paste Stack），仅限制保留最近 30 条。银行卡 / Apple Pay 付款后自动弹出激活码并发邮箱；微信 / 支付宝通过爱发电购买后可凭订单号自助领码。',
+      claimLabel: '爱发电订单自助领码 →',
+      claimUrl: '/snappaste/success',
       ctaLabel: '邮件联系',
       ctaUrl: 'mailto:support@talljack.com?subject=SnapPaste%20Pro',
       externalBuyUrl: process.env.NEXT_PUBLIC_SNAPPASTE_AFDIAN_URL || undefined,
