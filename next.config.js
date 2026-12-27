@@ -59,8 +59,13 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: '/downloads/snappaste/SnapPaste-1.1.0-macOS.dmg',
+        destination: '/downloads/snappaste/SnapPaste-1.2.0-macOS.dmg',
+        permanent: false,
+      },
+      {
         source: '/downloads/snappaste/SnapPaste-1.0.0-macOS.dmg',
-        destination: '/downloads/snappaste/SnapPaste-1.1.0-macOS.dmg',
+        destination: '/downloads/snappaste/SnapPaste-1.2.0-macOS.dmg',
         permanent: false,
       },
       {

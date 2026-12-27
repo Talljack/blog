@@ -1,8 +1,8 @@
 {
-  "version": "1.1.0",
-  "dmgUrl": "https://www.talljack.me/downloads/snappaste/SnapPaste-1.1.0-macOS.dmg",
-  "sha256": "59f3b4a297182903126823e5e270b37432c43ac9b299171726ac8031f19ecfdf",
-  "notes": "新增截图后台 Vision OCR 搜索索引、预览灯箱手动补盖/编辑 AI 印章、顺序粘贴栈（Paste Stack）、⇧⏎ 纯文本粘贴、应用内检查更新与中英双语界面。",
-  "notesEn": "Added background Vision OCR search indexing, manual AI stamp editor in Lightbox, FIFO Paste Stack, Shift+Return plain-text paste, in-app update checker, and English/Chinese UI.",
+  "version": "1.2.0",
+  "dmgUrl": "https://www.talljack.me/downloads/snappaste/SnapPaste-1.2.0-macOS.dmg",
+  "sha256": "8a46805eafac7afb62dc4f1a0fce76b02c3b0fe1fbd6261ede6f8df5d8ec2416",
+  "notes": "新增内置 sp 命令行与交互式终端 TUI、零依赖本地 MCP Server（sp mcp，支持剪贴板/OCR 检索与原生多模态看图），以及 sp setup 一键接入 Claude Code / Cursor / Antigravity / Codex。",
+  "notesEn": "Added bundled sp CLI with interactive terminal TUI, zero-dependency local MCP server (sp mcp with clipboard/OCR search & native multimodal image return), and sp setup auto-wiring for Claude Code, Cursor, Antigravity & Codex.",
   "minMacOS": "14.0"
 }
