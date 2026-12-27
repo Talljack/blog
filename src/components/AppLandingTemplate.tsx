@@ -405,9 +405,20 @@ export default function AppLandingTemplate({ app }: { app: AppCatalogItem }) {
           {app.purchase.note && (
             <p className='mt-5 border-t border-stone-200/70 pt-4 text-sm leading-6 text-stone-600 dark:border-white/10 dark:text-stone-400'>
               {app.purchase.note}
-              {app.purchase.checkout && app.purchase.ctaUrl && (
+              {app.purchase.claimUrl && (
                 <>
                   {' '}
+                  <Link
+                    href={app.purchase.claimUrl}
+                    className='font-medium text-stone-900 underline decoration-stone-400 underline-offset-4 hover:text-lime-700 dark:text-stone-100 dark:hover:text-lime-300'
+                  >
+                    {app.purchase.claimLabel || '自助领取激活码 →'}
+                  </Link>
+                </>
+              )}
+              {app.purchase.checkout && app.purchase.ctaUrl && (
+                <>
+                  {' · '}
                   <a
                     href={app.purchase.ctaUrl}
                     className='underline decoration-stone-300 underline-offset-4 hover:text-stone-950 dark:hover:text-white'
