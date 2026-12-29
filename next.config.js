@@ -95,7 +95,7 @@ const nextConfig = {
     return [
       {
         source: '/api/pino-ai/:path*',
-        destination: 'https://pino-ai.yugang-cao12.workers.dev/:path*',
+        destination: 'https://youxuplan.top/:path*',
       },
     ]
   },
@@ -108,7 +108,7 @@ const nextConfig = {
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https:",
       "font-src 'self' data:",
-      "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://pino-ai.yugang-cao12.workers.dev",
+      "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://youxuplan.top",
       "frame-src 'self'",
       "base-uri 'self'",
       "form-action 'self'",
@@ -121,7 +121,7 @@ const nextConfig = {
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https:",
       "font-src 'self' data:",
-      "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://pino-ai.yugang-cao12.workers.dev",
+      "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://youxuplan.top",
       "frame-src 'self' https://platform.twitter.com https://syndication.twitter.com",
       "base-uri 'self'",
       "form-action 'self'",
