@@ -19,8 +19,10 @@ import {
   X,
 } from 'lucide-react'
 import { allApps } from '@/data/apps'
+import { getLocalizedApp } from '@/data/appsEn'
 import { allToolkitItems } from '@/data/toolkit'
 import { siteConfig } from '@/lib/config'
+import { useLocale } from './LocaleProvider'
 
 interface SearchPostResult {
   type: string
@@ -32,7 +34,7 @@ interface SearchPostResult {
 
 interface PaletteItem {
   id: string
-  group: '文章' | '应用' | '开源与 Skills' | '页面' | '快捷操作'
+  group: string
   title: string
   subtitle?: string
   icon: 'post' | 'app' | 'tool' | 'nav' | 'theme' | 'copy' | 'rss'
@@ -42,6 +44,7 @@ interface PaletteItem {
 export default function CommandPalette() {
   const router = useRouter()
   const { resolvedTheme, setTheme } = useTheme()
+  const { locale, isZh } = useLocale()
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [postResults, setPostResults] = useState<SearchPostResult[]>([])
@@ -132,7 +135,7 @@ export default function CommandPalette() {
     for (const post of postResults) {
       list.push({
         id: `post-${post.slug || post.url}`,
-        group: '文章',
+        group: isZh ? '文章' : 'Posts',
         title: post.title,
         subtitle: post.description,
         icon: 'post',
@@ -144,20 +147,22 @@ export default function CommandPalette() {
     }
 
     // 2. Matching apps (instant client filter)
+    const localizedApps = allApps.map(app => getLocalizedApp(app, locale))
     const matchedApps = q
-      ? allApps.filter(
+      ? localizedApps.filter(
           app =>
             app.name.toLowerCase().includes(q) ||
+            app.enName.toLowerCase().includes(q) ||
             app.tagline.toLowerCase().includes(q) ||
             app.slug.toLowerCase().includes(q) ||
             app.platforms.some(p => p.toLowerCase().includes(q))
         )
-      : allApps.slice(0, 4)
+      : localizedApps.slice(0, 4)
 
     for (const app of matchedApps) {
       list.push({
         id: `app-${app.slug}`,
-        group: '应用',
+        group: isZh ? '应用' : 'Apps',
         title: app.name,
         subtitle: app.tagline,
         icon: 'app',
@@ -184,7 +189,7 @@ export default function CommandPalette() {
     for (const tool of matchedTools) {
       list.push({
         id: `tool-${tool.id}`,
-        group: '开源与 Skills',
+        group: isZh ? '开源与 Skills' : 'Open Source & Skills',
         title: tool.name,
         subtitle: tool.tagline,
         icon: 'tool',
@@ -197,9 +202,13 @@ export default function CommandPalette() {
 
     // 3. Quick navigation pages
     const navPages = [
-      { name: '首页', href: '/', desc: 'Talljack 个人主页' },
+      {
+        name: isZh ? '首页' : 'Home',
+        href: '/',
+        desc: isZh ? 'Talljack 个人主页' : 'Talljack Home',
+      },
       ...siteConfig.navigation.map(n => ({
-        name: n.name,
+        name: isZh ? n.name : n.enName,
         href: n.href,
         desc: n.href,
       })),
@@ -214,7 +223,7 @@ export default function CommandPalette() {
     for (const nav of matchedNav) {
       list.push({
         id: `nav-${nav.href}`,
-        group: '页面',
+        group: isZh ? '页面' : 'Pages',
         title: nav.name,
         subtitle: nav.desc,
         icon: 'nav',
@@ -229,8 +238,15 @@ export default function CommandPalette() {
     const actions: PaletteItem[] = [
       {
         id: 'action-theme',
-        group: '快捷操作',
-        title: resolvedTheme === 'dark' ? '切换为浅色模式' : '切换为深色模式',
+        group: isZh ? '快捷操作' : 'Quick Actions',
+        title:
+          resolvedTheme === 'dark'
+            ? isZh
+              ? '切换为浅色模式'
+              : 'Switch to Light Mode'
+            : isZh
+              ? '切换为深色模式'
+              : 'Switch to Dark Mode',
         subtitle: 'Light / Dark',
         icon: 'theme',
         action: () => {
@@ -240,8 +256,8 @@ export default function CommandPalette() {
       },
       {
         id: 'action-copy-url',
-        group: '快捷操作',
-        title: '复制当前页面链接',
+        group: isZh ? '快捷操作' : 'Quick Actions',
+        title: isZh ? '复制当前页面链接' : 'Copy Current URL',
         subtitle: typeof window !== 'undefined' ? window.location.pathname : '',
         icon: 'copy',
         action: () => {
@@ -255,8 +271,8 @@ export default function CommandPalette() {
       },
       {
         id: 'action-rss',
-        group: '快捷操作',
-        title: '打开 RSS 订阅源',
+        group: isZh ? '快捷操作' : 'Quick Actions',
+        title: isZh ? '打开 RSS 订阅源' : 'Open RSS Feed',
         subtitle: '/feed.xml',
         icon: 'rss',
         action: () => {
@@ -277,7 +293,16 @@ export default function CommandPalette() {
     list.push(...matchedActions)
 
     return list
-  }, [query, postResults, router, resolvedTheme, setTheme, closePalette])
+  }, [
+    query,
+    postResults,
+    router,
+    resolvedTheme,
+    setTheme,
+    closePalette,
+    locale,
+    isZh,
+  ])
 
   // Clamp active index when items change
   const safeActiveIndex =
@@ -362,12 +387,22 @@ export default function CommandPalette() {
       <button
         type='button'
         onClick={() => setOpen(true)}
-        aria-label='打开全局搜索命令面板 (⌘K)'
-        title='搜索文章、应用与快捷命令 (⌘K)'
+        aria-label={
+          isZh
+            ? '打开全局搜索命令面板 (⌘K)'
+            : 'Open global search command palette (⌘K)'
+        }
+        title={
+          isZh
+            ? '搜索文章、应用与快捷命令 (⌘K)'
+            : 'Search posts, apps & commands (⌘K)'
+        }
         className='inline-flex items-center gap-2 rounded-lg border border-stone-200/90 bg-white/80 px-2.5 py-1.5 text-xs text-stone-500 transition-colors hover:border-stone-300 hover:text-stone-900 dark:border-white/10 dark:bg-white/[0.04] dark:text-stone-400 dark:hover:border-white/20 dark:hover:text-stone-100 sm:px-3'
       >
         <Search className='h-3.5 w-3.5 shrink-0' />
-        <span className='hidden md:inline'>搜索文章、应用...</span>
+        <span className='hidden md:inline'>
+          {isZh ? '搜索文章、应用...' : 'Search posts, apps...'}
+        </span>
         <kbd className='code-font hidden rounded bg-stone-100 px-1.5 py-0.5 text-[10px] text-stone-500 dark:bg-white/10 dark:text-stone-400 sm:inline'>
           ⌘K
         </kbd>
@@ -410,7 +445,11 @@ export default function CommandPalette() {
                     setActiveIndex(0)
                   }}
                   onKeyDown={handleInputKeyDown}
-                  placeholder='搜索文章、应用、页面或命令...'
+                  placeholder={
+                    isZh
+                      ? '搜索文章、应用、页面或命令...'
+                      : 'Search posts, apps, pages, or commands...'
+                  }
                   className='flex-1 bg-transparent text-sm text-stone-900 placeholder-stone-400 focus:outline-none dark:text-stone-100 dark:placeholder-stone-500'
                 />
                 <button
@@ -427,7 +466,7 @@ export default function CommandPalette() {
               <div ref={listRef} className='max-h-[58vh] overflow-y-auto p-2'>
                 {groups.length === 0 ? (
                   <div className='py-10 text-center text-sm text-stone-500 dark:text-stone-400'>
-                    没有找到匹配的内容
+                    {isZh ? '没有找到匹配的内容' : 'No matching results'}
                   </div>
                 ) : (
                   groups.map(([groupName, groupItems]) => (
@@ -480,9 +519,9 @@ export default function CommandPalette() {
               {/* Footer hints */}
               <div className='flex items-center justify-between border-t border-stone-200/80 px-4 py-2 text-[11px] text-stone-400 dark:border-white/10 dark:text-stone-500'>
                 <div className='flex items-center gap-3'>
-                  <span>↑↓ 选择</span>
-                  <span>↵ 打开</span>
-                  <span>ESC 关闭</span>
+                  <span>{isZh ? '↑↓ 选择' : '↑↓ Navigate'}</span>
+                  <span>{isZh ? '↵ 打开' : '↵ Open'}</span>
+                  <span>{isZh ? 'ESC 关闭' : 'ESC Close'}</span>
                 </div>
                 <span className='code-font'>Talljack</span>
               </div>
