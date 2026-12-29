@@ -54,36 +54,48 @@ export const openSourceProjects = [
     name: 'skills',
     description:
       '19 个开源 Agent Skills 合集（README 写作审计、多角色对抗评审、AI Agent 棘轮评测、零明文密钥、SaaS/iOS 独立开发手册），支持 npx skills add Talljack/skills。',
+    enDescription:
+      '19 open-source Agent Skills (README writer/auditor, adversarial review council, AI Agent ratchet evals, zero-plaintext secrets, indie SaaS/iOS playbooks) installable via npx skills add Talljack/skills.',
     href: 'https://github.com/Talljack/skills',
     meta: '19 SKILLS',
   },
   {
     name: 'content-manager-mcp',
     description: '处理 Markdown、生成文档和搜索笔记的 MCP Server。',
+    enDescription:
+      'MCP Server for managing Markdown, generating docs, and searching local notes.',
     href: 'https://github.com/Talljack/content-manager-mcp',
     meta: 'MCP',
   },
   {
     name: 'vue3-hotKey',
     description: '为 Vue 3 应用提供类型友好的键盘快捷键组合式 API。',
+    enDescription:
+      'Type-safe keyboard shortcut composables for Vue 3 applications.',
     href: 'https://github.com/Talljack/vue3-hotKey',
     meta: '31 STARS',
   },
   {
     name: 'vscode-auto-space',
     description: '自动处理中英文之间的空格，让混排文本更易读。',
+    enDescription:
+      'Automatically inserts clean spacing between CJK and Latin characters in VS Code.',
     href: 'https://marketplace.visualstudio.com/items?itemName=talljack.vscode-auto-space',
     meta: 'VS CODE',
   },
   {
     name: 'unplugin-remove',
     description: '在构建阶段移除 console、debugger 等不需要的代码。',
+    enDescription:
+      'Unplugin to strip console, debugger, and unwanted calls at build time.',
     href: 'https://github.com/Talljack/unplugin-remove',
     meta: 'UNPLUGIN',
   },
   {
     name: 'daily-code-stats',
     description: '通过 GitHub Action 自动记录每日代码增删统计。',
+    enDescription:
+      'Automated daily code additions and deletions tracking via GitHub Actions.',
     href: 'https://github.com/Talljack/daily-code-stats',
     meta: 'AUTOMATION',
   },

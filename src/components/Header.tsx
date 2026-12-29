@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { allApps } from '@/data/apps'
 import { siteConfig } from '@/lib/config'
 import CommandPalette from './CommandPalette'
+import { useLocale } from './LocaleProvider'
 import ThemeToggle from './ThemeToggle'
 import Logo from './Logo'
 
@@ -28,6 +29,7 @@ function isNavActive(pathname: string, href: string): boolean {
 
 export default function Header() {
   const pathname = usePathname()
+  const { isZh, toggleLocale } = useLocale()
 
   return (
     <header className='sticky top-0 z-40 w-full border-b border-stone-200/70 bg-[var(--canvas)]/85 backdrop-blur-md transition-colors dark:border-white/10'>
@@ -63,7 +65,7 @@ export default function Header() {
                             : 'text-stone-500 hover:text-stone-950 dark:text-stone-400 dark:hover:text-stone-100'
                         }`}
                       >
-                        {nav.name}
+                        {isZh ? nav.name : nav.enName}
                       </Link>
                     </li>
                   )
@@ -129,6 +131,15 @@ export default function Header() {
                   </svg>
                 </a>
               )}
+              <button
+                type='button'
+                onClick={toggleLocale}
+                className='code-font inline-flex h-10 min-w-10 items-center justify-center rounded-lg px-2 text-xs font-semibold text-stone-600 transition-colors hover:bg-stone-200/60 hover:text-stone-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 dark:text-stone-300 dark:hover:bg-white/[0.08] dark:hover:text-stone-100 sm:h-8 sm:min-w-8'
+                title={isZh ? 'Switch to English' : '切换为中文'}
+                aria-label={isZh ? 'Switch to English' : '切换为中文'}
+              >
+                {isZh ? 'EN' : '中文'}
+              </button>
               <ThemeToggle />
             </div>
           </div>
@@ -151,7 +162,7 @@ export default function Header() {
                         : 'text-stone-500 hover:text-stone-950 dark:text-stone-400 dark:hover:text-stone-100'
                     }`}
                   >
-                    {nav.name}
+                    {isZh ? nav.name : nav.enName}
                   </Link>
                 </li>
               )

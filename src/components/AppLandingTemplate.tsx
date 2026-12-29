@@ -1,14 +1,18 @@
+'use client'
+
 import Link from 'next/link'
 import Image from 'next/image'
 import {
   ArrowLeft,
   ArrowUpRight,
+  Blocks,
   Car,
   Check,
   ClipboardList,
   Clock,
   Compass,
   Download,
+  Droplets,
   Github,
   Globe,
   KeyRound,
@@ -23,7 +27,9 @@ import {
   AudioWaveform,
 } from 'lucide-react'
 import { allApps, type AppAccent, type AppCatalogItem } from '@/data/apps'
+import { getLocalizedApp } from '@/data/appsEn'
 import CheckoutButton from '@/components/CheckoutButton'
+import { useLocale } from '@/components/LocaleProvider'
 
 const accentBadgeClasses: Record<AppAccent, string> = {
   blue: 'bg-blue-500/15 text-blue-700 dark:bg-blue-400/15 dark:text-blue-300',
@@ -81,6 +87,10 @@ export function AppGlyph({
       return <Wallet aria-hidden='true' className={className} />
     case 'clipboard':
       return <ClipboardList aria-hidden='true' className={className} />
+    case 'droplets':
+      return <Droplets aria-hidden='true' className={className} />
+    case 'blocks':
+      return <Blocks aria-hidden='true' className={className} />
   }
 }
 
@@ -109,8 +119,17 @@ export function AppIconTile({
   )
 }
 
-export default function AppLandingTemplate({ app }: { app: AppCatalogItem }) {
-  const otherApps = allApps.filter(item => item.slug !== app.slug).slice(0, 4)
+export default function AppLandingTemplate({
+  app: rawApp,
+}: {
+  app: AppCatalogItem
+}) {
+  const { locale, isZh } = useLocale()
+  const app = getLocalizedApp(rawApp, locale)
+  const otherApps = allApps
+    .filter(item => item.slug !== rawApp.slug)
+    .slice(0, 4)
+    .map(item => getLocalizedApp(item, locale))
 
   const softwareSchema = {
     '@context': 'https://schema.org',
@@ -146,7 +165,7 @@ export default function AppLandingTemplate({ app }: { app: AppCatalogItem }) {
           className='inline-flex items-center gap-1.5 text-sm text-stone-500 transition-colors hover:text-stone-950 dark:text-stone-400 dark:hover:text-white'
         >
           <ArrowLeft aria-hidden='true' className='h-4 w-4' />
-          返回全部应用与工具
+          {isZh ? '返回全部应用与工具' : 'All Apps & Tools'}
         </Link>
       </div>
 
@@ -193,7 +212,7 @@ export default function AppLandingTemplate({ app }: { app: AppCatalogItem }) {
               className='inline-flex min-h-11 items-center gap-2 rounded-xl bg-stone-950 px-5 py-2.5 text-sm font-semibold text-white transition-transform duration-200 hover:bg-stone-800 active:scale-95 dark:bg-lime-300 dark:text-stone-950 dark:hover:bg-lime-200'
             >
               <Download aria-hidden='true' className='h-4 w-4' />
-              App Store 下载
+              {isZh ? 'App Store 下载' : 'Download on App Store'}
               <ArrowUpRight aria-hidden='true' className='h-4 w-4' />
             </a>
           )}
@@ -206,7 +225,7 @@ export default function AppLandingTemplate({ app }: { app: AppCatalogItem }) {
               className='inline-flex min-h-11 items-center gap-2 rounded-xl bg-lime-300 px-5 py-2.5 text-sm font-semibold text-stone-950 transition-transform duration-200 hover:bg-lime-200 active:scale-95'
             >
               <Globe aria-hidden='true' className='h-4 w-4' />
-              立即在线体验
+              {isZh ? '立即在线体验' : 'Try Online'}
               <ArrowUpRight aria-hidden='true' className='h-4 w-4' />
             </a>
           )}
@@ -219,7 +238,7 @@ export default function AppLandingTemplate({ app }: { app: AppCatalogItem }) {
               className='inline-flex min-h-11 items-center gap-2 rounded-xl border border-stone-300 bg-stone-50 px-5 py-2.5 text-sm font-semibold text-stone-900 transition-colors hover:bg-stone-100 dark:border-white/15 dark:bg-white/[0.06] dark:text-stone-100 dark:hover:bg-white/[0.12]'
             >
               <Download aria-hidden='true' className='h-4 w-4' />
-              下载桌面版
+              {isZh ? '下载桌面版' : 'Download for Mac'}
               <ArrowUpRight aria-hidden='true' className='h-4 w-4' />
             </a>
           )}
@@ -232,7 +251,7 @@ export default function AppLandingTemplate({ app }: { app: AppCatalogItem }) {
               className='inline-flex min-h-11 items-center gap-2 rounded-xl border border-stone-300 px-4 py-2.5 text-sm font-medium text-stone-700 transition-colors hover:border-stone-400 hover:text-stone-950 dark:border-white/15 dark:text-stone-300 dark:hover:text-white'
             >
               <Github aria-hidden='true' className='h-4 w-4' />
-              GitHub 源码
+              {isZh ? 'GitHub 源码' : 'GitHub Source'}
             </a>
           )}
 
@@ -241,7 +260,7 @@ export default function AppLandingTemplate({ app }: { app: AppCatalogItem }) {
               href={app.supportPath || '/about'}
               className='inline-flex min-h-11 items-center gap-2 rounded-xl bg-stone-950 px-5 py-2.5 text-sm font-semibold text-white dark:bg-lime-300 dark:text-stone-950'
             >
-              了解获取方式与支持
+              {isZh ? '了解获取方式与支持' : 'Get Access & Support'}
               <ArrowUpRight aria-hidden='true' className='h-4 w-4' />
             </Link>
           )}
@@ -272,7 +291,7 @@ export default function AppLandingTemplate({ app }: { app: AppCatalogItem }) {
             SCREENSHOTS
           </p>
           <h2 className='heading-font mt-2 text-2xl font-semibold text-stone-950 dark:text-stone-100'>
-            真实界面
+            {isZh ? '真实界面' : 'Screenshots'}
           </h2>
           <div className='mt-6 grid gap-4 sm:grid-cols-2'>
             {app.screenshots.map((shot, idx) => (
@@ -312,7 +331,7 @@ export default function AppLandingTemplate({ app }: { app: AppCatalogItem }) {
           CORE FEATURES
         </p>
         <h2 className='heading-font mt-2 text-2xl font-semibold text-stone-950 dark:text-stone-100'>
-          核心特性
+          {isZh ? '核心特性' : 'Core Features'}
         </h2>
 
         <div className='mt-6 grid gap-4 sm:grid-cols-2'>
@@ -346,7 +365,7 @@ export default function AppLandingTemplate({ app }: { app: AppCatalogItem }) {
           </p>
           <div className='mt-2 flex flex-wrap items-end justify-between gap-4'>
             <h2 className='heading-font text-2xl font-semibold text-stone-950 dark:text-stone-100'>
-              {app.enName} Pro · {app.purchase.priceLabel}
+              {app.name} Pro · {app.purchase.priceLabel}
             </h2>
             {app.purchase.checkout ? (
               <div className='flex flex-wrap items-start gap-3'>
@@ -454,7 +473,7 @@ export default function AppLandingTemplate({ app }: { app: AppCatalogItem }) {
               href={app.supportPath}
               className='text-stone-600 underline decoration-stone-300 underline-offset-4 hover:text-stone-950 dark:text-stone-300 dark:hover:text-white'
             >
-              使用帮助
+              {isZh ? '使用帮助' : 'Support'}
             </Link>
           )}
           {app.privacyPath && (
@@ -462,7 +481,7 @@ export default function AppLandingTemplate({ app }: { app: AppCatalogItem }) {
               href={app.privacyPath}
               className='text-stone-600 underline decoration-stone-300 underline-offset-4 hover:text-stone-950 dark:text-stone-300 dark:hover:text-white'
             >
-              隐私政策
+              {isZh ? '隐私政策' : 'Privacy'}
             </Link>
           )}
           {app.termsPath && (
@@ -470,7 +489,7 @@ export default function AppLandingTemplate({ app }: { app: AppCatalogItem }) {
               href={app.termsPath}
               className='text-stone-600 underline decoration-stone-300 underline-offset-4 hover:text-stone-950 dark:text-stone-300 dark:hover:text-white'
             >
-              服务条款
+              {isZh ? '服务条款' : 'Terms'}
             </Link>
           )}
         </div>
@@ -484,14 +503,16 @@ export default function AppLandingTemplate({ app }: { app: AppCatalogItem }) {
               MORE BY TALLJACK
             </p>
             <h2 className='heading-font mt-2 text-xl font-semibold text-stone-950 dark:text-stone-100'>
-              更多独立作品
+              {isZh ? '更多独立作品' : 'More Indie Apps'}
             </h2>
           </div>
           <Link
             href='/tools'
             className='inline-flex items-center gap-1 text-sm text-stone-600 hover:text-stone-950 dark:text-stone-300 dark:hover:text-white'
           >
-            查看全部 {allApps.length} 款应用
+            {isZh
+              ? `查看全部 ${allApps.length} 款应用`
+              : `View all ${allApps.length} apps`}
             <ArrowUpRight aria-hidden='true' className='h-4 w-4' />
           </Link>
         </div>

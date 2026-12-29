@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useLocale } from '@/components/LocaleProvider'
 
 const APP_STORE_URL_CN = 'https://apps.apple.com/cn/app/id6812572524'
 const APP_STORE_URL_US = 'https://apps.apple.com/us/app/id6812572524'
@@ -193,7 +193,7 @@ const PRO_ITEMS_EN = [
 ]
 
 export default function RoveLandingClient() {
-  const [lang, setLang] = useState<'zh' | 'en'>('zh')
+  const { locale: lang, setLocale: setLang } = useLocale()
   const isZh = lang === 'zh'
   const appStoreUrl = isZh ? APP_STORE_URL_CN : APP_STORE_URL_US
 
@@ -533,7 +533,7 @@ export default function RoveLandingClient() {
               <tr className='border-b border-white/10 text-slate-400 text-xs uppercase'>
                 <th className='py-3.5 px-4'>{isZh ? '能力对比' : 'Feature'}</th>
                 <th className='py-3.5 px-4 bg-emerald-400/10 text-white font-bold'>
-                  {isZh ? '毛豆漫行 RoveDrive' : 'RoveDrive'}
+                  {isZh ? '毛豆漫行' : 'RoveDrive'}
                 </th>
                 <th className='py-3.5 px-4'>Tessie</th>
                 <th className='py-3.5 px-4'>TeslaMate</th>

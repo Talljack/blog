@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
+import { useLocale } from '@/components/LocaleProvider'
 
 function CopyCodeBlock({ code, label }: { code: string; label?: string }) {
   const [copied, setCopied] = useState(false)
@@ -40,7 +41,7 @@ const GLOBAL_AGENT_RULE = `## Zero-Plaintext Secrets (KeyBox MCP First)
 - Always prefer the \`keybox\` MCP server tools (\`keybox_list_entries\`, \`keybox_http_request\`, \`keybox_run_command\`, \`keybox_get_public_info\`, \`keybox_scan_repo\`) over shelling out to \`kb\` CLI — especially \`keybox_http_request\` for authenticated HTTP calls and \`keybox_run_command\` (auto-loads trusted \`.keybox.toml\` in \`cwd\`). Reserve \`kb\` CLI strictly for human-TTY actions (\`kb init\`, \`kb trust\`, \`kb push\`) or no-MCP environments.`
 
 export default function KeyBoxGuideClient() {
-  const [lang, setLang] = useState<'zh' | 'en'>('zh')
+  const { locale: lang, setLocale: setLang } = useLocale()
   const isZh = lang === 'zh'
 
   return (

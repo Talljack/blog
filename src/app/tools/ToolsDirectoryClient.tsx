@@ -12,6 +12,7 @@ import {
   Wrench,
 } from 'lucide-react'
 import { allApps } from '@/data/apps'
+import { getLocalizedApp } from '@/data/appsEn'
 import {
   allToolkitItems,
   communitySkillsPicks,
@@ -20,22 +21,25 @@ import {
   skillsAndMcpItems,
 } from '@/data/toolkit'
 import { AppIconTile } from '@/components/AppLandingTemplate'
+import { useLocale } from '@/components/LocaleProvider'
 
 type FilterKey = 'all' | 'ios' | 'macos' | 'web' | 'skills' | 'opensource'
 
-const filters: { key: FilterKey; label: string }[] = [
-  { key: 'all', label: '全部' },
-  { key: 'ios', label: 'iOS / watchOS' },
-  { key: 'macos', label: 'macOS' },
-  { key: 'web', label: 'Web / AI' },
-  { key: 'skills', label: 'Skills & MCP' },
-  { key: 'opensource', label: '开源插件' },
+const filters: { key: FilterKey; label: string; enLabel: string }[] = [
+  { key: 'all', label: '全部', enLabel: 'All' },
+  { key: 'ios', label: 'iOS / watchOS', enLabel: 'iOS / watchOS' },
+  { key: 'macos', label: 'macOS', enLabel: 'macOS' },
+  { key: 'web', label: 'Web / AI', enLabel: 'Web / AI' },
+  { key: 'skills', label: 'Skills & MCP', enLabel: 'Skills & MCP' },
+  { key: 'opensource', label: '开源插件', enLabel: 'Open Source' },
 ]
 
 export default function ToolsDirectoryClient() {
   const [activeFilter, setActiveFilter] = useState<FilterKey>('all')
+  const { locale, isZh } = useLocale()
+  const localizedApps = allApps.map(app => getLocalizedApp(app, locale))
 
-  const filteredApps = allApps.filter(app => {
+  const filteredApps = localizedApps.filter(app => {
     if (activeFilter === 'all') return true
     if (activeFilter === 'ios') {
       return (
@@ -84,12 +88,14 @@ export default function ToolsDirectoryClient() {
           REPOS &amp; TOOLS
         </p>
         <h1 className='heading-font mt-3 text-3xl font-semibold tracking-[-0.02em] text-stone-950 dark:text-stone-100 sm:text-4xl'>
-          应用、Skills 与开源工具
+          {isZh
+            ? '应用、Skills 与开源工具'
+            : 'Apps, Skills & Open-Source Tools'}
         </h1>
         <p className='mt-4 max-w-2xl text-base leading-7 text-stone-600 dark:text-stone-300'>
-          这里收纳我构建的全部产品与开发工具：包括原生 iOS / macOS / watchOS
-          应用、AI Web 产品，以及面向 AI Coding 的 Agent Skills、MCP Server
-          和开源插件。
+          {isZh
+            ? '这里收纳我构建的全部产品与开发工具：包括原生 iOS / macOS / watchOS 应用、AI Web 产品，以及面向 AI Coding 的 Agent Skills、MCP Server 和开源插件。'
+            : 'All products and developer tools I build: native iOS, macOS, and watchOS apps, AI web products, plus Agent Skills, MCP servers, and open-source plugins.'}
         </p>
 
         {/* Filter Pills */}
@@ -109,7 +115,7 @@ export default function ToolsDirectoryClient() {
                     : 'bg-stone-100 text-stone-600 hover:bg-stone-200 dark:bg-white/[0.06] dark:text-stone-300 dark:hover:bg-white/[0.12]'
                 }`}
               >
-                {filter.label}
+                {isZh ? filter.label : filter.enLabel}
                 <span
                   className={`code-font text-[11px] ${
                     active ? 'opacity-80' : 'text-stone-400 dark:text-stone-500'
@@ -129,7 +135,7 @@ export default function ToolsDirectoryClient() {
           {activeFilter === 'all' && (
             <div className='mb-5 flex items-center justify-between'>
               <h2 className='heading-font text-lg font-semibold text-stone-950 dark:text-stone-100'>
-                原生与 Web 应用
+                {isZh ? '原生与 Web 应用' : 'Native & Web Apps'}
               </h2>
               <span className='code-font text-xs text-stone-400'>
                 {filteredApps.length} APPS
@@ -181,7 +187,7 @@ export default function ToolsDirectoryClient() {
                     href={app.route}
                     className='inline-flex items-center gap-1 text-sm font-semibold text-stone-950 underline decoration-lime-400 decoration-2 underline-offset-4 dark:text-stone-100'
                   >
-                    产品介绍
+                    {isZh ? '产品介绍' : 'Details'}
                     <ArrowUpRight aria-hidden='true' className='h-4 w-4' />
                   </Link>
 
@@ -202,7 +208,7 @@ export default function ToolsDirectoryClient() {
                         className='inline-flex items-center gap-1.5 rounded-lg bg-stone-950 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-stone-800 dark:bg-lime-300 dark:text-stone-950 dark:hover:bg-lime-200'
                       >
                         <Download aria-hidden='true' className='h-3.5 w-3.5' />
-                        下载 macOS
+                        {isZh ? '下载 macOS' : 'Download macOS'}
                       </a>
                     ) : app.webUrl ? (
                       <a
@@ -212,7 +218,7 @@ export default function ToolsDirectoryClient() {
                         className='inline-flex items-center gap-1.5 rounded-lg bg-lime-300 px-3 py-1.5 text-xs font-semibold text-stone-950 transition-colors hover:bg-lime-200'
                       >
                         <Globe aria-hidden='true' className='h-3.5 w-3.5' />
-                        在线体验
+                        {isZh ? '在线体验' : 'Try Online'}
                       </a>
                     ) : app.appStoreUrl ? (
                       <a
@@ -240,7 +246,7 @@ export default function ToolsDirectoryClient() {
                         className='inline-flex items-center gap-1.5 rounded-lg bg-stone-950 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-stone-800 dark:bg-lime-300 dark:text-stone-950 dark:hover:bg-lime-200'
                       >
                         <Download aria-hidden='true' className='h-3.5 w-3.5' />
-                        下载 macOS
+                        {isZh ? '下载 macOS' : 'Download macOS'}
                       </a>
                     ) : app.statusBadge ? (
                       <span className='code-font rounded-lg border border-stone-200/80 bg-stone-100/80 px-2.5 py-1 text-[11px] font-medium text-stone-600 dark:border-white/10 dark:bg-white/[0.06] dark:text-stone-300'>
@@ -261,7 +267,9 @@ export default function ToolsDirectoryClient() {
           {activeFilter === 'all' && (
             <div className='mb-5 flex items-center justify-between'>
               <h2 className='heading-font text-lg font-semibold text-stone-950 dark:text-stone-100'>
-                Agent Skills、MCP 与开源工具
+                {isZh
+                  ? 'Agent Skills、MCP 与开源工具'
+                  : 'Agent Skills, MCP & Open Source'}
               </h2>
               <span className='code-font text-xs text-stone-400'>
                 {filteredToolkit.length} REPOS
@@ -317,7 +325,7 @@ export default function ToolsDirectoryClient() {
                   </div>
                   <span className='inline-flex items-center gap-1 text-xs font-medium text-stone-500 group-hover:text-stone-900 dark:text-stone-400 dark:group-hover:text-stone-100'>
                     <Github className='h-3.5 w-3.5' />
-                    查看源码
+                    {isZh ? '查看源码' : 'Source'}
                     <ArrowUpRight className='h-3.5 w-3.5' />
                   </span>
                 </div>
@@ -336,7 +344,7 @@ export default function ToolsDirectoryClient() {
                 USES / DAILY STACK
               </p>
               <h2 className='heading-font mt-2 text-lg font-semibold text-stone-950 dark:text-stone-100'>
-                我日常在用的工具栈
+                {isZh ? '我日常在用的工具栈' : 'My Daily Tooling Stack'}
               </h2>
             </div>
             <code className='code-font rounded-lg border border-stone-200/80 bg-stone-100/80 px-3 py-1.5 text-xs text-stone-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-stone-300'>
@@ -373,7 +381,9 @@ export default function ToolsDirectoryClient() {
                   COMMUNITY PICKS · SKILLS I USE DAILY
                 </p>
                 <h3 className='heading-font mt-1.5 text-base font-semibold text-stone-950 dark:text-stone-100'>
-                  我日常在用的社区开源 Skills（非本人作品，直链原作者）
+                  {isZh
+                    ? '我日常在用的社区开源 Skills（非本人作品，直链原作者）'
+                    : 'Community Open-Source Skills I Use Daily'}
                 </h3>
               </div>
               <span className='code-font text-xs text-stone-400'>
@@ -410,7 +420,7 @@ export default function ToolsDirectoryClient() {
                   </div>
                   <div className='mt-3 flex items-center justify-end gap-1 text-[11px] font-medium text-stone-400 group-hover:text-stone-900 dark:group-hover:text-stone-100'>
                     <Github className='h-3 w-3' />
-                    原作者仓库
+                    {isZh ? '原作者仓库' : 'Author Repo'}
                     <ArrowUpRight className='h-3 w-3' />
                   </div>
                 </a>

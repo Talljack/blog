@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
+import { useLocale } from '@/components/LocaleProvider'
 
 const FEATURES = [
   {
@@ -114,7 +115,7 @@ const COMPARE_ROWS = [
 ] as const
 
 export default function KeyBoxLandingClient() {
-  const [lang, setLang] = useState<'zh' | 'en'>('zh')
+  const { locale: lang, setLocale: setLang } = useLocale()
   const [buying, setBuying] = useState(false)
   const [buyError, setBuyError] = useState<string | null>(null)
   const isZh = lang === 'zh'
