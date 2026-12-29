@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
+import { useLocale } from '@/components/LocaleProvider'
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -112,7 +113,7 @@ const FEATURES = [
 ]
 
 export default function YoujiLandingClient() {
-  const [lang, setLang] = useState<'zh' | 'en'>('zh')
+  const { locale: lang, setLocale: setLang } = useLocale()
   const [checkedIds, setCheckedIds] = useState<Set<string>>(
     () => new Set(['read', 'sleep'])
   )
@@ -158,7 +159,7 @@ export default function YoujiLandingClient() {
         <div className='inline-flex items-center gap-2 rounded-full border border-rose-600/20 bg-rose-500/10 px-3.5 py-1 text-xs font-semibold text-rose-800 dark:border-rose-400/20 dark:bg-rose-400/10 dark:text-rose-300'>
           <span className='h-2 w-2 rounded-full bg-rose-500' />
           {isZh
-            ? '有续 Continuo · 极简原生习惯与日常节奏追踪'
+            ? '有续 · 极简原生习惯与日常节奏追踪'
             : 'Continuo · Calm, Native iOS Habit & Rhythm Tracker'}
         </div>
 

@@ -17,10 +17,10 @@ export const siteConfig = {
     },
   },
   navigation: [
-    { name: '博客', href: '/blog' },
-    { name: '工具', href: '/tools' },
-    { name: '此刻', href: '/now' },
-    { name: '关于', href: '/about' },
+    { name: '博客', enName: 'Blog', href: '/blog' },
+    { name: '工具', enName: 'Tools', href: '/tools' },
+    { name: '此刻', enName: 'Now', href: '/now' },
+    { name: '关于', enName: 'About', href: '/about' },
   ],
   seo: {
     keywords: [

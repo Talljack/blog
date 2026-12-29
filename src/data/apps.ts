@@ -38,6 +38,8 @@ export type AppCatalogItem = {
     | 'languages'
     | 'wallet'
     | 'clipboard'
+    | 'droplets'
+    | 'blocks'
   featured?: boolean
   statusBadge?: string
   pricing: string
@@ -88,7 +90,7 @@ export const allApps: AppCatalogItem[] = [
   {
     slug: 'keybox',
     route: '/keybox',
-    name: 'KeyBox 密钥盒',
+    name: 'KeyBox',
     enName: 'KeyBox',
     eyebrow: 'LOCAL VAULT · AI AGENT SECURITY',
     tagline: '零云端明文的本地密码、2FA 验证器与 AI Agent 密钥保险库。',
@@ -135,7 +137,7 @@ export const allApps: AppCatalogItem[] = [
   {
     slug: 'snappaste',
     route: '/snappaste',
-    name: '闪贴 SnapPaste',
+    name: '闪贴',
     enName: 'SnapPaste',
     eyebrow: 'NATIVE MACOS CLIPBOARD · AI STAMP · MCP & CLI',
     tagline:
@@ -179,9 +181,8 @@ export const allApps: AppCatalogItem[] = [
     screenshots: [
       {
         src: '/snappaste/hero-promo.png',
-        alt: 'SnapPaste 闪贴 v1.2：AI 截图自带徕卡标、⌥V 搜图里的字，内置 sp CLI 与本地 MCP',
-        caption:
-          'SnapPaste v1.2 · AI 截图徕卡印章 + ⌥V 底部卡片货架 + sp CLI / MCP',
+        alt: '闪贴 v1.2：AI 截图自带徕卡标、⌥V 搜图里的字，内置 sp CLI 与本地 MCP',
+        caption: '闪贴 v1.2 · AI 截图徕卡印章 + ⌥V 底部卡片货架 + sp CLI / MCP',
         width: 1600,
         height: 900,
       },
@@ -231,9 +232,70 @@ export const allApps: AppCatalogItem[] = [
     },
   },
   {
+    slug: 'risesip',
+    route: '/risesip',
+    name: '小歇',
+    enName: 'StandSip',
+    eyebrow: 'ANTI-SEDENTARY · APPLE WATCH HAPTICS',
+    tagline:
+      '专为久坐办公打造的 Apple Watch 腕间防久坐与喝水节律伴侣，手机亮屏手腕依然震动。',
+    description:
+      '专为程序员与久坐办公人群设计的原生 iOS & watchOS 健康节律应用。自由组合「坐 60 分钟走动 5 分钟」「每小时喝水」与腕间震动次数，开启仅手表震动后手机亮屏也不会截胡提醒；接入 Apple 健康步数与站立自动顺延倒计时，提供全天心率与 HRV 恢复节律、5 种内置节律模式、表盘小组件以及 6 款高清无水印打卡海报。',
+    category: 'ios',
+    platforms: ['iOS 18+', 'watchOS 10+', 'Widgets'],
+    accent: 'orange',
+    icon: 'droplets',
+    featured: true,
+    statusBadge: 'App Store 审核中',
+    pricing: '免费下载 · 小歇 Pro ¥18 / $2.99 一次买断（含家人共享，无订阅）',
+    privacyNote:
+      '100% 本机运行，零账号、零服务器、零追踪；仅按需读取/写入 Apple 健康站立、步数、心率与喝水数据，支持免费完整 JSON 备份。',
+    supportPath: '/risesip/support',
+    privacyPath: '/risesip/privacy',
+    stack: ['Swift 6', 'SwiftUI', 'HealthKit', 'WatchKit'],
+    highlights: [
+      {
+        title: '手机亮屏，手腕照样强震',
+        description:
+          '开启「仅手表震动」后由 Apple Watch 独立排程，看手机写代码时系统通知不再拦截手腕提醒，次数与时长自由组合。',
+      },
+      {
+        title: 'Apple 健康联动自动顺延',
+        description:
+          '本地读取步数与站立增量，刚走动 50 步或站立满 1 分钟自动顺延下一次久坐提醒，绝不刚坐下又弹提醒。',
+      },
+      {
+        title: '5 种内置节律与全天心率曲线',
+        description:
+          '内置办公、高频补水、备孕舒缓、护腰与深度专注 5 种模式，搭配可滑动心率曲线、静息基线与 4 秒误触撤回。',
+      },
+      {
+        title: '一次买断，零订阅含家人共享',
+        description:
+          '免费版含核心防久坐与喝水提醒及永久免费 JSON 备份；Pro 一次买断解锁无限规则、30 天热力图、6 款无水印海报与 CSV 导出。',
+      },
+    ],
+    screenshots: [
+      {
+        src: '/risesip/hero-bento.png',
+        alt: '小歇主界面、Apple Watch 腕间震动提醒与健康节律总览',
+        caption: '小歇 · 手机亮屏手腕照震 + 走满 50 步自动顺延 + 灵动岛计时',
+        width: 2400,
+        height: 1350,
+      },
+      {
+        src: '/risesip/multi-screen-showcase.png',
+        alt: '小歇暖纸浅色、深岩暗黑、心率趋势图与海报工作室界面',
+        caption: '暖纸浅色 × 深岩暗黑 · 全天心率曲线与 6 款无水印打卡海报',
+        width: 2400,
+        height: 1350,
+      },
+    ],
+  },
+  {
     slug: 'pino',
     route: '/pino',
-    name: '拾票 Pino',
+    name: '拾票',
     enName: 'Pino',
     eyebrow: 'SMART BOOKKEEPING · RECEIPT OCR',
     tagline:
@@ -246,7 +308,7 @@ export const allApps: AppCatalogItem[] = [
     icon: 'receipt',
     featured: true,
     statusBadge: 'App Store 审核中',
-    pricing: '基础记账免费 · Pino Pro 解锁 AI 识别与无限同步',
+    pricing: '基础记账免费 · 拾票 Pro 解锁 AI 识别与无限同步',
     privacyNote:
       '本地 SwiftData 存储 + 私有 iCloud 同步，支持免费完整 JSON 备份与通用 CSV 导出。',
     supportPath: '/pino/support',
@@ -279,7 +341,7 @@ export const allApps: AppCatalogItem[] = [
   {
     slug: 'rove',
     route: '/rove',
-    name: '毛豆漫行 RoveDrive',
+    name: '毛豆漫行',
     enName: 'RoveDrive',
     eyebrow: 'TESLA COMPANION · OFFLINE BLE KEY & AI COPILOT',
     tagline:
@@ -324,12 +386,12 @@ export const allApps: AppCatalogItem[] = [
   {
     slug: 'daymark',
     route: '/daymark',
-    name: '日迹 DayMark',
+    name: '日迹',
     enName: 'DayMark',
     eyebrow: 'AUTOMATIC LIFE TIMELINE',
     tagline: '自动时间线与足迹地图：无感串联每日步数、Apple 健康与停留路线。',
     description:
-      '不需要手动打卡的自动生活记录应用。日迹 DayMark 在后台低功耗串联你的每日行走轨迹、停留地点、Apple 健康步数/运动数据与每日复盘，让你随时回看「这一天去过哪、做了什么」。',
+      '不需要手动打卡的自动生活记录应用。日迹在后台低功耗串联你的每日行走轨迹、停留地点、Apple 健康步数/运动数据与每日复盘，让你随时回看「这一天去过哪、做了什么」。',
     category: 'ios',
     platforms: ['iOS', 'Apple Health'],
     accent: 'indigo',
@@ -370,7 +432,7 @@ export const allApps: AppCatalogItem[] = [
   {
     slug: 'echo-learn',
     route: '/echo-learn',
-    name: '回声英语 EchoWeave',
+    name: '回声英语',
     enName: 'EchoWeave',
     eyebrow: 'LISTENING · AI SPEAKING · 514K OFFLINE DICT',
     tagline:
@@ -418,7 +480,7 @@ export const allApps: AppCatalogItem[] = [
   {
     slug: 'youji',
     route: '/youji',
-    name: '有续 Continuo',
+    name: '有续',
     enName: 'Continuo',
     eyebrow: 'HABIT & RHYTHM TRACKER',
     tagline: '极简优雅的习惯与日常目标追踪，把长期坚持变成看得见的节奏。',
@@ -494,6 +556,74 @@ export const allApps: AppCatalogItem[] = [
       {
         title: '支持 10 种语言与原生性能',
         description: '纯 Swift 6 编写，常驻内存极低，开箱适配浅色与深色模式。',
+      },
+    ],
+  },
+  {
+    slug: 'skill-market',
+    route: '/skill-market',
+    name: 'SkillMarket',
+    enName: 'SkillMarket',
+    eyebrow: 'AI AGENT SKILLS · REMOTE HTTP MCP',
+    tagline:
+      '开源 AI Agent Skills 技能市场与零安装 Remote HTTP MCP，在线检索、预览并批量安装 226 个精选技能。',
+    description:
+      '把标准的 skills/<slug>/SKILL.md Git 仓库变成免数据库运行的双语技能市场与无状态 Remote Streamable HTTP MCP 服务。覆盖 12 大工程与设计分类、226 个精选技能，支持 ⌘K 秒搜、4 大场景组合包批量安装、页内预览附属 references/scripts 文件，以及一行命令接入 Claude Code、Codex、Cursor、OpenCode 与 Antigravity 按需拉取技能，避免撑爆本地上下文。',
+    category: 'web',
+    platforms: ['Web', 'Remote MCP', 'MIT 开源'],
+    accent: 'emerald',
+    icon: 'blocks',
+    featured: true,
+    statusBadge: 'Live · 226 Skills',
+    pricing: '免费在线使用 · MIT 开源可一键部署到 Vercel',
+    privacyNote:
+      '公开检索与只读 Remote MCP 无需登录、无数据库存储；社区投稿走 GitHub PR 审核，自部署数据完全可控。',
+    webUrl: 'https://skills.indiehackers.cv',
+    githubUrl: 'https://github.com/Talljack/skill-market',
+    stack: ['Next.js 16', 'Streamable HTTP MCP', 'GitHub API', 'Tailwind CSS'],
+    highlights: [
+      {
+        title: '零安装 Remote Streamable HTTP MCP',
+        description:
+          '一行命令直连 /api/mcp，让 Claude Code、Cursor 与 Codex 按需搜索并加载 SKILL.md 与附属脚本，不占本地上下文。',
+      },
+      {
+        title: '226 个精选技能与 12 大分类',
+        description:
+          '支持 ⌘K 秒搜、Hot 热度榜、站长精选与全量中文精炼简介，快速定位对应工程与设计场景的技能。',
+      },
+      {
+        title: '组合包与多选批量安装',
+        description:
+          '内置 4 大高频场景组合包与卡片多选悬浮栏，一条 npx skills add 命令批量装齐所需技能及附属文件。',
+      },
+      {
+        title: '页内源码预览与每日 AI 雷达',
+        description:
+          '详情页直接切换查看 SKILL.md、references 与 scripts；每日 GitHub Action + DeepSeek 自动挖掘热门 Skill 与 MCP。',
+      },
+    ],
+    screenshots: [
+      {
+        src: '/skill-market/hero-dark.png',
+        alt: 'SkillMarket 暗色首页：⌘K 秒搜、Hot 热度榜与站长精选推荐',
+        caption: 'SkillMarket 首页 · 226 个精选技能、Hot 热度榜与 ⌘K 秒搜',
+        width: 1440,
+        height: 900,
+      },
+      {
+        src: '/skill-market/skill-detail-dark.png',
+        alt: 'SkillMarket 技能详情页：一键安装命令与页内附属文件预览',
+        caption: '技能详情页 · 一键安装命令、MCP 直连与页内附属文件预览',
+        width: 1440,
+        height: 900,
+      },
+      {
+        src: '/skill-market/hero-light.png',
+        alt: 'SkillMarket 浅色主题首页',
+        caption: '明暗双主题与中英双语切换',
+        width: 1440,
+        height: 900,
       },
     ],
   },

@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useLocale } from '@/components/LocaleProvider'
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -40,7 +40,7 @@ const FEATURES = [
   },
   {
     icon: Car,
-    zhTitle: '毛豆漫行 RoveDrive 用车账单联动',
+    zhTitle: '毛豆漫行用车账单联动',
     enTitle: 'RoveDrive Tesla Expense Bridge',
     zhDesc:
       '开启联动后，充电、停车、高速过路费、洗车与维保账单会自动打上 #用车 标签，并在本地无缝同步至毛豆漫行，一键算清真实每公里用车成本。',
@@ -104,7 +104,7 @@ const WORKFLOW_STEPS = [
 ]
 
 export default function PinoLandingClient() {
-  const [lang, setLang] = useState<'zh' | 'en'>('zh')
+  const { locale: lang, setLocale: setLang } = useLocale()
   const isZh = lang === 'zh'
   const imgPrefix = isZh ? '/pino/zh' : '/pino/en'
 
@@ -138,7 +138,7 @@ export default function PinoLandingClient() {
         <div className='inline-flex items-center gap-2 rounded-full border border-emerald-600/20 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-800 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-300'>
           <span className='h-2 w-2 rounded-full bg-emerald-500' />
           {isZh
-            ? '拾票 Pino · 原生 iOS 极简轻记账（iPhone & iPad）'
+            ? '拾票 · 原生 iOS 极简轻记账（iPhone & iPad）'
             : 'Pino · Native iOS Receipt & Screenshot Bookkeeping'}
         </div>
 

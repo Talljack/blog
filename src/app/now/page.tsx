@@ -17,7 +17,7 @@ const currentTracks = [
     title: '原生 iOS / macOS 独立 App 开发与打磨',
     status: '当前重心',
     description:
-      '这段时间核心精力放在独立 App 研发与产品化打磨上：围绕本地优先、原生 Swift 6 手感与低成本边缘 AI，持续推进 KeyBox 密钥盒、拾票 Pino、毛豆漫行 RoveDrive、日迹 DayMark 与回声英语 EchoWeave 的功能迭代与上架体验。',
+      '这段时间核心精力放在独立 App 研发与产品化打磨上：围绕本地优先、原生 Swift 6 手感与低成本边缘 AI，持续推进 KeyBox、闪贴、小歇、拾票、毛豆漫行、日迹与回声英语的功能迭代与上架体验。',
     href: '/tools',
     linkLabel: '查看全部应用与工具',
   },

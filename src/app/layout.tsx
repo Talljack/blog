@@ -6,6 +6,7 @@ import PWAInstallPrompt from '@/components/PWAInstallPrompt'
 import PWAUpdateBanner from '@/components/PWAUpdateBanner'
 import ScrollToTop from '@/components/ScrollToTop'
 import SEOOptimizer from '@/components/SEOOptimizer'
+import { LocaleProvider } from '@/components/LocaleProvider'
 import { ThemeProvider } from '@/components/ThemeProvider'
 import { siteConfig } from '@/lib/config'
 import { getDefaultMetadata } from '@/lib/metadata'
@@ -108,22 +109,24 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <PWAUpdateBanner />
-          <div className='relative min-h-screen flex flex-col'>
-            <Header />
-            <main
-              id='main-content'
-              className='flex-1'
-              role='main'
-              aria-label='主要内容'
-            >
-              {children}
-            </main>
-            <Footer />
-            <ScrollToTop threshold={200} />
-            <OfflineIndicator />
-            <PWAInstallPrompt />
-          </div>
+          <LocaleProvider>
+            <PWAUpdateBanner />
+            <div className='relative min-h-screen flex flex-col'>
+              <Header />
+              <main
+                id='main-content'
+                className='flex-1'
+                role='main'
+                aria-label='主要内容'
+              >
+                {children}
+              </main>
+              <Footer />
+              <ScrollToTop threshold={200} />
+              <OfflineIndicator />
+              <PWAInstallPrompt />
+            </div>
+          </LocaleProvider>
         </ThemeProvider>
       </body>
     </html>

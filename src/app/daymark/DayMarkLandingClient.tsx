@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useLocale } from '@/components/LocaleProvider'
 import {
   Activity,
   ArrowLeft,
@@ -78,7 +78,7 @@ const FEATURES = [
 ]
 
 export default function DayMarkLandingClient() {
-  const [lang, setLang] = useState<'zh' | 'en'>('zh')
+  const { locale: lang, setLocale: setLang } = useLocale()
   const isZh = lang === 'zh'
   const appStoreUrl = isZh ? APP_STORE_URL_CN : APP_STORE_URL_US
 
@@ -86,10 +86,10 @@ export default function DayMarkLandingClient() {
     ? [
         {
           src: '/daymark/zh-01-timeline.png',
-          alt: '日迹 DayMark 自动每日时间线',
+          alt: '日迹自动每日时间线',
         },
-        { src: '/daymark/zh-02-footprints.png', alt: '日迹 DayMark 足迹地图' },
-        { src: '/daymark/zh-03-stats.png', alt: '日迹 DayMark 统计与洞察' },
+        { src: '/daymark/zh-02-footprints.png', alt: '日迹足迹地图' },
+        { src: '/daymark/zh-03-stats.png', alt: '日迹统计与洞察' },
       ]
     : [
         { src: '/daymark/en-01-timeline.png', alt: 'DayMark Unified Timeline' },
@@ -99,8 +99,8 @@ export default function DayMarkLandingClient() {
 
   const secondaryShots = isZh
     ? [
-        { src: '/daymark/zh-04-stays.png', alt: '日迹 DayMark 停留地点记录' },
-        { src: '/daymark/zh-05-profile.png', alt: '日迹 DayMark 隐私与同步' },
+        { src: '/daymark/zh-04-stays.png', alt: '日迹停留地点记录' },
+        { src: '/daymark/zh-05-profile.png', alt: '日迹隐私与同步' },
       ]
     : [
         { src: '/daymark/en-04-profile.png', alt: 'DayMark Privacy & Sync' },
@@ -137,7 +137,7 @@ export default function DayMarkLandingClient() {
         <div className='inline-flex items-center gap-2 rounded-full border border-indigo-600/20 bg-indigo-500/10 px-3.5 py-1 text-xs font-semibold text-indigo-800 dark:border-indigo-400/20 dark:bg-indigo-400/10 dark:text-indigo-300'>
           <span className='h-2 w-2 rounded-full bg-indigo-500' />
           {isZh
-            ? '日迹 DayMark · 自动生活时间线与足迹地图'
+            ? '日迹 · 自动生活时间线与足迹地图'
             : 'DayMark · Automatic Life Timeline & Footprint Map'}
         </div>
 
@@ -161,7 +161,7 @@ export default function DayMarkLandingClient() {
 
         <p className='mx-auto mt-5 max-w-2xl text-pretty text-base leading-7 text-stone-600 dark:text-stone-300 sm:text-lg'>
           {isZh
-            ? '日迹 DayMark 无感串联你的每日足迹路线、停留地点、Apple 健康步数、屏幕时间与次晨 AI 复盘。所有敏感数据仅保存在你的本机与私有 iCloud。'
+            ? '日迹无感串联你的每日足迹路线、停留地点、Apple 健康步数、屏幕时间与次晨 AI 复盘。所有敏感数据仅保存在你的本机与私有 iCloud。'
             : 'DayMark quietly unites your daily routes, stay places, Apple Health activity, Screen Time, and next-morning AI recaps—kept strictly private on your device and iCloud.'}
         </p>
 

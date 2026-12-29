@@ -98,7 +98,7 @@ export const skillsAndMcpItems: ToolkitItem[] = [
     name: 'keybox-secrets',
     tagline:
       '配合 KeyBox MCP 与 kb CLI 的零明文密钥工作流，确保 API Key、Token 与账号凭据绝不进入模型上下文或 .env。',
-    description: '与 macOS/iOS 端 KeyBox 密钥盒联动，Touch ID 审批后内存注入。',
+    description: '与 macOS/iOS 端 KeyBox 联动，Touch ID 审批后内存注入。',
     tags: ['Zero-Leak', 'KeyBox MCP', 'Secrets'],
     href: 'https://github.com/Talljack/skills/tree/main/skills/keybox-secrets',
     category: 'skills',
@@ -181,7 +181,7 @@ export const dailyStackGroups = [
     items: [
       'Next.js 16 (App Router) · TypeScript · Tailwind CSS · Vercel',
       'Cloudflare Workers + Durable Objects · Upstash Redis · Supabase · Resend',
-      '自研日常工具：KeyBox 密钥盒 · Menu Hub · 拾票 Pino',
+      '自研日常工具：KeyBox · 闪贴 · Menu Hub · 拾票 · 小歇',
     ],
   },
 ]

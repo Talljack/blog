@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useLocale } from '@/components/LocaleProvider'
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -250,7 +250,7 @@ const FREE_VS_PRO_ROWS = [
 ]
 
 export default function EchoLearnLandingClient() {
-  const [lang, setLang] = useState<'zh' | 'en'>('zh')
+  const { locale: lang, setLocale: setLang } = useLocale()
   const isZh = lang === 'zh'
   const appStoreUrl = isZh ? APP_STORE_URL_CN : APP_STORE_URL_US
   const imgPrefix = isZh ? '/echo-learn/zh' : '/echo-learn/en'
@@ -285,7 +285,7 @@ export default function EchoLearnLandingClient() {
         <div className='inline-flex items-center gap-2 rounded-full border border-blue-700/20 bg-blue-600/10 px-3.5 py-1 text-xs font-semibold text-blue-800 dark:border-blue-400/25 dark:bg-blue-400/10 dark:text-blue-300'>
           <span className='h-2 w-2 rounded-full bg-blue-600 dark:bg-blue-400' />
           {isZh
-            ? '回声英语 EchoWeave v1.5 · iPhone / iPad / Mac / Apple Watch'
+            ? '回声英语 v1.5 · iPhone / iPad / Mac / Apple Watch'
             : 'EchoWeave v1.5 · iPhone / iPad / Mac / Apple Watch'}
         </div>
 

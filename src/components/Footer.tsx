@@ -2,11 +2,13 @@
 
 import Link from 'next/link'
 import { siteConfig } from '@/lib/config'
+import { useLocale } from './LocaleProvider'
 import Logo from './Logo'
 import TotalViewsCounter from './TotalViewsCounter'
 
 export default function Footer() {
   const year = new Date().getFullYear()
+  const { isZh } = useLocale()
 
   return (
     <footer className='mt-20 border-t border-stone-200/80 py-10 dark:border-white/10'>
@@ -28,7 +30,8 @@ export default function Footer() {
             <div className='flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-stone-500 dark:text-stone-400'>
               <TotalViewsCounter />
               <span>
-                © {year} {siteConfig.author.name}. 保留所有权利。
+                © {year} {siteConfig.author.name}.{' '}
+                {isZh ? '保留所有权利。' : 'All rights reserved.'}
               </span>
             </div>
           </div>
@@ -43,7 +46,7 @@ export default function Footer() {
                 href={item.href}
                 className='transition-colors hover:text-stone-950 dark:hover:text-stone-100'
               >
-                {item.name}
+                {isZh ? item.name : item.enName}
               </Link>
             ))}
             {siteConfig.features.enableRss && (

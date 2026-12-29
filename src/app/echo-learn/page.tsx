@@ -3,7 +3,7 @@ import EchoLearnLandingClient from './EchoLearnLandingClient'
 
 export const metadata: Metadata = {
   title:
-    '回声英语 EchoWeave v1.5 — 英语精听、AI 口语陪练与 51.4 万离线词典 | Native Apple English Trainer',
+    '回声英语 v1.5 — 英语精听、AI 口语陪练与 51.4 万离线词典 | EchoWeave for Apple',
   description:
     'Apple 原生 SwiftUI 打造的英语听说读写精练应用：6 位 HD 音色 AI 免提口语陪练、51.4 万离线快查词典与双语长句翻译、60 套真实情景课、1,851 句盲打词库、Apple Podcasts 播客搜索与 Apple Watch 离线精听，清爽无广告。',
   alternates: { canonical: 'https://www.talljack.me/echo-learn' },
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 const softwareSchema = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
-  name: '回声英语 EchoWeave',
+  name: '回声英语',
   softwareVersion: '1.5.0',
   operatingSystem: 'iOS 26+, iPadOS 26+, macOS (Apple Silicon), watchOS 10+',
   applicationCategory: 'EducationApplication',

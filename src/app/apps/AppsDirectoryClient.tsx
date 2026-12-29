@@ -4,21 +4,25 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { ArrowUpRight, Download, Globe } from 'lucide-react'
 import { allApps, type AppCategory } from '@/data/apps'
+import { getLocalizedApp } from '@/data/appsEn'
 import { AppIconTile } from '@/components/AppLandingTemplate'
+import { useLocale } from '@/components/LocaleProvider'
 
 type FilterKey = 'all' | AppCategory
 
-const filters: { key: FilterKey; label: string }[] = [
-  { key: 'all', label: '全部应用' },
-  { key: 'ios', label: 'iOS / watchOS' },
-  { key: 'macos', label: 'macOS' },
-  { key: 'web', label: 'Web / AI' },
+const filters: { key: FilterKey; label: string; enLabel: string }[] = [
+  { key: 'all', label: '全部应用', enLabel: 'All Apps' },
+  { key: 'ios', label: 'iOS / watchOS', enLabel: 'iOS / watchOS' },
+  { key: 'macos', label: 'macOS', enLabel: 'macOS' },
+  { key: 'web', label: 'Web / AI', enLabel: 'Web / AI' },
 ]
 
 export default function AppsDirectoryClient() {
   const [activeFilter, setActiveFilter] = useState<FilterKey>('all')
+  const { locale, isZh } = useLocale()
+  const localizedApps = allApps.map(app => getLocalizedApp(app, locale))
 
-  const filtered = allApps.filter(app => {
+  const filtered = localizedApps.filter(app => {
     if (activeFilter === 'all') return true
     if (activeFilter === 'ios') {
       return (
@@ -40,11 +44,12 @@ export default function AppsDirectoryClient() {
           APPS &amp; PRODUCTS · {allApps.length} SHIPPED
         </p>
         <h1 className='heading-font mt-3 text-3xl font-semibold tracking-[-0.02em] text-stone-950 dark:text-stone-100 sm:text-4xl'>
-          Talljack 的全部应用
+          {isZh ? 'Talljack 的全部应用' : 'All Apps by Talljack'}
         </h1>
         <p className='mt-4 max-w-2xl text-base leading-7 text-stone-600 dark:text-stone-300'>
-          每一款应用都坚持本地优先、原生体验与克制设计。点击任意卡片查看完整介绍，或直接前往
-          App Store / 桌面端下载体验。
+          {isZh
+            ? '每一款应用都坚持本地优先、原生体验与克制设计。点击任意卡片查看完整介绍，或直接前往 App Store / 桌面端下载体验。'
+            : 'Every app is built local-first with native craft and restrained design. Pick any card to explore details or download directly.'}
         </p>
 
         {/* Filter Pills */}
@@ -79,7 +84,7 @@ export default function AppsDirectoryClient() {
                     : 'bg-stone-100 text-stone-600 hover:bg-stone-200 dark:bg-white/[0.06] dark:text-stone-300 dark:hover:bg-white/[0.12]'
                 }`}
               >
-                {filter.label}
+                {isZh ? filter.label : filter.enLabel}
                 <span
                   className={`code-font text-[11px] ${
                     active ? 'opacity-80' : 'text-stone-400 dark:text-stone-500'
@@ -138,7 +143,7 @@ export default function AppsDirectoryClient() {
                 href={app.route}
                 className='inline-flex items-center gap-1 text-sm font-semibold text-stone-950 underline decoration-lime-400 decoration-2 underline-offset-4 dark:text-stone-100'
               >
-                产品介绍
+                {isZh ? '产品介绍' : 'Details'}
                 <ArrowUpRight aria-hidden='true' className='h-4 w-4' />
               </Link>
 
@@ -159,7 +164,7 @@ export default function AppsDirectoryClient() {
                     className='inline-flex items-center gap-1.5 rounded-lg bg-stone-950 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-stone-800 dark:bg-lime-300 dark:text-stone-950 dark:hover:bg-lime-200'
                   >
                     <Download aria-hidden='true' className='h-3.5 w-3.5' />
-                    下载 macOS
+                    {isZh ? '下载 macOS' : 'Download macOS'}
                   </a>
                 ) : app.webUrl ? (
                   <a
@@ -169,7 +174,7 @@ export default function AppsDirectoryClient() {
                     className='inline-flex items-center gap-1.5 rounded-lg bg-lime-300 px-3 py-1.5 text-xs font-semibold text-stone-950 transition-colors hover:bg-lime-200'
                   >
                     <Globe aria-hidden='true' className='h-3.5 w-3.5' />
-                    在线体验
+                    {isZh ? '在线体验' : 'Try Online'}
                   </a>
                 ) : app.appStoreUrl ? (
                   <a
@@ -197,7 +202,7 @@ export default function AppsDirectoryClient() {
                     className='inline-flex items-center gap-1.5 rounded-lg bg-stone-950 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-stone-800 dark:bg-lime-300 dark:text-stone-950 dark:hover:bg-lime-200'
                   >
                     <Download aria-hidden='true' className='h-3.5 w-3.5' />
-                    下载 macOS
+                    {isZh ? '下载 macOS' : 'Download macOS'}
                   </a>
                 ) : app.statusBadge ? (
                   <span className='code-font rounded-lg border border-stone-200/80 bg-stone-100/80 px-2.5 py-1 text-[11px] font-medium text-stone-600 dark:border-white/10 dark:bg-white/[0.06] dark:text-stone-300'>
