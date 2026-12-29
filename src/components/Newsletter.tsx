@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { Mail, Check, AlertCircle, Loader2 } from 'lucide-react'
+import { useLocale } from './LocaleProvider'
 
 interface NewsletterProps {
   className?: string
@@ -16,6 +17,7 @@ export default function Newsletter({
   title = '订阅我的博客',
   description = '获取最新文章和技术分享，不定期发送，绝不骚扰。',
 }: NewsletterProps) {
+  const { isZh } = useLocale()
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState<
     'idle' | 'loading' | 'success' | 'error'
@@ -145,7 +147,13 @@ export default function Newsletter({
                   ) : (
                     <Mail className='h-4 w-4' />
                   )}
-                  {status === 'success' ? '已订阅' : '订阅'}
+                  {status === 'success'
+                    ? isZh
+                      ? '已订阅'
+                      : 'Subscribed'
+                    : isZh
+                      ? '订阅'
+                      : 'Subscribe'}
                 </button>
               </div>
 
